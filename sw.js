@@ -1,11 +1,11 @@
 /* Service worker de El Santo Nombre.
    - La página se pide siempre primero a la red, para que cada cambio publicado se vea al abrir;
      si no hay conexión, se sirve la última copia guardada.
-   - Íconos, manifest y tipografías se sirven de la copia guardada y se renuevan por detrás.
+   - El manifest y las tipografías se sirven de la copia guardada y se renuevan por detrás.
+   - Lo que viene de otros sitios (el ícono, que es el del blog, y las últimas entradas) no pasa por aquí.
    Para forzar una limpieza completa de copias viejas, cambiar VERSION. */
-const VERSION = 'santo-nombre-v1';
-const BASE = ['./', './index.html', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
+const VERSION = 'santo-nombre-v2';
+const BASE = ['./', './index.html', './manifest.webmanifest'];
 const FUENTES = ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'];
 
 self.addEventListener('install', (e) => {

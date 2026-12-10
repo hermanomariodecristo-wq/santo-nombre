@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>El Santo Nombre</title>
-<meta name="description" content="App de la Fraternidad del Santo Nombre: oración, itinerario diario, tablón, blog y canales. Versión de prueba.">
+<meta name="description" content="App de la Fraternidad del Santo Nombre: oración, itinerario diario, tablón, blog y canales.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fdf3d6">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/webp" sizes="32x32" href="https://elsantonombre.org/wp-content/uploads/2026/04/cropped-cropped-salvatore-del-chilandari-32x32.webp">
+<link rel="icon" type="image/webp" sizes="192x192" href="https://elsantonombre.org/wp-content/uploads/2026/04/cropped-cropped-salvatore-del-chilandari-192x192.webp">
+<link rel="apple-touch-icon" href="https://elsantonombre.org/wp-content/uploads/2026/04/cropped-cropped-salvatore-del-chilandari-180x180.webp">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Santo Nombre">
@@ -71,7 +71,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   padding-right:max(20px, env(safe-area-inset-right, 0px));
 }
 .top::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;pointer-events:none;background:linear-gradient(180deg,var(--surface),rgba(248,249,251,0))}
-.top .demo{margin:0 0 3px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--oro-hondo);font-weight:500}
 .top h1{margin:0;font-family:var(--display);font-weight:500;font-size:30px;line-height:1.05;letter-spacing:.01em;color:var(--ink)}
 .top .sub{margin:4px 0 0;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
 
@@ -100,6 +99,7 @@ h3{font-family:var(--body);font-size:12.5px;letter-spacing:.2em;text-transform:u
 }
 .btn.sec{background:var(--card);border-color:var(--line);color:var(--ink);font-weight:500;box-shadow:none}
 .btn.sec[aria-pressed="true"]{background:var(--oro-suave);border-color:var(--oro-claro);color:var(--oro-hondo);font-weight:700}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .acciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 
 /* Tarjeta base */
@@ -115,6 +115,8 @@ h3{font-family:var(--body);font-size:12.5px;letter-spacing:.2em;text-transform:u
 .hoy-iti .ref{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .hoy-iti .practica{margin-top:10px}
 .hoy-iti .abrir{margin-top:8px;font-weight:700;font-size:16px;color:var(--oro-hondo)}
+.hoy-iti.fuera .frase{font-style:normal;font-size:25px}
+.hoy-iti.fuera .ref{letter-spacing:0;text-transform:none;font-size:16.5px}
 
 /* La práctica del día: lo que hay que hacer. Siempre igual, en Hoy y en Itinerario. */
 .practica{
@@ -144,12 +146,17 @@ h3{font-family:var(--body);font-size:12.5px;letter-spacing:.2em;text-transform:u
 .practica.grande{border-radius:22px;padding:24px 20px 22px;gap:10px}
 .practica.grande .atento{font-size:34px}
 .practica.grande .gesto{font-size:20px;margin-bottom:6px}
+/* La consigna completa, tal como está escrita en el itinerario: una sola frase, en firme. */
+.practica .atento.larga{font-size:22px;line-height:1.22}
+.practica.grande .atento.larga{font-size:26px;line-height:1.2;margin-bottom:4px}
 
 /* Hoy: la próxima oración */
 .proxima{padding:22px 16px 20px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center}
 .proxima .nombre{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0}
 .proxima .hora{font-family:var(--display);font-size:76px;font-weight:400;line-height:1;margin:4px 0 0;font-variant-numeric:lining-nums tabular-nums}
 .proxima .cuando{margin:0 0 12px;color:var(--muted);font-size:16.5px}
+.proxima .sala{margin:12px 0 0;color:var(--muted);font-size:15px;line-height:1.35;text-wrap:balance}
+.proxima .sala a{color:var(--oro-hondo);font-weight:700;overflow-wrap:anywhere}
 
 .lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .lista li{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
@@ -191,7 +198,7 @@ h3{font-family:var(--body);font-size:12.5px;letter-spacing:.2em;text-transform:u
 .caja{
   border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px 10px;min-height:88px;
   font-family:var(--display);font-weight:500;font-size:22px;line-height:1.12;color:var(--ink);text-align:center;
-  cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;
+  cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;text-decoration:none;
 }
 .caja span{font-family:var(--body);font-size:16px;line-height:1;color:var(--oro)}
 
@@ -202,23 +209,30 @@ h3{font-family:var(--body);font-size:12.5px;letter-spacing:.2em;text-transform:u
 .panel{display:flex;flex-direction:column;gap:12px}
 
 /* Itinerario */
-.semana{display:flex;justify-content:space-between;width:100%;max-width:330px;margin:0 auto}
+.semana{position:relative;display:flex;gap:8px;width:100%;margin:0;padding:4px 2px 14px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.semana::-webkit-scrollbar{display:none}
 .semana button{
-  position:relative;width:38px;height:38px;border-radius:50%;padding:0;flex:none;
+  position:relative;flex:none;width:42px;height:58px;border-radius:15px;padding:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   border:1px solid var(--line);background:var(--card);color:var(--muted);
-  font:inherit;font-weight:500;font-size:15.5px;cursor:pointer;touch-action:manipulation;
+  font:inherit;font-weight:500;cursor:pointer;touch-action:manipulation;
 }
-.semana button.hoy{border-color:var(--oro);color:var(--oro-hondo);font-weight:700}
+.semana button small{font-size:11.5px;letter-spacing:.12em;line-height:1}
+.semana button b{font-family:var(--display);font-size:25px;font-weight:500;line-height:1;color:var(--ink);font-variant-numeric:lining-nums}
+.semana button.hoy{border-color:var(--oro)}
+.semana button.hoy small{color:var(--oro-hondo);font-weight:700}
 .semana button.hoy::after{content:"";position:absolute;left:50%;bottom:-9px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--oro)}
-.semana button[aria-pressed="true"]{background:linear-gradient(180deg,var(--oro-claro),var(--oro));border-color:var(--oro);color:var(--on-oro);font-weight:700}
+.semana button[aria-pressed="true"]{background:linear-gradient(180deg,var(--oro-claro),var(--oro));border-color:var(--oro);color:var(--on-oro)}
+.semana button[aria-pressed="true"] b,.semana button[aria-pressed="true"] small{color:var(--on-oro)}
 .semana + .nota{margin-top:4px}
 .paso{padding:22px 20px;display:flex;flex-direction:column;gap:12px;margin:0}
 .paso h3{margin:0;color:var(--oro-hondo)}
+.paso .fiesta{margin:-4px 0 0;text-align:center;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .paso .tema{font-family:var(--display);font-weight:500;font-size:31px;line-height:1.08;text-align:center;margin:0;text-wrap:balance}
 .cita{margin:0;padding:14px 0 0;border-top:1px solid var(--line);text-align:center}
 .cita p{font-family:var(--display);font-style:italic;font-weight:400;font-size:23px;line-height:1.28;margin:0;text-wrap:balance}
 .cita cite{display:block;margin-top:8px;font-style:normal;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.paso .texto{margin:0;font-size:18.5px;line-height:1.5}
+.cita .leer{display:inline-block;margin-top:12px;font-weight:700;font-size:16px;color:var(--oro-hondo)}
 .seguir{display:flex;align-items:center;gap:14px;padding:14px 2px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .seguir .t{flex:1;min-width:0}
 .seguir b{display:block;font-weight:500;font-size:19px;line-height:1.25}
@@ -276,13 +290,16 @@ h3{font-family:var(--body);font-size:12.5px;letter-spacing:.2em;text-transform:u
 .anuncio .nuevo{letter-spacing:.08em;font-weight:700;color:var(--on-oro);background:var(--oro-claro);border-radius:999px;padding:1px 9px}
 .anuncio b{font-weight:500;font-size:20px;line-height:1.25}
 .anuncio p{margin:0;color:var(--muted);font-size:17px;line-height:1.4}
+.tablon .vacio{margin:0;padding:22px 0;text-align:center;color:var(--muted);font-size:17px;text-wrap:balance}
 
 /* Tablón: eventos */
 .proxima .evento-t{font-family:var(--display);font-weight:500;font-size:31px;line-height:1.08;margin:8px 0 2px;text-wrap:balance}
+.proxima .evento-x{margin:0 0 2px;font-size:17px;line-height:1.35;text-wrap:balance}
+.proxima .evento-x a{color:var(--oro-hondo);font-weight:700;white-space:nowrap}
 .lista .dia{min-width:2.7em;display:flex;flex-direction:column;align-items:center;line-height:1;flex:none}
 .lista .dia b{font-family:var(--display);font-size:29px;font-weight:500}
 .lista .dia small{margin-top:3px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.zoom{font:inherit;font-weight:500;font-size:16px;flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.zoom{display:inline-flex;align-items:center;text-decoration:none;font:inherit;font-weight:500;font-size:16px;flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation}
 
 /* Barra de pestañas */
 .tabs{
@@ -321,7 +338,6 @@ h3{font-family:var(--body);font-size:12.5px;letter-spacing:.2em;text-transform:u
 <body>
 <div class="app">
   <header class="top">
-    <p class="demo">Ejemplo de diseño</p>
     <h1>El Santo Nombre</h1>
     <p class="sub">La paz del corazón</p>
   </header>
@@ -331,15 +347,14 @@ h3{font-family:var(--body);font-size:12.5px;letter-spacing:.2em;text-transform:u
     <section class="view" id="v-hoy">
       <p class="fecha" id="fecha"></p>
       <a class="hoy-iti" id="hoy-iti" href="#itinerario" data-ir="itinerario">
-        <span class="eti">Hoy meditamos</span>
+        <span class="eti" id="hoy-iti-eti">Hoy meditamos</span>
         <span class="frase" id="hoy-iti-frase"></span>
         <span class="ref" id="hoy-iti-ref"></span>
-        <span class="practica">
+        <span class="practica" id="hoy-iti-practica">
           <span class="sello">Práctica del día</span>
-          <span class="atento" id="hoy-iti-atento"></span>
-          <span class="gesto" id="hoy-iti-gesto"></span>
+          <span class="atento larga" id="hoy-iti-atento"></span>
         </span>
-        <span class="abrir">Abrir el itinerario</span>
+        <span class="abrir" id="hoy-iti-abrir">Abrir el itinerario</span>
       </a>
 
       <h2>Próximas oraciones</h2>
@@ -369,68 +384,70 @@ h3{font-family:var(--body);font-size:12.5px;letter-spacing:.2em;text-transform:u
       <p class="fecha" id="iti-fecha"></p>
       <h2>Itinerario</h2>
       <p class="nota">Un paso por día, para quien quiera</p>
-      <div class="semana" id="semana" role="group" aria-label="Días de esta semana"></div>
+      <div class="semana" id="semana" role="group" aria-label="Días del itinerario"></div>
       <p class="nota chica" id="iti-semana"></p>
 
       <article class="paso" aria-labelledby="iti-tema">
         <h3 id="iti-l1">Hoy meditamos</h3>
+        <p class="fiesta" id="iti-fiesta" hidden></p>
         <p class="tema" id="iti-tema"></p>
-        <blockquote class="cita"><p id="iti-cita"></p><cite id="iti-ref"></cite></blockquote>
-        <p class="texto" id="iti-texto"></p>
+        <blockquote class="cita"><p id="iti-cita"></p><cite id="iti-ref"></cite><a class="leer" id="iti-leer" target="_blank" rel="noopener" hidden>Leer el texto completo</a></blockquote>
       </article>
 
       <article class="practica grande" aria-labelledby="iti-l2">
         <h3 class="sello" id="iti-l2">Práctica del día</h3>
-        <p class="atento" id="iti-atento"></p>
-        <p class="gesto" id="iti-gesto"></p>
-        <div class="acciones"><button type="button" class="btn sec" id="iti-recordar" aria-pressed="false">Recordármelo durante el día</button></div>
+        <p class="atento larga" id="iti-atento"></p>
       </article>
 
       <div class="seguir">
-        <span class="t"><b id="seguir-t">Seguir el itinerario</b><small>Aparece al abrir la app y llega un aviso cada mañana.</small></span>
+        <span class="t"><b id="seguir-t">Seguir el itinerario</b><small>Muestra la meditación y la práctica de cada día al abrir la app.</small></span>
         <button type="button" class="llave" id="seguir" role="switch" aria-checked="true" aria-labelledby="seguir-t"></button>
       </div>
-      <p class="nota chica">Los textos son de ejemplo. Aquí el itinerario viene encendido para que se vea; en la app, cada uno lo enciende si quiere.</p>
+      <p class="nota chica">Las citas se transcriben tal cual de sus fuentes: Juan Taulero, Sermones (traducción de Salvador Sandoval O.P., revisada por fray Julián de Cos O.P., en dominicos.org); Maestro Eckhart, «Del nacimiento eterno» (sermón Dum medium silentium); y textos de elsantonombre.org.</p>
     </section>
 
     <!-- TABLÓN -->
     <section class="view" id="v-tablon" hidden>
       <h2>Tablón de anuncios</h2>
-      <p class="nota">Anuncios y eventos de la Fraternidad</p>
+      <p class="nota">Avisos de la Fraternidad</p>
       <div class="tablon" id="tablon"></div>
 
       <h2>Próximos eventos</h2>
-      <p class="nota">Los del cartel del mes, en tu hora local</p>
+      <p class="nota">Los del cartel de diciembre, en tu hora local</p>
       <div class="proxima" id="evento-1"></div>
       <ul class="lista" id="eventos"></ul>
-      <div class="acciones"><button type="button" class="btn sec" data-demo="En la app, aquí se ve el cartel de eventos del mes.">Ver el cartel del mes</button></div>
-
-      <div class="seguir">
-        <span class="t"><b id="tablon-t">Recibir los avisos</b><small>Uno por cada anuncio nuevo, y otro el día antes de cada evento.</small></span>
-        <button type="button" class="llave" id="tablon-avisos" role="switch" aria-checked="true" aria-labelledby="tablon-t"></button>
+      <p class="nota chica" id="eventos-nota">Si es la primera vez que participas, entra unos 15 minutos antes. Al comenzar, la sala se cierra a nuevos ingresos.</p>
+      <div class="acciones">
+        <a class="btn sec" href="https://elsantonombre.org/wp-content/uploads/2026/12/eventos-fraternidad-diciembre-2026-corregido.png" target="_blank" rel="noopener">Ver el cartel del mes</a>
+        <a class="btn sec" href="https://elsantonombre.org/eventos-2/" target="_blank" rel="noopener">Eventos en el blog</a>
       </div>
-      <p class="nota chica">Anuncios y eventos de ejemplo. En la app, los anuncios son los que hoy publica Candelas en el tablón de WhatsApp, y los eventos, los del cartel.</p>
     </section>
 
     <!-- BLOG -->
     <section class="view" id="v-blog" hidden>
       <h2>Blog</h2>
-      <div class="buscar">
+      <form class="buscar" id="buscar-form" action="https://elsantonombre.org/" method="get" target="_blank" role="search">
         <label for="buscar">Buscar en el blog</label>
-        <input id="buscar" type="search" autocomplete="off" placeholder="Palabra o título">
-      </div>
+        <input id="buscar" name="s" type="search" autocomplete="off" enterkeyhint="search" placeholder="Palabra o título">
+      </form>
+      <div class="filas" id="buscar-todo" hidden></div>
       <h3>Secciones</h3>
       <div class="cajas">
-        <button class="caja" type="button" data-demo="En la app, esta sección se abre aquí dentro.">Oraciones<span aria-hidden="true">→</span></button>
-        <button class="caja" type="button" data-demo="En la app, esta sección se abre aquí dentro.">Senderos hacia el Amor<span aria-hidden="true">→</span></button>
-        <button class="caja" type="button" data-demo="En la app, esta sección se abre aquí dentro.">Cuatro pilares<span aria-hidden="true">→</span></button>
-        <button class="caja" type="button" data-demo="En la app, esta sección se abre aquí dentro.">Personas<span aria-hidden="true">→</span></button>
-        <button class="caja" type="button" data-demo="En la app, esta sección se abre aquí dentro.">Otros ámbitos<span aria-hidden="true">→</span></button>
-        <button class="caja" type="button" data-demo="En la app, esta sección se abre aquí dentro.">Contacto<span aria-hidden="true">→</span></button>
+        <a class="caja" href="https://elsantonombre.org/momentos-de-oracion-2/" target="_blank" rel="noopener">Oraciones<span aria-hidden="true">→</span></a>
+        <a class="caja" href="https://elsantonombre.org/senderos-hacia-el-amor/" target="_blank" rel="noopener">Senderos hacia el Amor<span aria-hidden="true">→</span></a>
+        <a class="caja" href="https://elsantonombre.org/cuatro-pilares-de-nuestra-espiritualidad/" target="_blank" rel="noopener">Cuatro pilares<span aria-hidden="true">→</span></a>
+        <a class="caja" href="https://elsantonombre.org/personas-lugares-y-experiencias/" target="_blank" rel="noopener">Personas<span aria-hidden="true">→</span></a>
+        <a class="caja" href="https://elsantonombre.org/otros-ambitos/" target="_blank" rel="noopener">Otros ámbitos<span aria-hidden="true">→</span></a>
+        <a class="caja" href="https://elsantonombre.org/contacto-2/" target="_blank" rel="noopener">Contacto<span aria-hidden="true">→</span></a>
       </div>
       <h3>Últimas entradas</h3>
       <div class="filas" id="entradas"></div>
-      <p class="nota" id="sin-resultados" hidden>Sin resultados. En este ejemplo solo se busca entre las seis últimas entradas.</p>
+      <p class="nota" id="sin-resultados" hidden>Ninguna de las últimas entradas coincide.</p>
+      <div class="filas">
+        <a class="fila" href="https://elsantonombre.org/todas-las-publicaciones/" target="_blank" rel="noopener">
+          <span class="t"><b>Todas las publicaciones</b><small>El archivo completo del blog</small></span><span class="go" aria-hidden="true">›</span>
+        </a>
+      </div>
     </section>
 
     <!-- CANALES -->
@@ -441,16 +458,14 @@ h3{font-family:var(--body);font-size:12.5px;letter-spacing:.2em;text-transform:u
         <button type="button" role="tab" id="c-tab-2" aria-selected="false" aria-controls="c-2">La oración incesante</button>
       </div>
       <div class="panel" id="c-1" role="tabpanel" aria-labelledby="c-tab-1">
-        <h3>Cursos</h3>
-        <div class="filas" data-videos="Curso abierto de Filocalía 2020/21|Curso de Fenomenología del Psiquismo (básico)"></div>
+        <h3>El canal</h3>
+        <div class="filas" data-videos="canal"></div>
         <h3>Listas</h3>
-        <div class="filas" data-videos="Caminando junto al peregrino ruso|La práctica de la Presencia de Dios|Pinceladas contemplativas|Lecturas para encender el corazón|Entrevistas del Santo Nombre|Prácticas sugeridas"></div>
+        <div class="filas" data-videos="listas"></div>
       </div>
       <div class="panel" id="c-2" role="tabpanel" aria-labelledby="c-tab-2" hidden>
-        <h3>Lista del mes</h3>
-        <div class="filas" data-videos="Oraciones de la Fraternidad del Santo Nombre - Diciembre 2026"></div>
-        <h3>Por oración</h3>
-        <div class="filas" data-videos="Oficio matutino|Oración contemplativa|Oficio vespertino|Oficio nocturno"></div>
+        <h3>Las oraciones</h3>
+        <div class="filas" data-videos="oracion"></div>
       </div>
     </section>
 
@@ -499,6 +514,12 @@ h3{font-family:var(--body);font-size:12.5px;letter-spacing:.2em;text-transform:u
       <div class="filas">
         <a class="fila" href="https://elsantonombre.org/donaciones/" target="_blank" rel="noopener">
           <span class="t"><b>Donativos</b><small>Todo es gratuito y de libre acceso. Quien quiera, puede donar.</small></span><span class="go" aria-hidden="true">›</span>
+        </a>
+        <a class="fila" href="https://elsantonombre.org/sobre-la-fraternidad-del-santo-nombre/" target="_blank" rel="noopener">
+          <span class="t"><b>Sobre la Fraternidad</b><small>Presentación, en el blog</small></span><span class="go" aria-hidden="true">›</span>
+        </a>
+        <a class="fila" href="https://elsantonombre.org/haz-oir-tu-voz/" target="_blank" rel="noopener">
+          <span class="t"><b>Haz oír tu voz</b><small>Las direcciones de cada equipo</small></span><span class="go" aria-hidden="true">›</span>
         </a>
       </div>
 
@@ -559,10 +580,17 @@ h3{font-family:var(--body);font-size:12.5px;letter-spacing:.2em;text-transform:u
     var t = $('#toast'); t.textContent = msg; t.hidden = false;
     clearTimeout(toastT); toastT = setTimeout(function(){ t.hidden = true; }, 4200);
   }
-  document.addEventListener('click', function(e){
-    var b = e.target.closest ? e.target.closest('[data-demo]') : null;
-    if(b) aviso(b.getAttribute('data-demo'));
-  });
+
+  /* ---------- Enlaces de la Fraternidad ---------- */
+  var ZOOM_SALA = 'https://us02web.zoom.us/j/88619724529';   /* oratorio virtual: oraciones y eventos */
+  var YT_CANAL = 'https://www.youtube.com/@elsantonombre';
+  var YT_ORACION = 'https://www.youtube.com/@Laoracionincesante';
+  var YT_LISTA = 'https://www.youtube.com/playlist?list=';
+  function enlace(cls, txt, href){
+    var a = el('a', cls, txt); a.href = href;
+    if(href.indexOf('mailto:') !== 0){ a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  }
 
   /* ---------- Pestañas ---------- */
   var VISTAS = ['hoy','itinerario','tablon','blog','canales','oracion','fraternidad'];
@@ -593,20 +621,19 @@ h3{font-family:var(--body);font-size:12.5px;letter-spacing:.2em;text-transform:u
   mostrar((location.hash || '').replace('#',''));
 
   /* ---------- Hoy: próximas oraciones ---------- */
-  /* Horas de España (Madrid); días: 0 = domingo … 6 = sábado, contados en España. */
+  /* Horas de España (Madrid); días: 0 = domingo … 6 = sábado, contados en España.
+     Todas son en la sala de Zoom; «yt» marca las que además se transmiten por YouTube. */
   var TZ = 'Europe/Madrid';
   var DUR = 30 * 60000;
   var ORACIONES = [
-    {id:'nocturno',      nombre:'Oficio nocturno',        h:1,  m:55, dias:[2,3,4,5,6]},
+    {id:'nocturno',      nombre:'Oficio nocturno',        h:1,  m:55, dias:[2,3,4,5,6], yt:true},
     {id:'silencio-1',    nombre:'Oración de silencio',    h:6,  m:55, dias:[1,2,3,4,5]},
-    {id:'matutino',      nombre:'Oficio matutino',        h:10, m:55, dias:[1,2,3,4,5]},
+    {id:'matutino',      nombre:'Oficio matutino',        h:10, m:55, dias:[1,2,3,4,5], yt:true},
     {id:'silencio-2',    nombre:'Oración de silencio',    h:15, m:55, dias:[1,2,3,4,5]},
-    {id:'contemplativa', nombre:'Oración contemplativa',  h:16, m:55, dias:[1,2,3,4,5]},
-    {id:'vespertino',    nombre:'Oficio vespertino',      h:20, m:25, dias:[1,2,3,4,5]},
+    {id:'contemplativa', nombre:'Oración contemplativa',  h:16, m:55, dias:[1,2,3,4,5], yt:true},
+    {id:'vespertino',    nombre:'Oficio vespertino',      h:20, m:25, dias:[1,2,3,4,5], yt:true},
     {id:'intercesion',   nombre:'Oración de intercesión', h:20, m:25, dias:[6]}
   ];
-  var BELL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.6a2 2 0 0 0 4 0" fill="none"/></svg>';
-
   function partes(date){
     var o = {};
     new Intl.DateTimeFormat('en-GB', {timeZone:TZ, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'})
@@ -651,18 +678,8 @@ h3{font-family:var(--body);font-size:12.5px;letter-spacing:.2em;text-transform:u
     if(h < 24) return 'empieza en ' + h + ' h' + (r ? ' ' + r + ' min' : '');
     return '';
   }
-  var avisos = store.get('sn-avisos', []);
-  if(!Array.isArray(avisos)) avisos = [];
-  function alternaAviso(id){
-    var i = avisos.indexOf(id);
-    if(i < 0){ avisos.push(id); aviso('Aviso marcado. En este ejemplo no se envía nada; en la app llegaría unos minutos antes.'); }
-    else { avisos.splice(i, 1); aviso('Aviso quitado.'); }
-    store.set('sn-avisos', avisos);
-    pintaHoy();
-  }
   function pintaHoy(){
     var ahora = new Date();
-    var foco = document.activeElement && document.activeElement.getAttribute ? document.activeElement.getAttribute('data-aviso') : null;
     var fecha = ahora.toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'});
     $('#fecha').textContent = fecha; $('#iti-fecha').textContent = fecha;
     try{
@@ -676,102 +693,174 @@ h3{font-family:var(--body);font-size:12.5px;letter-spacing:.2em;text-transform:u
     if(!lista.length) return;
 
     var p = lista[0];
-    var f = falta(p.t, ahora), dl = diaLocal(p.t, ahora);
+    var f = falta(p.t, ahora), dl = diaLocal(p.t, ahora), enCurso = p.t <= ahora.getTime();
     box.appendChild(el('p', 'nombre', p.o.nombre));
     box.appendChild(el('p', 'hora', fmtHora(p.t)));
     box.appendChild(el('p', 'cuando', mayus(dl) + (f ? ' · ' + f : '')));
     var acc = el('div', 'acciones');
-    var entrar = el('button', 'btn', 'Entrar a la oración'); entrar.type = 'button';
-    entrar.setAttribute('data-demo', 'En la app, este botón abre directamente el Zoom de la oración.');
-    var on = avisos.indexOf(p.o.id) >= 0;
-    var av = el('button', 'btn sec', on ? 'Aviso puesto' : 'Avisarme'); av.type = 'button';
-    av.setAttribute('aria-pressed', on ? 'true' : 'false'); av.setAttribute('data-aviso', p.o.id + '@0');
-    av.addEventListener('click', function(){ alternaAviso(p.o.id); });
-    acc.appendChild(entrar); acc.appendChild(av); box.appendChild(acc);
+    if(enCurso && p.o.yt){
+      acc.appendChild(enlace('btn', 'Seguir en YouTube', YT_ORACION + '/live'));
+      acc.appendChild(enlace('btn sec', 'Zoom', ZOOM_SALA));
+    } else {
+      acc.appendChild(enlace('btn', 'Entrar al Zoom', ZOOM_SALA));
+      if(p.o.yt) acc.appendChild(enlace('btn sec', 'Ver en YouTube', YT_ORACION + '/live'));
+    }
+    box.appendChild(acc);
+    box.appendChild(el('p', 'sala', enCurso
+      ? 'La oración ya comenzó. Al comenzar, la sala de Zoom se cierra a nuevos ingresos.'
+      : 'Entra al Zoom unos minutos antes: al comenzar la oración, la sala se cierra.'));
 
-    lista.slice(1).forEach(function(x, i){
+    lista.slice(1).forEach(function(x){
       var li = el('li');
       li.appendChild(el('span', 'h', fmtHora(x.t)));
-      var t = el('span', 't'); t.appendChild(el('b', '', x.o.nombre)); t.appendChild(el('span', '', mayus(diaLocal(x.t, ahora)))); li.appendChild(t);
-      var puesto = avisos.indexOf(x.o.id) >= 0;
-      var b = el('button', 'campana'); b.type = 'button'; b.innerHTML = BELL;
-      b.setAttribute('aria-pressed', puesto ? 'true' : 'false');
-      b.setAttribute('aria-label', (puesto ? 'Quitar el aviso de: ' : 'Avisarme de: ') + x.o.nombre);
-      b.setAttribute('data-aviso', x.o.id + '@' + (i + 1));
-      b.addEventListener('click', function(){ alternaAviso(x.o.id); });
-      li.appendChild(b); ul.appendChild(li);
+      var t = el('span', 't'); t.appendChild(el('b', '', x.o.nombre));
+      t.appendChild(el('span', '', mayus(diaLocal(x.t, ahora)) + ' · ' + (x.o.yt ? 'Zoom y YouTube' : 'Solo Zoom'))); li.appendChild(t);
+      ul.appendChild(li);
     });
-    if(foco){ var again = $('[data-aviso="' + foco + '"]'); if(again) again.focus(); }
   }
   pintaHoy();
   setInterval(pintaHoy, 30000);
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) pintaHoy(); });
 
-  /* ---------- Itinerario: una meditación y una atención para cada día ---------- */
-  /* Semana de ejemplo, de lunes (0) a domingo (6). Los textos definitivos los escribe la Fraternidad. */
-  var SEMANA = {
-    titulo: 'La guarda del corazón',
+  /* ---------- Itinerario: una meditación y una práctica para cada día ---------- */
+  /* Adviento y Navidad, del 17 al 31 de diciembre de 2026. Las citas son literales, con su fuente;
+     las prácticas son las del documento «Itinerario diario · Adviento y Navidad». */
+  var BLOG = 'https://elsantonombre.org/';
+  var TAULERO_1 = 'Juan Taulero, Sermón 1, para la fiesta de Navidad, ';
+  var ECKHART = 'Maestro Eckhart, Del nacimiento eterno, ';
+  var ITI = {
+    titulo: 'Adviento y Navidad',
     dias: [
-      {dia:'lunes', letra:'L', tema:'Entrar en el aposento',
-       cita:'Cuando vayas a orar, entra en tu aposento y, después de cerrar la puerta, ora a tu Padre, que está allí, en lo secreto.', ref:'Mateo 6, 6',
-       texto:'El aposento es el corazón. No hace falta ir lejos para orar: basta recoger la atención, que anda dispersa, y traerla hacia adentro. Hoy empezamos por ahí, por volver.',
-       atento:'Trata de estar atento a las puertas.', gesto:'Cada vez que cruces una, vuelve un instante al Nombre de Jesús.'},
-      {dia:'martes', letra:'M', tema:'Orar sin cesar',
-       cita:'Orad sin cesar.', ref:'1 Tesalonicenses 5, 17',
-       texto:'La oración incesante no consiste en decir muchas palabras, sino en no soltar el recuerdo de Dios. La invocación breve, unida a la respiración, va haciendo de ese recuerdo una costumbre del corazón.',
-       atento:'Trata de estar atento a tu respiración.', gesto:'En cada espera del día, en la fila o antes de responder un mensaje, respira y pronuncia el Nombre.'},
-      {dia:'miércoles', letra:'X', tema:'La guarda del corazón',
-       cita:'Por encima de todo cuidado, guarda tu corazón, porque de él brotan las fuentes de la vida.', ref:'Proverbios 4, 23',
-       texto:'Los Padres llaman sobriedad a esta vigilancia: ver llegar el pensamiento antes de que nos arrastre. No se trata de pelear con él, sino de no seguirlo y regresar a la oración.',
-       atento:'Trata de estar atento al primer pensamiento que te quita la paz.', gesto:'Míralo llegar, no lo sigas y vuelve al Nombre.'},
-      {dia:'jueves', letra:'J', tema:'Fiel en lo pequeño',
-       cita:'El que es fiel en lo mínimo, lo es también en lo mucho.', ref:'Lucas 16, 10',
-       texto:'La presencia de Dios se aprende en los gestos pequeños: lavar un plato, subir una escalera, escuchar a alguien. Lo que se hace con atención se vuelve oración.',
-       atento:'Trata de estar atento a tus manos.', gesto:'Haz una sola cosa a la vez, y hazla en presencia de Dios.'},
-      {dia:'viernes', letra:'V', tema:'Ten compasión de mí',
-       cita:'¡Hijo de David, Jesús, ten compasión de mí!', ref:'Marcos 10, 47',
-       texto:'El ciego del camino no explica nada: llama. La oración de Jesús nace de ese grito sencillo, que reconoce la propia pobreza y lo espera todo de la misericordia.',
-       atento:'Trata de estar atento a los rostros.', gesto:'Por cada persona que encuentres, di por dentro: Señor, ten piedad de nosotros.'},
-      {dia:'sábado', letra:'S', tema:'El silencio',
-       cita:'Mantengo mi alma en paz y silencio, como niño destetado en el regazo de su madre.', ref:'Salmo 131, 2',
-       texto:'El silencio no es un vacío: es un descanso confiado. Callan las palabras, se aquieta el pensamiento y queda la atención sencilla de quien se sabe sostenido.',
-       atento:'Trata de estar atento a los ruidos que eliges.', gesto:'Deja hoy un rato sin pantalla ni música, y quédate ahí.'},
-      {dia:'domingo', letra:'D', tema:'Dar gracias',
-       cita:'Dad gracias en toda ocasión.', ref:'1 Tesalonicenses 5, 18',
-       texto:'La gratitud ensancha el corazón y lo vuelve hacia quien lo da todo. Quien agradece deja de mirar lo que falta y empieza a ver lo que recibe.',
-       atento:'Trata de estar atento a lo que recibes.', gesto:'Antes de cada comida, detente un momento y agradece en silencio.'}
+      {f:'2026-12-17', fiesta:'Comienzan las ferias mayores de Adviento', tema:'La espera serena',
+       cita:'Dios viene... ¿No lo sientes? Hay que callar y atentos velar.',
+       ref:'elsantonombre.org, «El tiempo de la presencia»', u:BLOG + '2026/11/29/tiempo-de-la-presencia/',
+       practica:'Cada vez que te toque esperar (una fila, un semáforo, una respuesta), convertí esa espera en vigilia: una invocación del Nombre, sin apuro y sin queja.'},
+      {f:'2026-12-18', tema:'Que nazca en mí',
+       cita:'Este nacimiento se produce siempre, dice Agustín. Pero cuando no se produce en mí, ¿de qué me sirve? ¡Que por lo contrario se produzca en mí, ésa es toda la cuestión!',
+       ref:ECKHART + '§ 1',
+       practica:'Elegí una tarea que hacés por costumbre y hacela hoy con presencia entera, como lugar donde Él puede nacer.'},
+      {f:'2026-12-19', tema:'Recoger lo disperso',
+       cita:'La potencia unida, como suele decirse, es más fuerte que la dispersa.',
+       ref:TAULERO_1 + '§ 3',
+       practica:'Una cosa por vez. Cuando te descubras haciendo dos cosas a la vez, soltá una y volvé al Nombre.'},
+      {f:'2026-12-20', fiesta:'IV Domingo de Adviento', tema:'Hacer lugar en la posada',
+       cita:'¿Qué debe morir en mí para que nazca el Salvador en el corazón? ¿Qué debo sacar de mi vida, qué debo abandonar para dejarle espacio a Cristo?',
+       ref:'elsantonombre.org, «Hacer lugar en el corazón»', u:BLOG + '2023/12/24/hacer-lugar-en-el-corazon/',
+       practica:'Reconocé una falta que se te repite. Hoy, cada vez que asome, nombrala en silencio y poné el Nombre en su lugar.'},
+      {f:'2026-12-21', tema:'Vaciarse para recibir',
+       cita:'Vacíate para llenarte; sal, para poder entrar.',
+       ref:TAULERO_1 + '§ 4 (Taulero cita a san Agustín)',
+       practica:'Regalate un rato breve sin estímulos: sin pantalla, sin radio, sin lectura. Solo estar, y dejar que ese hueco sea para Él.'},
+      {f:'2026-12-22', tema:'Callar y dejar hacer',
+       cita:'Lo mejor y lo más magnífico a lo que se puede llegar en esta vida es callarse y dejar entonces actuar a Dios.',
+       ref:ECKHART + '§ 5',
+       practica:'Antes de responder o de opinar, un respiro con el Nombre. Hoy, decí un poco menos de lo que tenías pensado decir.'},
+      {f:'2026-12-23', tema:'Lo que hoy necesito',
+       cita:'Las condiciones externas en las que te encuentras al momento de preguntarte sobre ellas o sobre tu vida en general son, precisamente, las que necesitas.',
+       ref:'elsantonombre.org, «El nacimiento»', u:BLOG + '2024/12/24/sobre-las-condiciones/',
+       practica:'Ante lo que te incomoda de tu situación, no esperes a que cambie para estar en paz. Repetí, como propone el mismo texto: «Mi refugio, en el muy Alto; mi amparo, en el Altísimo».'},
+      {f:'2026-12-24', fiesta:'Nochebuena', tema:'El silencio de la Nochebuena',
+       cita:'Si Dios ha de hablar, el hombre tiene que guardar silencio; si Dios ha de entrar, hay que salir y dejarle sitio.',
+       ref:TAULERO_1 + '§ 8',
+       practica:'Entre los preparativos, guardá unos minutos de silencio antes de la cena. En la mesa, que tu primera palabra sea de gratitud.'},
+      {f:'2026-12-25', fiesta:'Natividad del Señor', tema:'El tercer nacimiento',
+       cita:'El tercer nacimiento se produce en toda alma santa, cada día y cada hora, cuando Dios todopoderoso nace en ella verdadera y espiritualmente por la gracia y el amor.',
+       ref:TAULERO_1 + '§ 1',
+       practica:'Recibí cada encuentro de hoy como lugar de ese nacimiento. Saludá interiormente a cada persona con el Nombre.'},
+      {f:'2026-12-26', fiesta:'San Esteban', tema:'Navidad en la mirada',
+       cita:'Simple y calladamente llevar nuestra atención a los ojos de esos seres queridos y en esa mirada busquemos ver aquello que los anima, eso que está detrás y bien al fondo de los ojos.',
+       ref:'elsantonombre.org, «Navidad en la mirada»', u:BLOG + '2022/12/23/navidad-en-la-mirada/',
+       practica:'En una conversación de hoy, mirá de veras y escuchá sin preparar tu respuesta.'},
+      {f:'2026-12-27', fiesta:'Sagrada Familia', tema:'Hijos del mismo Padre',
+       cita:'Tú también has nacido ahí como hijo del mismo Padre celestial y de nadie más; y él también te da a ti la fuerza.',
+       ref:ECKHART + '§ 11',
+       practica:'Ante quien te cuesta en casa, recordá en silencio que es hijo del mismo Padre. Hacé por esa persona un servicio concreto sin que te lo pida.'},
+      {f:'2026-12-28', fiesta:'Santos Inocentes', tema:'El dolor que hace nacer',
+       cita:'¡Que no nos asuste el dolor que sobrevenga! Solo que estamos naciendo.',
+       ref:'elsantonombre.org, «La luz te parte»', u:BLOG + '2025/12/25/la-luz-te-parte/',
+       practica:'Cuando aparezca una pérdida o un malestar, no lo rechaces de entrada. Preguntate qué está naciendo y ofrecelo con el Nombre.'},
+      {f:'2026-12-29', tema:'Cuidar la chispa',
+       cita:'A todos los que desean este nacimiento se les da una centellita de él, que estimula y alimenta su anhelo, y lo enciende en deseos de [recibir] más.',
+       ref:'Juan Taulero, Sermón 55, para la fiesta de la Natividad de la Virgen María, § 1',
+       practica:'Elegí una renuncia pequeña (un gusto innecesario, un rato de distracción) y ofrecela para mantener vivo el deseo.'},
+      {f:'2026-12-30', tema:'Orar sin imágenes',
+       cita:'Cuanto más libre de imágenes estés, más preparado estarás para recibir su acción y cuanto más vuelto hacia tu interior y más olvidadizo, más cerca estarás de él.',
+       ref:ECKHART + '§ 6',
+       practica:'En la oración de hoy, el Nombre solo, sin armar imágenes ni discursos. Cuando aparezca un pensamiento, volvé con suavidad.'},
+      {f:'2026-12-31', fiesta:'Último día del año', tema:'La práctica hace el arte',
+       cita:'La madre espiritual de este nacimiento deberá convertir este apacible silencio en costumbre, para que por la costumbre nazca finalmente el hábito. […] Pues la práctica hace el arte.',
+       ref:TAULERO_1 + '§ 8',
+       practica:'No hagas grandes propósitos para el año nuevo. Elegí un momento fijo de oración diaria y comprometete solo a eso.'}
     ]
   };
-  function indiceHoy(){ return (new Date().getDay() + 6) % 7; }
-  var diaVisto = indiceHoy();
+  var LETRAS = ['D','L','M','X','J','V','S'];
+  function claveLocal(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function fechaDe(f){ var p = f.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function largaDe(f){ return fechaDe(f).toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'}).replace(',', ''); }
+  var PRIMERO = ITI.dias[0].f, ULTIMO = ITI.dias[ITI.dias.length - 1].f;
+  /* Índice del día de hoy en el itinerario; -1 si hoy cae fuera (antes del comienzo o después del final). */
+  function indiceHoy(){
+    var k = claveLocal(new Date());
+    for(var i = 0; i < ITI.dias.length; i++) if(ITI.dias[i].f === k) return i;
+    return -1;
+  }
+  function porDefecto(){
+    var h = indiceHoy(); if(h >= 0) return h;
+    return claveLocal(new Date()) < PRIMERO ? 0 : ITI.dias.length - 1;
+  }
+  var diaVisto = porDefecto(), eligio = false;
   var sem = $('#semana');
-  SEMANA.dias.forEach(function(d, i){
-    var b = el('button', '', d.letra); b.type = 'button';
-    b.setAttribute('aria-label', mayus(d.dia));
-    b.addEventListener('click', function(){ diaVisto = i; pintaItinerario(); surgePractica('itinerario'); });
+  ITI.dias.forEach(function(d, i){
+    var fd = fechaDe(d.f);
+    var b = el('button'); b.type = 'button';
+    b.appendChild(el('small', '', LETRAS[fd.getDay()])); b.appendChild(el('b', '', fd.getDate()));
+    b.setAttribute('aria-label', mayus(largaDe(d.f)));
+    b.addEventListener('click', function(){ diaVisto = i; eligio = true; pintaItinerario(); surgePractica('itinerario'); });
     sem.appendChild(b);
   });
+  function centraDia(){
+    var b = $$('#semana button')[diaVisto]; if(!b) return;
+    sem.scrollLeft = b.offsetLeft - (sem.clientWidth - b.offsetWidth) / 2;
+  }
   function pintaItinerario(){
-    var hoy = indiceHoy(), d = SEMANA.dias[diaVisto], h = SEMANA.dias[hoy], esHoy = (diaVisto === hoy);
+    if(!eligio) diaVisto = porDefecto();
+    var hoy = indiceHoy(), k = claveLocal(new Date());
+    var d = ITI.dias[diaVisto], esHoy = (diaVisto === hoy), fd = fechaDe(d.f);
     $$('#semana button').forEach(function(b, i){
       b.className = (i === hoy) ? 'hoy' : '';
       b.setAttribute('aria-pressed', i === diaVisto ? 'true' : 'false');
     });
-    $('#iti-semana').textContent = 'Esta semana · ' + SEMANA.titulo;
-    $('#iti-l1').textContent = esHoy ? 'Hoy meditamos' : 'Meditación del ' + d.dia;
-    $('#iti-l2').textContent = esHoy ? 'Práctica del día' : 'Práctica del ' + d.dia;
+    $('#iti-semana').textContent = ITI.titulo + ' · ' +
+      (k < PRIMERO ? 'Comienza el ' + largaDe(PRIMERO) : (k > ULTIMO ? 'Terminó el ' + largaDe(ULTIMO).replace(/^\S+\s/, '') : 'Del 17 al 31 de diciembre'));
+    $('#iti-l1').textContent = esHoy ? 'Hoy meditamos' : mayus(largaDe(d.f));
+    $('#iti-l2').textContent = esHoy ? 'Práctica del día' : 'Práctica del ' + fd.toLocaleDateString('es-ES', {weekday:'long'}) + ' ' + fd.getDate();
+    var fi = $('#iti-fiesta'); fi.textContent = d.fiesta || ''; fi.hidden = !d.fiesta;
     $('#iti-tema').textContent = d.tema;
     $('#iti-cita').textContent = d.cita;
     $('#iti-ref').textContent = d.ref;
-    $('#iti-texto').textContent = d.texto;
-    $('#iti-atento').textContent = d.atento;
-    $('#iti-gesto').textContent = d.gesto;
-    $('#hoy-iti-frase').textContent = h.cita;
-    $('#hoy-iti-ref').textContent = h.ref;
-    $('#hoy-iti-atento').textContent = h.atento;
-    $('#hoy-iti-gesto').textContent = h.gesto;
+    var leer = $('#iti-leer'); leer.hidden = !d.u; if(d.u) leer.href = d.u; else leer.removeAttribute('href');
+    $('#iti-atento').textContent = d.practica;
+
+    /* Tarjeta de Hoy: la meditación y la práctica del día; fuera de las fechas, solo el aviso. */
+    var card = $('#hoy-iti'), h = hoy >= 0 ? ITI.dias[hoy] : null;
+    card.classList.toggle('fuera', !h);
+    $('#hoy-iti-practica').hidden = !h;
+    if(h){
+      $('#hoy-iti-eti').textContent = 'Hoy meditamos';
+      $('#hoy-iti-frase').textContent = h.cita;
+      $('#hoy-iti-ref').textContent = h.ref;
+      $('#hoy-iti-atento').textContent = h.practica;
+      $('#hoy-iti-abrir').textContent = 'Abrir el itinerario';
+    } else {
+      var antes = k < PRIMERO;
+      $('#hoy-iti-eti').textContent = 'Itinerario de ' + ITI.titulo;
+      $('#hoy-iti-frase').textContent = antes ? 'Comienza el ' + largaDe(PRIMERO) : 'Terminó el ' + largaDe(ULTIMO).replace(/^\S+\s/, '');
+      $('#hoy-iti-ref').textContent = antes ? 'Una meditación y una práctica para cada día' : '';
+      $('#hoy-iti-abrir').textContent = antes ? 'Ver los días que vienen' : 'Volver a recorrerlo';
+    }
   }
   pintaItinerario();
+  alMostrar.push(function(v){ if(v === 'itinerario') centraDia(); }); centraDia();
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) pintaItinerario(); });
   /* La práctica surge y destella una vez cada vez que aparece: al abrir, al entrar a la pestaña
      y al cambiar de día. Si está más abajo, espera a que entre en pantalla para que se vea. */
@@ -788,22 +877,11 @@ h3{font-family:var(--body);font-size:12.5px;letter-spacing:.2em;text-transform:u
   }catch(e){ ojo = null; }
   function surgePractica(v){
     var b = v === 'hoy' ? $('#hoy-iti .practica') : (v === 'itinerario' ? $('#v-itinerario .practica') : null);
-    if(!b) return;
+    if(!b || b.hidden) return;
     if(armadas.indexOf(b) < 0) armadas.push(b);
     if(ojo){ ojo.unobserve(b); ojo.observe(b); } else juega(b);
   }
   alMostrar.push(surgePractica); surgePractica(vistaActual);
-
-  var recordar = $('#iti-recordar'), recOn = store.get('sn-iti-recordar', false) === true;
-  function pintaRecordar(){
-    recordar.setAttribute('aria-pressed', recOn ? 'true' : 'false');
-    recordar.textContent = recOn ? 'Recordatorio puesto' : 'Recordármelo durante el día';
-  }
-  pintaRecordar();
-  recordar.addEventListener('click', function(){
-    recOn = !recOn; store.set('sn-iti-recordar', recOn); pintaRecordar();
-    aviso(recOn ? 'Recordatorio puesto. En este ejemplo no se envía nada; en la app llegarían tres avisos suaves a lo largo del día.' : 'Recordatorio quitado.');
-  });
 
   var llave = $('#seguir'), sigue = store.get('sn-iti-seguir', true) !== false;
   function pintaSeguir(){
@@ -813,15 +891,13 @@ h3{font-family:var(--body);font-size:12.5px;letter-spacing:.2em;text-transform:u
   pintaSeguir();
   llave.addEventListener('click', function(){
     sigue = !sigue; store.set('sn-iti-seguir', sigue); pintaSeguir();
-    aviso(sigue ? 'Itinerario encendido. Aparece en Hoy y, en la app, llega un aviso cada mañana.' : 'Itinerario apagado. Ya no aparece en Hoy ni llegan avisos.');
+    aviso(sigue ? 'Itinerario encendido. Aparece en Hoy.' : 'Itinerario apagado. Ya no aparece en Hoy.');
   });
 
-  /* ---------- Tablón de anuncios (ejemplos; en la app, los del tablón de WhatsApp) ---------- */
-  var ANUNCIOS = [
-    {id:'a3', f:'10 de diciembre', t:'Nueva clase en el canal', x:'Ya está publicada una nueva clase del curso de Filocalía. La encuentras en Canales.'},
-    {id:'a2', f:'8 de diciembre',  t:'Cartel de diciembre', x:'Ya está el cartel con las actividades del mes. Lo encuentras aquí abajo, junto a los próximos eventos.'},
-    {id:'a1', f:'5 de diciembre',  t:'Bienvenida a los nuevos', x:'Esta semana se sumaron hermanos de varios países. Si es tu caso, el equipo de acogida te orienta.'}
-  ];
+  /* ---------- Tablón de anuncios ---------- */
+  /* Todavía no hay una fuente desde donde cargar los anuncios: queda vacío, sin inventar nada.
+     Cada anuncio: {id, f:'10 de diciembre', t:'Título', x:'Texto'}, el más nuevo primero. */
+  var ANUNCIOS = [];
   var vistoHasta = store.get('sn-tablon-visto', '');
   var hayNuevo = ANUNCIOS.length > 0 && vistoHasta !== ANUNCIOS[0].id;
   (function(){
@@ -833,6 +909,7 @@ h3{font-family:var(--body);font-size:12.5px;letter-spacing:.2em;text-transform:u
       art.appendChild(meta); art.appendChild(el('b', '', a.t)); art.appendChild(el('p', '', a.x));
       cont.appendChild(art);
     });
+    if(!ANUNCIOS.length) cont.appendChild(el('p', 'vacio', 'Por ahora no hay anuncios.'));
     var h = $('#hoy-anuncio');
     if(ANUNCIOS.length){ $('small', h).textContent = 'Tablón de anuncios · ' + ANUNCIOS[0].f; $('b', h).textContent = ANUNCIOS[0].t; }
     else h.hidden = true;
@@ -843,42 +920,53 @@ h3{font-family:var(--body);font-size:12.5px;letter-spacing:.2em;text-transform:u
     tabTablon.classList.toggle('novedad', hayNuevo);
   }
   alMostrar.push(marcaTablon); marcaTablon(vistaActual);
-  var llaveT = $('#tablon-avisos'), avisaT = store.get('sn-tablon-avisos', true) !== false;
-  llaveT.setAttribute('aria-checked', avisaT ? 'true' : 'false');
-  llaveT.addEventListener('click', function(){
-    avisaT = !avisaT; store.set('sn-tablon-avisos', avisaT);
-    llaveT.setAttribute('aria-checked', avisaT ? 'true' : 'false');
-    aviso(avisaT ? 'Avisos encendidos. En este ejemplo no se envía nada; en la app llega uno por cada anuncio y otro el día antes de cada evento.' : 'Avisos del tablón apagados.');
-  });
 
-  /* ---------- Eventos (ejemplos; en la app, los del cartel del mes) ---------- */
-  /* «en» son los días que faltan, contados en España, para que el primero caiga siempre mañana. */
+  /* ---------- Eventos: los del cartel de diciembre de 2026 (página «Eventos» del blog) ---------- */
+  /* Fecha y hora de España. «zoom» es el enlace para entrar; «correo», a quién pedirlo cuando el evento tiene enlace propio. */
   var EVENTOS = [
-    {en:1,  h:17, m:0,  t:'Encuentro con el Evangelio'},
-    {en:9,  h:18, m:30, t:'Charla abierta sobre la Filocalía'},
-    {en:19, h:17, m:0,  t:'Encuentro fraterno'}
+    {a:2026, me:12, d:13, h:19, m:0, t:'Eucaristía del Santo Nombre', zoom:ZOOM_SALA},
+    {a:2026, me:12, d:16, h:19, m:0, t:'Curso de mística', x:'Antonio Blay: desarrollo personal y despertar espiritual, con Javi Martínez', zoom:ZOOM_SALA},
+    {a:2026, me:12, d:19, h:17, m:0, t:'Encuentro fraternal', zoom:ZOOM_SALA},
+    {a:2026, me:12, d:20, h:20, m:0, t:'Lectio Fraternus', x:'Lectio divina en grupo: Palabra, silencio y fraternidad.', info:BLOG + 'lectio-fraternus/', zoom:ZOOM_SALA},
+    {a:2026, me:12, d:21, h:18, m:0, t:'Enseñanza del corazón', x:'Una escuela de aproximación a los Evangelios.', info:BLOG + 'ensenanza-del-corazon/', correo:'elsantonombre.edcorazon@gmail.com'}
   ];
-  var ZOOM = 'En la app, este botón abre directamente el Zoom del evento.';
-  function horaEvento(ev, ahora){
-    var p;
-    try{ p = partes(ahora); }catch(e){ p = {year:ahora.getFullYear(), month:ahora.getMonth()+1, day:ahora.getDate()}; }
-    var guess = Date.UTC(p.year, p.month-1, p.day + ev.en, ev.h, ev.m);
+  var DUR_EVENTO = 90 * 60000;
+  function horaEvento(ev){
+    var guess = Date.UTC(ev.a, ev.me - 1, ev.d, ev.h, ev.m);
     return guess - desfase(new Date(guess)) * 60000;
   }
   function pintaEventos(){
     var ahora = new Date(), box = $('#evento-1'), ul = $('#eventos'), fila = $('#hoy-evento');
     box.textContent = ''; ul.textContent = '';
-    EVENTOS.forEach(function(ev, i){
-      var t = horaEvento(ev, ahora), d = new Date(t), dl = diaLocal(t, ahora);
+    var quedan = EVENTOS.map(function(ev){ return {ev:ev, t:horaEvento(ev)}; })
+      .filter(function(x){ return x.t + DUR_EVENTO > ahora.getTime(); })
+      .sort(function(a, b){ return a.t - b.t; });
+    $('#eventos-nota').hidden = !quedan.length;
+    if(!quedan.length){
+      box.appendChild(el('p', 'nombre', 'Cartel de diciembre'));
+      box.appendChild(el('p', 'evento-x', 'Ya pasaron los eventos de este mes. Los del mes próximo aparecerán aquí cuando se publique el cartel.'));
+      fila.hidden = true;
+      return;
+    }
+    quedan.forEach(function(x, i){
+      var ev = x.ev, t = x.t, d = new Date(t), dl = diaLocal(t, ahora);
       var cerca = (dl === 'hoy' || dl === 'mañana');
       if(i === 0){
         var larga = d.toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'});
         box.appendChild(el('p', 'nombre', cerca ? mayus(dl) + ' · ' + larga : larga));
         box.appendChild(el('p', 'evento-t', ev.t));
+        if(ev.x || ev.info){
+          var px = el('p', 'evento-x', ev.x ? ev.x + (ev.info ? ' ' : '') : '');
+          if(ev.info) px.appendChild(enlace('', 'Qué es', ev.info));
+          box.appendChild(px);
+        }
         box.appendChild(el('p', 'cuando', fmtHora(t) + ' en tu hora local'));
-        var acc = el('div', 'acciones');
-        var z = el('button', 'btn', 'Entrar al Zoom'); z.type = 'button'; z.setAttribute('data-demo', ZOOM);
-        acc.appendChild(z); box.appendChild(acc);
+        if(ev.zoom){
+          var acc = el('div', 'acciones'); acc.appendChild(enlace('btn', 'Entrar al Zoom', ev.zoom)); box.appendChild(acc);
+        } else if(ev.correo){
+          var pc = el('p', 'sala', 'Por Zoom, con enlace propio. Para recibirlo, escribe a ');
+          pc.appendChild(enlace('', ev.correo, 'mailto:' + ev.correo)); box.appendChild(pc);
+        }
         fila.hidden = !cerca;
         $('small', fila).textContent = 'Evento de ' + dl + ' · ' + fmtHora(t);
         $('b', fila).textContent = ev.t;
@@ -889,26 +977,45 @@ h3{font-family:var(--body);font-size:12.5px;letter-spacing:.2em;text-transform:u
       dia.appendChild(el('small', '', d.toLocaleDateString('es-ES', {month:'short'}).replace('.', ''))); li.appendChild(dia);
       var tx = el('span', 't'); tx.appendChild(el('b', '', ev.t));
       tx.appendChild(el('span', '', mayus(d.toLocaleDateString('es-ES', {weekday:'long'})) + ' · ' + fmtHora(t))); li.appendChild(tx);
-      var b = el('button', 'zoom', 'Zoom'); b.type = 'button'; b.setAttribute('aria-label', 'Entrar al Zoom de: ' + ev.t); b.setAttribute('data-demo', ZOOM);
-      li.appendChild(b); ul.appendChild(li);
+      var b = ev.zoom ? enlace('zoom', 'Zoom', ev.zoom) : (ev.correo ? enlace('zoom', 'Pedir enlace', 'mailto:' + ev.correo) : null);
+      if(b){ b.setAttribute('aria-label', (ev.zoom ? 'Entrar al Zoom de: ' : 'Pedir por correo el enlace de: ') + ev.t); li.appendChild(b); }
+      ul.appendChild(li);
     });
   }
   pintaEventos();
+  setInterval(pintaEventos, 60000);
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) pintaEventos(); });
 
-  /* ---------- Blog ---------- */
+  /* ---------- Blog: las últimas entradas, leídas del blog ---------- */
+  /* Se piden al blog cada vez que se abre la app. Esta lista es la copia de respaldo (10 de diciembre de 2026)
+     para cuando no hay conexión; después se usa la última que se haya podido leer. */
   var POSTS = [
-    {t:'El tiempo del secreto',            f:'10 de diciembre', u:'https://elsantonombre.org/2026/12/10/el-tiempo-del-secreto/'},
-    {t:'La canción de su corazón',         f:'8 de diciembre',  u:'https://elsantonombre.org/2026/12/08/la-cancion-de-su-corazon/'},
-    {t:'Una desnuda y pura atención',      f:'6 de diciembre',  u:'https://elsantonombre.org/2026/12/06/desnuda-y-pura-atencion/'},
-    {t:'¿Cómo volver al camino correcto?', f:'3 de diciembre',  u:'https://elsantonombre.org/2026/12/03/volver-al-camino-correcto/'},
-    {t:'El tiempo de la presencia',        f:'29 de noviembre', u:'https://elsantonombre.org/2026/11/29/tiempo-de-la-presencia/'},
-    {t:'Los disfraces de Dios',            f:'26 de noviembre', u:'https://elsantonombre.org/2026/11/26/los-disfraces-de-dios/'}
+    {t:'El tiempo del secreto',            d:'2026-12-10', u:BLOG + '2026/12/10/el-tiempo-del-secreto/'},
+    {t:'La canción de su corazón',         d:'2026-12-08', u:BLOG + '2026/12/08/la-cancion-de-su-corazon/'},
+    {t:'Una desnuda y pura atención',      d:'2026-12-06', u:BLOG + '2026/12/06/desnuda-y-pura-atencion/'},
+    {t:'¿Cómo volver al camino correcto?', d:'2026-12-03', u:BLOG + '2026/12/03/volver-al-camino-correcto/'},
+    {t:'El tiempo de la presencia',        d:'2026-11-29', u:BLOG + '2026/11/29/tiempo-de-la-presencia/'},
+    {t:'Los disfraces de Dios',            d:'2026-11-26', u:BLOG + '2026/11/26/los-disfraces-de-dios/'},
+    {t:'¿Quién reina en mí?',              d:'2026-11-22', u:BLOG + '2026/11/22/quien-reina-en-mi/'},
+    {t:'La oración del corazón',           d:'2026-11-19', u:BLOG + '2026/11/19/la-oracion-del-corazon-2/'}
   ];
   (function(){
-    var u = $('#ultimo-post'); u.href = POSTS[0].u; $('b', u).textContent = POSTS[0].t;
-    $('small', u).textContent = 'Último post del blog · ' + POSTS[0].f;
+    var g = store.get('sn-posts', null);
+    if(Array.isArray(g) && g.length && g[0] && g[0].t && g[0].u && String(g[0].d || '') >= POSTS[0].d) POSTS = g;
   })();
+  function fechaCorta(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); if(!m) return '';
+    return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('es-ES', {day:'numeric', month:'long'});
+  }
+  function soloTexto(html){
+    try{ return (new DOMParser().parseFromString(String(html), 'text/html').documentElement.textContent || '').trim(); }
+    catch(e){ return String(html).replace(/<[^>]*>/g, '').trim(); }
+  }
+  function pintaUltimo(){
+    var u = $('#ultimo-post'); u.href = POSTS[0].u; $('b', u).textContent = POSTS[0].t;
+    $('small', u).textContent = 'Último post del blog · ' + fechaCorta(POSTS[0].d);
+  }
+  pintaUltimo();
   function llano(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
   function pintaEntradas(q){
     var cont = $('#entradas'); cont.textContent = '';
@@ -916,23 +1023,75 @@ h3{font-family:var(--body);font-size:12.5px;letter-spacing:.2em;text-transform:u
     POSTS.forEach(function(p){
       if(k && llano(p.t).indexOf(k) < 0) return;
       var a = el('a', 'fila'); a.href = p.u; a.target = '_blank'; a.rel = 'noopener';
-      var t = el('span', 't'); t.appendChild(el('b', '', p.t)); t.appendChild(el('small', '', p.f)); a.appendChild(t);
+      var t = el('span', 't'); t.appendChild(el('b', '', p.t)); t.appendChild(el('small', '', fechaCorta(p.d))); a.appendChild(t);
       var go = el('span', 'go', '›'); go.setAttribute('aria-hidden', 'true'); a.appendChild(go);
       cont.appendChild(a); n++;
     });
     $('#sin-resultados').hidden = n > 0;
+    /* La búsqueda de verdad la hace el blog: una fila la abre con lo que se escribió. */
+    var todo = $('#buscar-todo'), limpio = (q || '').trim();
+    todo.textContent = ''; todo.hidden = !limpio;
+    if(limpio){
+      var b = el('a', 'fila'); b.href = BLOG + '?s=' + encodeURIComponent(limpio); b.target = '_blank'; b.rel = 'noopener';
+      var bt = el('span', 't'); bt.appendChild(el('b', '', 'Buscar «' + limpio + '» en todo el blog')); b.appendChild(bt);
+      var bg = el('span', 'go', '›'); bg.setAttribute('aria-hidden', 'true'); b.appendChild(bg);
+      todo.appendChild(b);
+    }
   }
   pintaEntradas('');
   $('#buscar').addEventListener('input', function(e){ pintaEntradas(e.target.value); });
+  $('#buscar-form').addEventListener('submit', function(e){ if(!$('#buscar').value.trim()) e.preventDefault(); });
+  var postsLeidos = 0;
+  function traePosts(){
+    if(!window.fetch || Date.now() - postsLeidos < 10 * 60000) return;
+    postsLeidos = Date.now();
+    fetch('https://public-api.wordpress.com/rest/v1.1/sites/elsantonombre.org/posts/?number=10&fields=title,URL,date')
+      .then(function(r){ if(!r.ok) throw new Error('sin respuesta'); return r.json(); })
+      .then(function(j){
+        var out = [];
+        ((j && j.posts) || []).forEach(function(p){
+          if(!p || typeof p.URL !== 'string' || p.URL.indexOf(BLOG) !== 0) return;
+          var t = soloTexto(p.title); if(t) out.push({t:t, d:String(p.date || '').slice(0, 10), u:p.URL});
+        });
+        if(!out.length) return;
+        POSTS = out; store.set('sn-posts', out);
+        pintaUltimo(); pintaEntradas($('#buscar').value);
+      })
+      .catch(function(){ postsLeidos = 0; });
+  }
+  traePosts();
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) traePosts(); });
 
-  /* ---------- Canales ---------- */
+  /* ---------- Canales: enlaces a YouTube ---------- */
   var PLAY = '<span class="play" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z"/></svg></span>';
+  var VIDEOS = {
+    canal: [
+      {t:'Abrir el canal', x:'Fraternidad del Santo Nombre, en YouTube', u:YT_CANAL},
+      {t:'Cursos', x:'Los cursos del canal, clase por clase', u:YT_CANAL + '/courses'},
+      {t:'Todas las listas', u:YT_CANAL + '/playlists'}
+    ],
+    listas: [
+      {t:'Caminando junto al peregrino ruso', x:'Lectura comentada hacia la oración incesante', u:YT_LISTA + 'PLdZ9TYHgSEeQsPQZTIEp9AWUx3V-Q_1bG'},
+      {t:'Encuentro con el Evangelio', x:'Un sábado al mes en la Fraternidad', u:YT_LISTA + 'PLdZ9TYHgSEeRYre_qjlpzpN5Om5tZFx7r'},
+      {t:'Pinceladas contemplativas', x:'Exposiciones breves sobre la práctica contemplativa', u:YT_LISTA + 'PLdZ9TYHgSEeQwyF6ONoCUAaJj7laDn4Vx'},
+      {t:'Entrevistas del Santo Nombre', u:YT_LISTA + 'PLdZ9TYHgSEeQ8nGb0Ge4Tl1B3oKPZk53O'},
+      {t:'Encuentros con referentes actuales de la espiritualidad contemplativa', x:'Melloni, d\'Ors, Toscano, Marchesi', u:YT_LISTA + 'PLdZ9TYHgSEeRJpfQz7dCBKHZtIE1AgTeb'},
+      {t:'La Nube del No Saber', x:'Audiolibro por capítulos', u:YT_LISTA + 'PLdZ9TYHgSEeT5XA7hWd5pt8FulDGVBZ2D'},
+      {t:'Libro de la vida', x:'Audiolibro', u:YT_LISTA + 'PLdZ9TYHgSEeSw2F9oTAEuvsh0LyDQGK8D'}
+    ],
+    oracion: [
+      {t:'Ver la oración en directo', x:'Oficios breves y oración contemplativa, de lunes a viernes', u:YT_ORACION + '/live'},
+      {t:'Emisiones recientes', x:'Para seguir una oración en diferido', u:YT_ORACION + '/streams'},
+      {t:'Listas de cada mes', x:'Oraciones de la Fraternidad del Santo Nombre', u:YT_ORACION + '/playlists'},
+      {t:'Entrar al Zoom', x:'El oratorio virtual, para orar desde dentro', u:ZOOM_SALA},
+      {t:'Horarios de las oraciones', x:'En el blog, con todos los enlaces', u:BLOG + 'momentos-de-oracion-2/'}
+    ]
+  };
   $$('[data-videos]').forEach(function(c){
-    c.getAttribute('data-videos').split('|').forEach(function(nombre){
-      var b = el('button', 'fila'); b.type = 'button'; b.innerHTML = PLAY;
-      var t = el('span', 't'); t.appendChild(el('b', '', nombre)); b.appendChild(t);
-      b.setAttribute('data-demo', 'En la app, los videos se ven aquí mismo, sin salir a YouTube.');
-      c.appendChild(b);
+    (VIDEOS[c.getAttribute('data-videos')] || []).forEach(function(v){
+      var a = el('a', 'fila'); a.href = v.u; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = PLAY;
+      var t = el('span', 't'); t.appendChild(el('b', '', v.t)); if(v.x) t.appendChild(el('small', '', v.x)); a.appendChild(t);
+      c.appendChild(a);
     });
   });
   $$('.seg [role="tab"]').forEach(function(b){

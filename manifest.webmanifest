@@ -11,9 +11,20 @@
   "orientation": "portrait",
   "background_color": "#f8f9fb",
   "theme_color": "#fdf3d6",
-  "categories": ["lifestyle", "education"],
+  "categories": [
+    "lifestyle",
+    "education"
+  ],
   "icons": [
-    { "src": "https://elsantonombre.org/wp-content/uploads/2026/04/cropped-cropped-salvatore-del-chilandari-192x192.webp", "sizes": "192x192", "type": "image/webp", "purpose": "any" },
-    { "src": "https://elsantonombre.org/wp-content/uploads/2026/04/cropped-cropped-salvatore-del-chilandari.webp", "sizes": "512x512", "type": "image/webp", "purpose": "any" }
+    {
+      "src": "https://i0.wp.com/elsantonombre.org/wp-content/uploads/2026/07/cropped-salvador-alta-res-para-baner-canva.png?resize=192%2C192&ssl=1",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "https://i0.wp.com/elsantonombre.org/wp-content/uploads/2026/07/cropped-salvador-alta-res-para-baner-canva.png?resize=512%2C512&ssl=1",
+      "sizes": "512x512",
+      "purpose": "any"
+    }
   ]
 }

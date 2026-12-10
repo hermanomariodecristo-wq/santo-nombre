@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El Santo Nombre</title>
+<meta name="description" content="App de la Fraternidad del Santo Nombre: oración, itinerario diario, tablón, blog y canales. Versión de prueba.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fdf3d6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Santo Nombre">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<style>
+/* Plan: blanco perla, tinta azulada y el oro como única luz. Una sola columna del ancho
+   de un teléfono, mucho aire, líneas de un píxel y tarjetas blancas con sombra apenas visible.
+   La luz entra desde arriba (cabecera) y vuelve en la consigna del día. Tema único, claro. */
+:root{
+  color-scheme:light;
+  --bg:#e9eef4;          /* fondo fuera de la app (pantallas anchas) */
+  --surface:#f8f9fb;     /* fondo de la app */
+  --card:#ffffff;        /* tarjetas, campos y botones secundarios */
+  --hundido:#eef1f5;     /* fondo de controles hundidos */
+  --ink:#253041;
+  --muted:#5d6878;
+  --line:#e3e8ee;
+  --luz:#fdf3d6;         /* claridad dorada de la cabecera */
+  --oro:#cfa63f;
+  --oro-claro:#ecd08a;
+  --oro-suave:#fbf5e3;
+  --oro-hondo:#86681c;   /* oro para letra pequeña, con contraste suficiente */
+  --on-oro:#2b2410;
+  --practica-a:#f7e3a9;  /* relleno de la práctica del día: el único bloque lleno de oro */
+  --practica-b:#e8c56c;
+  --sombra:0 1px 2px rgba(37,48,65,.04), 0 10px 28px rgba(37,48,65,.06);
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --body:"Alegreya Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+
+*{box-sizing:border-box}
+html{height:100%;-webkit-text-size-adjust:100%;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  min-height:100%;margin:0;display:flex;flex-direction:column;
+  background:var(--bg);color:var(--ink);
+  font-family:var(--body);font-size:18.5px;line-height:1.45;font-variant-numeric:lining-nums;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--luz)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+
+.app{
+  flex:1 0 auto;width:100%;max-width:460px;margin:0 auto;
+  background:var(--surface);box-shadow:0 0 60px rgba(37,48,65,.08);
+  padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));
+}
+
+/* Cabecera: la luz entra desde arriba */
+.top{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:5;text-align:center;
+  background:linear-gradient(180deg,var(--luz) 0%,var(--surface) 100%);
+  padding-block:10px 8px;
+  padding-left:max(20px, env(safe-area-inset-left, 0px));
+  padding-right:max(20px, env(safe-area-inset-right, 0px));
+}
+.top::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;pointer-events:none;background:linear-gradient(180deg,var(--surface),rgba(248,249,251,0))}
+.top .demo{margin:0 0 3px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--oro-hondo);font-weight:500}
+.top h1{margin:0;font-family:var(--display);font-weight:500;font-size:30px;line-height:1.05;letter-spacing:.01em;color:var(--ink)}
+.top .sub{margin:4px 0 0;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+
+/* Vistas */
+main{
+  padding-block:20px 8px;
+  padding-left:max(20px, env(safe-area-inset-left, 0px));
+  padding-right:max(20px, env(safe-area-inset-right, 0px));
+}
+.view{display:flex;flex-direction:column;gap:16px}
+.view.entra{animation:entra .28s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-family:var(--display);font-weight:500;font-size:29px;line-height:1.1;text-align:center;margin:20px 0 0;color:var(--ink);text-wrap:balance}
+.view > h2:first-child, .view > .fecha + h2{margin-top:0}
+h3{font-family:var(--body);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;text-align:center;color:var(--muted);margin:12px 0 0;font-weight:500}
+.nota{text-align:center;color:var(--muted);font-size:16.5px;margin:0;text-wrap:balance}
+.nota.chica{font-size:15px}
+.fecha{text-align:center;margin:0;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--oro-hondo);font-weight:500}
+
+/* Botones */
+.btn{
+  font:inherit;font-weight:700;font-size:17px;border-radius:999px;padding:10px 24px;min-height:48px;
+  border:1px solid transparent;background:linear-gradient(180deg,var(--oro-claro),var(--oro));color:var(--on-oro);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 6px 16px rgba(207,166,63,.28);
+  cursor:pointer;touch-action:manipulation;
+}
+.btn.sec{background:var(--card);border-color:var(--line);color:var(--ink);font-weight:500;box-shadow:none}
+.btn.sec[aria-pressed="true"]{background:var(--oro-suave);border-color:var(--oro-claro);color:var(--oro-hondo);font-weight:700}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+
+/* Tarjeta base */
+.proxima,.acogida,.paso{background:var(--card);border-radius:22px;box-shadow:var(--sombra)}
+
+/* Hoy: el itinerario del día, si está encendido. Frase en cursiva sobre blanco; práctica en firme sobre oro. */
+.hoy-iti{
+  display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;text-decoration:none;color:inherit;
+  padding:20px 14px 16px;border-radius:22px;background:var(--card);box-shadow:var(--sombra);
+}
+.hoy-iti .eti{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--oro-hondo);font-weight:500}
+.hoy-iti .frase{font-family:var(--display);font-style:italic;font-size:22px;line-height:1.28;padding:0 6px;text-wrap:balance}
+.hoy-iti .ref{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hoy-iti .practica{margin-top:10px}
+.hoy-iti .abrir{margin-top:8px;font-weight:700;font-size:16px;color:var(--oro-hondo)}
+
+/* La práctica del día: lo que hay que hacer. Siempre igual, en Hoy y en Itinerario. */
+.practica{
+  position:relative;overflow:hidden;
+  width:100%;margin:0;border-radius:18px;padding:16px 16px 18px;
+  display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;
+  background:linear-gradient(180deg,var(--practica-a),var(--practica-b));color:var(--ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 10px 24px rgba(207,166,63,.28);
+}
+.sello{
+  display:inline-block;margin:0;font-family:var(--body);font-size:12.5px;line-height:1.3;letter-spacing:.18em;text-transform:uppercase;
+  font-weight:700;color:#fff;background:var(--ink);border-radius:999px;padding:4px 14px;
+}
+.practica .atento{font-family:var(--display);font-weight:600;font-size:27px;line-height:1.1;margin:4px 0 0;text-wrap:balance}
+.practica .gesto{margin:0;font-weight:500;font-size:18.5px;line-height:1.35;text-wrap:balance}
+/* Al aparecer: surge, y una sola vez la cruza un destello y la rodea un halo. En reposo queda quieta. */
+.practica::after{
+  content:"";position:absolute;top:0;bottom:0;left:0;width:45%;pointer-events:none;opacity:0;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.8) 50%,rgba(255,255,255,0) 100%);
+  transform:translateX(-130%) skewX(-14deg);
+}
+.practica.surge{animation:surge .75s cubic-bezier(.2,.9,.25,1) .12s backwards, halo 1.5s ease-out .75s 1}
+.practica.surge::after{animation:destello 1.15s ease-in-out .75s 1}
+@keyframes surge{from{opacity:0;transform:translateY(12px) scale(.93)}55%{opacity:1}to{opacity:1;transform:none}}
+@keyframes destello{from{opacity:1;transform:translateX(-130%) skewX(-14deg)}to{opacity:1;transform:translateX(350%) skewX(-14deg)}}
+@keyframes halo{from{box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 0 0 0 rgba(207,166,63,.6)}to{box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 0 0 20px rgba(207,166,63,0)}}
+.practica.grande{border-radius:22px;padding:24px 20px 22px;gap:10px}
+.practica.grande .atento{font-size:34px}
+.practica.grande .gesto{font-size:20px;margin-bottom:6px}
+
+/* Hoy: la próxima oración */
+.proxima{padding:22px 16px 20px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center}
+.proxima .nombre{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0}
+.proxima .hora{font-family:var(--display);font-size:76px;font-weight:400;line-height:1;margin:4px 0 0;font-variant-numeric:lining-nums tabular-nums}
+.proxima .cuando{margin:0 0 12px;color:var(--muted);font-size:16.5px}
+
+.lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.lista li{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+.lista li:last-child{border-bottom:1px solid var(--line)}
+.lista .h{font-family:var(--display);font-size:28px;font-weight:500;line-height:1;min-width:2.7em;font-variant-numeric:lining-nums tabular-nums}
+.lista .t{flex:1;min-width:0;line-height:1.25}
+.lista .t b{display:block;font-weight:500}
+.lista .t span{color:var(--muted);font-size:16px}
+.campana{
+  appearance:none;border:1px solid var(--line);background:var(--card);color:var(--muted);
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none;touch-action:manipulation;padding:0;
+}
+.campana svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.campana[aria-pressed="true"]{background:var(--oro-suave);border-color:var(--oro-claro);color:var(--oro-hondo)}
+.campana[aria-pressed="true"] svg{fill:currentColor}
+
+/* Filas con enlace o acción */
+.filas{display:flex;flex-direction:column}
+.fila{
+  display:flex;align-items:center;gap:14px;padding:14px 2px;width:100%;
+  border:0;border-top:1px solid var(--line);background:none;color:inherit;
+  font:inherit;text-align:left;text-decoration:none;cursor:pointer;
+}
+.filas > .fila:last-child{border-bottom:1px solid var(--line)}
+.fila .t{flex:1;min-width:0}
+.fila b{display:block;font-weight:500;font-size:19px;line-height:1.25}
+.fila small{display:block;color:var(--muted);font-size:15.5px;line-height:1.3}
+.fila .go{color:var(--oro);font-size:26px;line-height:1;flex:none}
+.fila .play{flex:none;width:36px;height:36px;border-radius:50%;background:var(--oro-suave);display:grid;place-items:center;color:var(--oro-hondo)}
+.fila .play svg{width:13px;height:13px;fill:currentColor;margin-left:2px}
+
+/* Blog */
+.buscar{display:flex;flex-direction:column;gap:8px}
+.buscar label{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;text-align:center;color:var(--muted);font-weight:500}
+.buscar input{font:inherit;padding:11px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);width:100%;min-height:50px;text-align:center}
+.buscar input::placeholder{color:#8b95a3}
+.buscar input:focus{outline:none;border-color:var(--oro);box-shadow:0 0 0 4px var(--oro-suave)}
+.cajas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.caja{
+  border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px 10px;min-height:88px;
+  font-family:var(--display);font-weight:500;font-size:22px;line-height:1.12;color:var(--ink);text-align:center;
+  cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;
+}
+.caja span{font-family:var(--body);font-size:16px;line-height:1;color:var(--oro)}
+
+/* Canales */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--hundido);border-radius:18px}
+.seg button{font:inherit;font-weight:500;font-size:16.5px;line-height:1.15;padding:8px;min-height:54px;border:0;border-radius:14px;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(37,48,65,.10)}
+.panel{display:flex;flex-direction:column;gap:12px}
+
+/* Itinerario */
+.semana{display:flex;justify-content:space-between;width:100%;max-width:330px;margin:0 auto}
+.semana button{
+  position:relative;width:38px;height:38px;border-radius:50%;padding:0;flex:none;
+  border:1px solid var(--line);background:var(--card);color:var(--muted);
+  font:inherit;font-weight:500;font-size:15.5px;cursor:pointer;touch-action:manipulation;
+}
+.semana button.hoy{border-color:var(--oro);color:var(--oro-hondo);font-weight:700}
+.semana button.hoy::after{content:"";position:absolute;left:50%;bottom:-9px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--oro)}
+.semana button[aria-pressed="true"]{background:linear-gradient(180deg,var(--oro-claro),var(--oro));border-color:var(--oro);color:var(--on-oro);font-weight:700}
+.semana + .nota{margin-top:4px}
+.paso{padding:22px 20px;display:flex;flex-direction:column;gap:12px;margin:0}
+.paso h3{margin:0;color:var(--oro-hondo)}
+.paso .tema{font-family:var(--display);font-weight:500;font-size:31px;line-height:1.08;text-align:center;margin:0;text-wrap:balance}
+.cita{margin:0;padding:14px 0 0;border-top:1px solid var(--line);text-align:center}
+.cita p{font-family:var(--display);font-style:italic;font-weight:400;font-size:23px;line-height:1.28;margin:0;text-wrap:balance}
+.cita cite{display:block;margin-top:8px;font-style:normal;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.paso .texto{margin:0;font-size:18.5px;line-height:1.5}
+.seguir{display:flex;align-items:center;gap:14px;padding:14px 2px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.seguir .t{flex:1;min-width:0}
+.seguir b{display:block;font-weight:500;font-size:19px;line-height:1.25}
+.seguir small{display:block;color:var(--muted);font-size:15.5px;line-height:1.3}
+.llave{
+  appearance:none;flex:none;position:relative;width:54px;height:32px;border-radius:999px;padding:0;cursor:pointer;
+  border:1px solid var(--line);background:var(--hundido);transition:background .18s,border-color .18s;touch-action:manipulation;
+}
+.llave::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--card);box-shadow:0 1px 3px rgba(37,48,65,.25);transition:transform .18s}
+.llave[aria-checked="true"]{background:var(--oro);border-color:var(--oro)}
+.llave[aria-checked="true"]::after{transform:translateX(22px)}
+
+/* Oración: cuerda */
+.formula{font-family:var(--display);font-style:italic;font-size:23px;line-height:1.28;text-align:center;margin:0;text-wrap:balance}
+.cuerda{
+  appearance:none;border:0;background:none;padding:0;margin:0 auto;display:block;
+  width:min(100%,300px);aspect-ratio:1;max-width:100%;border-radius:50%;
+  cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;
+}
+.cuerda svg{width:100%;height:100%;display:block;overflow:visible}
+.hilo{fill:none;stroke:var(--line);stroke-width:1.5}
+.cuenta{fill:var(--card);stroke:var(--oro-claro);stroke-width:1.5;transition:fill .15s,stroke .15s}
+.cuenta.on{fill:var(--oro);stroke:var(--oro)}
+.sep{fill:var(--oro-suave);stroke:var(--oro);stroke-width:1.5}
+.centro{fill:var(--card);stroke:var(--line);stroke-width:1;filter:drop-shadow(0 8px 14px rgba(37,48,65,.08))}
+.cuerda:active .centro{fill:var(--oro-suave)}
+.cuerda .num{font-family:var(--display);font-weight:400;font-size:80px;fill:var(--ink);text-anchor:middle;font-variant-numeric:lining-nums}
+.cuerda .de{font-family:var(--body);font-size:16px;fill:var(--muted);text-anchor:middle}
+.decenas{display:flex;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}
+.decenas li{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--oro-claro);background:transparent}
+.decenas li.hecha{background:var(--oro);border-color:var(--oro)}
+.decenas li.actual{background:var(--oro-suave);border-color:var(--oro)}
+.estado{text-align:center;margin:0;font-weight:500;font-variant-numeric:lining-nums tabular-nums}
+
+/* Oración: silencio */
+.duras{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.duras label{position:relative;cursor:pointer}
+.duras input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.duras span{display:block;padding:10px 20px;min-height:46px;border:1px solid var(--line);border-radius:999px;font-weight:500;background:var(--card);color:var(--ink)}
+.duras input:checked + span{background:var(--oro-suave);border-color:var(--oro);color:var(--oro-hondo);font-weight:700}
+.duras input:focus-visible + span{outline:2px solid var(--oro);outline-offset:3px}
+.duras input:disabled + span{opacity:.5}
+.reloj{font-family:var(--display);font-size:84px;font-weight:400;line-height:1;text-align:center;margin:2px 0 0;font-variant-numeric:lining-nums tabular-nums}
+
+/* Fraternidad */
+.acogida{padding:22px 18px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.acogida p{margin:0;text-wrap:balance}
+.correo{font-weight:700;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+
+/* Tablón de anuncios */
+.tablon{background:var(--card);border-radius:22px;box-shadow:var(--sombra);padding:4px 20px;display:flex;flex-direction:column}
+.anuncio{padding:16px 0;display:flex;flex-direction:column;gap:3px}
+.anuncio + .anuncio{border-top:1px solid var(--line)}
+.anuncio .meta{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--oro-hondo);font-weight:500}
+.anuncio .nuevo{letter-spacing:.08em;font-weight:700;color:var(--on-oro);background:var(--oro-claro);border-radius:999px;padding:1px 9px}
+.anuncio b{font-weight:500;font-size:20px;line-height:1.25}
+.anuncio p{margin:0;color:var(--muted);font-size:17px;line-height:1.4}
+
+/* Tablón: eventos */
+.proxima .evento-t{font-family:var(--display);font-weight:500;font-size:31px;line-height:1.08;margin:8px 0 2px;text-wrap:balance}
+.lista .dia{min-width:2.7em;display:flex;flex-direction:column;align-items:center;line-height:1;flex:none}
+.lista .dia b{font-family:var(--display);font-size:29px;font-weight:500}
+.lista .dia small{margin-top:3px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.zoom{font:inherit;font-weight:500;font-size:16px;flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation}
+
+/* Barra de pestañas */
+.tabs{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,460px);z-index:6;
+  display:flex;justify-content:space-between;gap:2px;
+  background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  padding-top:9px;padding-bottom:calc(7px + env(safe-area-inset-bottom,0px));
+  padding-left:max(6px, env(safe-area-inset-left, 0px));
+  padding-right:max(6px, env(safe-area-inset-right, 0px));
+}
+.tabs a{
+  flex:1 1 auto;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 1px;min-width:0;
+  color:var(--muted);text-decoration:none;font-weight:500;font-size:clamp(12px,3.3vw,14px);line-height:1.1;white-space:nowrap;border-radius:10px;
+}
+.tabs a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.tabs a[aria-current="page"]{color:var(--ink);font-weight:700}
+.tabs a[aria-current="page"] svg{stroke:var(--oro-hondo)}
+.tabs a.novedad::after{content:"";position:absolute;top:-1px;left:50%;margin-left:8px;width:8px;height:8px;border-radius:50%;background:var(--oro);box-shadow:0 0 0 2px #fff}
+.tabs a[aria-current="page"]::before{content:"";position:absolute;top:-10px;width:22px;height:3px;border-radius:0 0 3px 3px;background:var(--oro)}
+
+/* Nota emergente */
+.toast{
+  position:fixed;left:50%;transform:translateX(-50%);z-index:7;
+  bottom:calc(96px + env(safe-area-inset-bottom,0px));width:min(calc(100% - 40px),420px);
+  background:var(--ink);color:#fff;padding:12px 18px;border-radius:16px;
+  text-align:center;font-size:16.5px;line-height:1.3;box-shadow:0 10px 30px rgba(37,48,65,.22);
+}
+
+@media (prefers-reduced-motion: reduce){
+  .cuenta,.llave,.llave::after{transition:none}
+  .view.entra,.practica.surge,.practica.surge::after{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <p class="demo">Ejemplo de diseño</p>
+    <h1>El Santo Nombre</h1>
+    <p class="sub">La paz del corazón</p>
+  </header>
+
+  <main>
+    <!-- HOY -->
+    <section class="view" id="v-hoy">
+      <p class="fecha" id="fecha"></p>
+      <a class="hoy-iti" id="hoy-iti" href="#itinerario" data-ir="itinerario">
+        <span class="eti">Hoy meditamos</span>
+        <span class="frase" id="hoy-iti-frase"></span>
+        <span class="ref" id="hoy-iti-ref"></span>
+        <span class="practica">
+          <span class="sello">Práctica del día</span>
+          <span class="atento" id="hoy-iti-atento"></span>
+          <span class="gesto" id="hoy-iti-gesto"></span>
+        </span>
+        <span class="abrir">Abrir el itinerario</span>
+      </a>
+
+      <h2>Próximas oraciones</h2>
+      <p class="nota" id="zona">En tu hora local</p>
+      <div class="proxima" id="proxima"></div>
+      <ul class="lista" id="siguientes"></ul>
+
+      <h2>Para hoy</h2>
+      <div class="filas">
+        <a class="fila" id="hoy-evento" href="#tablon" data-ir="tablon">
+          <span class="t"><small></small><b></b></span><span class="go" aria-hidden="true">›</span>
+        </a>
+        <a class="fila" id="hoy-anuncio" href="#tablon" data-ir="tablon">
+          <span class="t"><small></small><b></b></span><span class="go" aria-hidden="true">›</span>
+        </a>
+        <a class="fila" id="ultimo-post" href="https://elsantonombre.org/" target="_blank" rel="noopener">
+          <span class="t"><small>Último post del blog</small><b></b></span><span class="go" aria-hidden="true">›</span>
+        </a>
+        <a class="fila" href="https://www.vaticannews.va/es/evangelio-de-hoy.html" target="_blank" rel="noopener">
+          <span class="t"><small>Vatican News</small><b>Evangelio del día</b></span><span class="go" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ITINERARIO -->
+    <section class="view" id="v-itinerario" hidden>
+      <p class="fecha" id="iti-fecha"></p>
+      <h2>Itinerario</h2>
+      <p class="nota">Un paso por día, para quien quiera</p>
+      <div class="semana" id="semana" role="group" aria-label="Días de esta semana"></div>
+      <p class="nota chica" id="iti-semana"></p>
+
+      <article class="paso" aria-labelledby="iti-tema">
+        <h3 id="iti-l1">Hoy meditamos</h3>
+        <p class="tema" id="iti-tema"></p>
+        <blockquote class="cita"><p id="iti-cita"></p><cite id="iti-ref"></cite></blockquote>
+        <p class="texto" id="iti-texto"></p>
+      </article>
+
+      <article class="practica grande" aria-labelledby="iti-l2">
+        <h3 class="sello" id="iti-l2">Práctica del día</h3>
+        <p class="atento" id="iti-atento"></p>
+        <p class="gesto" id="iti-gesto"></p>
+        <div class="acciones"><button type="button" class="btn sec" id="iti-recordar" aria-pressed="false">Recordármelo durante el día</button></div>
+      </article>
+
+      <div class="seguir">
+        <span class="t"><b id="seguir-t">Seguir el itinerario</b><small>Aparece al abrir la app y llega un aviso cada mañana.</small></span>
+        <button type="button" class="llave" id="seguir" role="switch" aria-checked="true" aria-labelledby="seguir-t"></button>
+      </div>
+      <p class="nota chica">Los textos son de ejemplo. Aquí el itinerario viene encendido para que se vea; en la app, cada uno lo enciende si quiere.</p>
+    </section>
+
+    <!-- TABLÓN -->
+    <section class="view" id="v-tablon" hidden>
+      <h2>Tablón de anuncios</h2>
+      <p class="nota">Anuncios y eventos de la Fraternidad</p>
+      <div class="tablon" id="tablon"></div>
+
+      <h2>Próximos eventos</h2>
+      <p class="nota">Los del cartel del mes, en tu hora local</p>
+      <div class="proxima" id="evento-1"></div>
+      <ul class="lista" id="eventos"></ul>
+      <div class="acciones"><button type="button" class="btn sec" data-demo="En la app, aquí se ve el cartel de eventos del mes.">Ver el cartel del mes</button></div>
+
+      <div class="seguir">
+        <span class="t"><b id="tablon-t">Recibir los avisos</b><small>Uno por cada anuncio nuevo, y otro el día antes de cada evento.</small></span>
+        <button type="button" class="llave" id="tablon-avisos" role="switch" aria-checked="true" aria-labelledby="tablon-t"></button>
+      </div>
+      <p class="nota chica">Anuncios y eventos de ejemplo. En la app, los anuncios son los que hoy publica Candelas en el tablón de WhatsApp, y los eventos, los del cartel.</p>
+    </section>
+
+    <!-- BLOG -->
+    <section class="view" id="v-blog" hidden>
+      <h2>Blog</h2>
+      <div class="buscar">
+        <label for="buscar">Buscar en el blog</label>
+        <input id="buscar" type="search" autocomplete="off" placeholder="Palabra o título">
+      </div>
+      <h3>Secciones</h3>
+      <div class="cajas">
+        <button class="caja" type="button" data-demo="En la app, esta sección se abre aquí dentro.">Oraciones<span aria-hidden="true">→</span></button>
+        <button class="caja" type="button" data-demo="En la app, esta sección se abre aquí dentro.">Senderos hacia el Amor<span aria-hidden="true">→</span></button>
+        <button class="caja" type="button" data-demo="En la app, esta sección se abre aquí dentro.">Cuatro pilares<span aria-hidden="true">→</span></button>
+        <button class="caja" type="button" data-demo="En la app, esta sección se abre aquí dentro.">Personas<span aria-hidden="true">→</span></button>
+        <button class="caja" type="button" data-demo="En la app, esta sección se abre aquí dentro.">Otros ámbitos<span aria-hidden="true">→</span></button>
+        <button class="caja" type="button" data-demo="En la app, esta sección se abre aquí dentro.">Contacto<span aria-hidden="true">→</span></button>
+      </div>
+      <h3>Últimas entradas</h3>
+      <div class="filas" id="entradas"></div>
+      <p class="nota" id="sin-resultados" hidden>Sin resultados. En este ejemplo solo se busca entre las seis últimas entradas.</p>
+    </section>
+
+    <!-- CANALES -->
+    <section class="view" id="v-canales" hidden>
+      <h2>Canales</h2>
+      <div class="seg" role="tablist" aria-label="Canal">
+        <button type="button" role="tab" id="c-tab-1" aria-selected="true" aria-controls="c-1">Fraternidad del Santo Nombre</button>
+        <button type="button" role="tab" id="c-tab-2" aria-selected="false" aria-controls="c-2">La oración incesante</button>
+      </div>
+      <div class="panel" id="c-1" role="tabpanel" aria-labelledby="c-tab-1">
+        <h3>Cursos</h3>
+        <div class="filas" data-videos="Curso abierto de Filocalía 2020/21|Curso de Fenomenología del Psiquismo (básico)"></div>
+        <h3>Listas</h3>
+        <div class="filas" data-videos="Caminando junto al peregrino ruso|La práctica de la Presencia de Dios|Pinceladas contemplativas|Lecturas para encender el corazón|Entrevistas del Santo Nombre|Prácticas sugeridas"></div>
+      </div>
+      <div class="panel" id="c-2" role="tabpanel" aria-labelledby="c-tab-2" hidden>
+        <h3>Lista del mes</h3>
+        <div class="filas" data-videos="Oraciones de la Fraternidad del Santo Nombre - Diciembre 2026"></div>
+        <h3>Por oración</h3>
+        <div class="filas" data-videos="Oficio matutino|Oración contemplativa|Oficio vespertino|Oficio nocturno"></div>
+      </div>
+    </section>
+
+    <!-- ORACIÓN -->
+    <section class="view" id="v-oracion" hidden>
+      <h2>Cuerda de oración</h2>
+      <p class="formula">Señor Jesucristo, Hijo de Dios, ten piedad de nosotros</p>
+      <button type="button" class="cuerda" id="cuerda" aria-label="Contar una invocación" aria-describedby="cuerda-estado">
+        <svg viewBox="0 0 240 240" aria-hidden="true">
+          <circle class="hilo" cx="120" cy="120" r="96"/>
+          <g id="cuentas"></g>
+          <circle class="centro" cx="120" cy="120" r="58"/>
+          <text class="num" id="cuerda-num" x="120" y="141">0</text>
+          <text class="de" x="120" y="164">de 10</text>
+        </svg>
+      </button>
+      <p class="nota">Toca la cuerda en cada invocación</p>
+      <ul class="decenas" id="decenas" aria-hidden="true"></ul>
+      <p class="estado" id="cuerda-estado" aria-live="polite"></p>
+      <div class="acciones"><button type="button" class="btn sec" id="cuerda-reset">Empezar de nuevo</button></div>
+
+      <h2>Tiempo de silencio</h2>
+      <div class="duras" role="radiogroup" aria-label="Duración">
+        <label><input type="radio" name="dur" id="d10" value="10"><span>10 min</span></label>
+        <label><input type="radio" name="dur" id="d20" value="20" checked><span>20 min</span></label>
+        <label><input type="radio" name="dur" id="d30" value="30"><span>30 min</span></label>
+      </div>
+      <p class="reloj" id="reloj" role="timer">20:00</p>
+      <p class="nota">Suena una campana al empezar y al terminar</p>
+      <div class="acciones">
+        <button type="button" class="btn" id="t-go">Empezar</button>
+        <button type="button" class="btn sec" id="t-stop" hidden>Terminar</button>
+      </div>
+
+      <h2>Filocalía</h2>
+      <div class="filas">
+        <a class="fila" href="https://hesiquia.org/2026/11/27/peregrinacion-al-corazon/" target="_blank" rel="noopener">
+          <span class="t"><small>hesiquia.org · 27 de noviembre</small><b>Peregrinación al corazón</b></span><span class="go" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- FRATERNIDAD -->
+    <section class="view" id="v-fraternidad" hidden>
+      <h2>Fraternidad</h2>
+      <div class="filas">
+        <a class="fila" href="https://elsantonombre.org/donaciones/" target="_blank" rel="noopener">
+          <span class="t"><b>Donativos</b><small>Todo es gratuito y de libre acceso. Quien quiera, puede donar.</small></span><span class="go" aria-hidden="true">›</span>
+        </a>
+      </div>
+
+      <h3>Equipo de acogida</h3>
+      <div class="acogida">
+        <p>Si quieres participar de las actividades de la Fraternidad y necesitas orientación para sumarte, escribe al equipo de acogida.</p>
+        <p class="correo" id="correo">elsantonombreblog@gmail.com</p>
+        <button type="button" class="btn sec" id="copiar">Copiar la dirección</button>
+      </div>
+
+      <h3>Otros sitios</h3>
+      <div class="filas">
+        <a class="fila" href="https://hesiquia.org/" target="_blank" rel="noopener">
+          <span class="t"><b>hesiquia.org</b><small>Textos y comentarios a la Filocalía</small></span><span class="go" aria-hidden="true">›</span>
+        </a>
+        <a class="fila" href="https://theholyname.net/" target="_blank" rel="noopener">
+          <span class="t"><b>theholyname.net</b><small>The Holy Name, en inglés</small></span><span class="go" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Secciones de la app">
+    <a href="#hoy" data-tab="hoy">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>Hoy</a>
+    <a href="#itinerario" data-tab="itinerario">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="19" r="1.8"/><circle cx="18.5" cy="5" r="1.8"/><path d="M7.3 19H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7.7"/></svg>Itinerario</a>
+    <a href="#tablon" data-tab="tablon">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="5.5" width="15" height="14.5" rx="2.5"/><path d="M8.5 11.5h7M8.5 15h4.5"/><path d="M12 2.8v4.4"/></svg>Tablón</a>
+    <a href="#blog" data-tab="blog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.2 5.2 7.8 4.7 4.5 4.7v13c3.3 0 5.7.5 7.5 1.8 1.8-1.3 4.2-1.8 7.5-1.8v-13c-3.3 0-5.7.5-7.5 1.8zM12 6.5v13"/></svg>Blog</a>
+    <a href="#canales" data-tab="canales">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l5-2.8z"/></svg>Canales</a>
+    <a href="#oracion" data-tab="oracion">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="1.7"/><circle cx="17.7" cy="6.3" r="1.7"/><circle cx="20" cy="12" r="1.7"/><circle cx="17.7" cy="17.7" r="1.7"/><circle cx="12" cy="20" r="1.7"/><circle cx="6.3" cy="17.7" r="1.7"/><circle cx="4" cy="12" r="1.7"/><circle cx="6.3" cy="6.3" r="1.7"/></svg>Oración</a>
+    <a href="#fraternidad" data-tab="fraternidad">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="9" r="3"/><circle cx="16.8" cy="10" r="2.5"/><path d="M2.8 19c.4-3.2 2.7-5 5.7-5s5.3 1.8 5.7 5M15.3 14.6c.5-.1 1-.2 1.5-.2 2.5 0 4.2 1.5 4.6 4.6"/></svg>Fraternidad</a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var store = {
+    get: function(k, d){ try{ var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+    set: function(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  };
+  function el(tag, cls, txt){ var n = document.createElement(tag); if(cls) n.className = cls; if(txt != null) n.textContent = txt; return n; }
+  function mayus(s){ return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+
+  /* ---------- Nota emergente ---------- */
+  var toastT;
+  function aviso(msg){
+    var t = $('#toast'); t.textContent = msg; t.hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(function(){ t.hidden = true; }, 4200);
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-demo]') : null;
+    if(b) aviso(b.getAttribute('data-demo'));
+  });
+
+  /* ---------- Pestañas ---------- */
+  var VISTAS = ['hoy','itinerario','tablon','blog','canales','oracion','fraternidad'];
+  var vistaActual = '', alMostrar = [];
+  function mostrar(v){
+    if(VISTAS.indexOf(v) < 0) v = 'hoy';
+    if(v === vistaActual) return;
+    var primera = !vistaActual;
+    vistaActual = v;
+    VISTAS.forEach(function(n){
+      var s = $('#v-' + n); s.hidden = (n !== v);
+      s.classList.toggle('entra', n === v && !primera);
+    });
+    $$('.tabs a').forEach(function(a){
+      if(a.getAttribute('data-tab') === v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
+    alMostrar.forEach(function(f){ f(v); });
+  }
+  function ir(v){ mostrar(v); try{ location.hash = v; }catch(err){} }
+  $$('.tabs a, [data-ir]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      ir(a.getAttribute('data-tab') || a.getAttribute('data-ir'));
+    });
+  });
+  window.addEventListener('hashchange', function(){ mostrar((location.hash || '').replace('#','')); });
+  mostrar((location.hash || '').replace('#',''));
+
+  /* ---------- Hoy: próximas oraciones ---------- */
+  /* Horas de España (Madrid); días: 0 = domingo … 6 = sábado, contados en España. */
+  var TZ = 'Europe/Madrid';
+  var DUR = 30 * 60000;
+  var ORACIONES = [
+    {id:'nocturno',      nombre:'Oficio nocturno',        h:1,  m:55, dias:[2,3,4,5,6]},
+    {id:'silencio-1',    nombre:'Oración de silencio',    h:6,  m:55, dias:[1,2,3,4,5]},
+    {id:'matutino',      nombre:'Oficio matutino',        h:10, m:55, dias:[1,2,3,4,5]},
+    {id:'silencio-2',    nombre:'Oración de silencio',    h:15, m:55, dias:[1,2,3,4,5]},
+    {id:'contemplativa', nombre:'Oración contemplativa',  h:16, m:55, dias:[1,2,3,4,5]},
+    {id:'vespertino',    nombre:'Oficio vespertino',      h:20, m:25, dias:[1,2,3,4,5]},
+    {id:'intercesion',   nombre:'Oración de intercesión', h:20, m:25, dias:[6]}
+  ];
+  var BELL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.6a2 2 0 0 0 4 0" fill="none"/></svg>';
+
+  function partes(date){
+    var o = {};
+    new Intl.DateTimeFormat('en-GB', {timeZone:TZ, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'})
+      .formatToParts(date).forEach(function(p){ if(p.type !== 'literal') o[p.type] = +p.value; });
+    return o;
+  }
+  function desfase(date){
+    try{ var p = partes(date); return Math.round((Date.UTC(p.year, p.month-1, p.day, p.hour, p.minute, p.second) - date.getTime()) / 60000); }
+    catch(e){ return 60; }
+  }
+  function proximas(ahora){
+    var hoy;
+    try{ hoy = partes(ahora); }catch(e){ var d = new Date(ahora.getTime() + 3600000); hoy = {year:d.getUTCFullYear(), month:d.getUTCMonth()+1, day:d.getUTCDate()}; }
+    var out = [];
+    for(var k = -1; k <= 8; k++){
+      var base = new Date(Date.UTC(hoy.year, hoy.month-1, hoy.day + k));
+      var dia = base.getUTCDay();
+      ORACIONES.forEach(function(o){
+        if(o.dias.indexOf(dia) < 0) return;
+        var guess = Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate(), o.h, o.m);
+        var t = guess - desfase(new Date(guess)) * 60000;
+        if(t + DUR > ahora.getTime()) out.push({o:o, t:t});
+      });
+    }
+    out.sort(function(a, b){ return a.t - b.t; });
+    return out.slice(0, 6);
+  }
+  function fmtHora(t){ return new Date(t).toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'}); }
+  function diaLocal(t, ahora){
+    var a = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate()).getTime();
+    var d = new Date(t), b = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    var n = Math.round((b - a) / 86400000);
+    if(n === 0) return 'hoy';
+    if(n === 1) return 'mañana';
+    return d.toLocaleDateString('es-ES', {weekday:'long'});
+  }
+  function falta(t, ahora){
+    var m = Math.ceil((t - ahora.getTime()) / 60000);
+    if(m <= 0) return 'en curso';
+    if(m < 60) return 'empieza en ' + m + ' min';
+    var h = Math.floor(m / 60), r = m % 60;
+    if(h < 24) return 'empieza en ' + h + ' h' + (r ? ' ' + r + ' min' : '');
+    return '';
+  }
+  var avisos = store.get('sn-avisos', []);
+  if(!Array.isArray(avisos)) avisos = [];
+  function alternaAviso(id){
+    var i = avisos.indexOf(id);
+    if(i < 0){ avisos.push(id); aviso('Aviso marcado. En este ejemplo no se envía nada; en la app llegaría unos minutos antes.'); }
+    else { avisos.splice(i, 1); aviso('Aviso quitado.'); }
+    store.set('sn-avisos', avisos);
+    pintaHoy();
+  }
+  function pintaHoy(){
+    var ahora = new Date();
+    var foco = document.activeElement && document.activeElement.getAttribute ? document.activeElement.getAttribute('data-aviso') : null;
+    var fecha = ahora.toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'});
+    $('#fecha').textContent = fecha; $('#iti-fecha').textContent = fecha;
+    try{
+      var z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      var ciudad = z.split('/').pop().replace(/_/g, ' ');
+      $('#zona').textContent = ciudad ? 'En tu hora local · ' + ciudad : 'En tu hora local';
+    }catch(e){}
+    var lista = proximas(ahora);
+    var box = $('#proxima'), ul = $('#siguientes');
+    box.textContent = ''; ul.textContent = '';
+    if(!lista.length) return;
+
+    var p = lista[0];
+    var f = falta(p.t, ahora), dl = diaLocal(p.t, ahora);
+    box.appendChild(el('p', 'nombre', p.o.nombre));
+    box.appendChild(el('p', 'hora', fmtHora(p.t)));
+    box.appendChild(el('p', 'cuando', mayus(dl) + (f ? ' · ' + f : '')));
+    var acc = el('div', 'acciones');
+    var entrar = el('button', 'btn', 'Entrar a la oración'); entrar.type = 'button';
+    entrar.setAttribute('data-demo', 'En la app, este botón abre directamente el Zoom de la oración.');
+    var on = avisos.indexOf(p.o.id) >= 0;
+    var av = el('button', 'btn sec', on ? 'Aviso puesto' : 'Avisarme'); av.type = 'button';
+    av.setAttribute('aria-pressed', on ? 'true' : 'false'); av.setAttribute('data-aviso', p.o.id + '@0');
+    av.addEventListener('click', function(){ alternaAviso(p.o.id); });
+    acc.appendChild(entrar); acc.appendChild(av); box.appendChild(acc);
+
+    lista.slice(1).forEach(function(x, i){
+      var li = el('li');
+      li.appendChild(el('span', 'h', fmtHora(x.t)));
+      var t = el('span', 't'); t.appendChild(el('b', '', x.o.nombre)); t.appendChild(el('span', '', mayus(diaLocal(x.t, ahora)))); li.appendChild(t);
+      var puesto = avisos.indexOf(x.o.id) >= 0;
+      var b = el('button', 'campana'); b.type = 'button'; b.innerHTML = BELL;
+      b.setAttribute('aria-pressed', puesto ? 'true' : 'false');
+      b.setAttribute('aria-label', (puesto ? 'Quitar el aviso de: ' : 'Avisarme de: ') + x.o.nombre);
+      b.setAttribute('data-aviso', x.o.id + '@' + (i + 1));
+      b.addEventListener('click', function(){ alternaAviso(x.o.id); });
+      li.appendChild(b); ul.appendChild(li);
+    });
+    if(foco){ var again = $('[data-aviso="' + foco + '"]'); if(again) again.focus(); }
+  }
+  pintaHoy();
+  setInterval(pintaHoy, 30000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) pintaHoy(); });
+
+  /* ---------- Itinerario: una meditación y una atención para cada día ---------- */
+  /* Semana de ejemplo, de lunes (0) a domingo (6). Los textos definitivos los escribe la Fraternidad. */
+  var SEMANA = {
+    titulo: 'La guarda del corazón',
+    dias: [
+      {dia:'lunes', letra:'L', tema:'Entrar en el aposento',
+       cita:'Cuando vayas a orar, entra en tu aposento y, después de cerrar la puerta, ora a tu Padre, que está allí, en lo secreto.', ref:'Mateo 6, 6',
+       texto:'El aposento es el corazón. No hace falta ir lejos para orar: basta recoger la atención, que anda dispersa, y traerla hacia adentro. Hoy empezamos por ahí, por volver.',
+       atento:'Trata de estar atento a las puertas.', gesto:'Cada vez que cruces una, vuelve un instante al Nombre de Jesús.'},
+      {dia:'martes', letra:'M', tema:'Orar sin cesar',
+       cita:'Orad sin cesar.', ref:'1 Tesalonicenses 5, 17',
+       texto:'La oración incesante no consiste en decir muchas palabras, sino en no soltar el recuerdo de Dios. La invocación breve, unida a la respiración, va haciendo de ese recuerdo una costumbre del corazón.',
+       atento:'Trata de estar atento a tu respiración.', gesto:'En cada espera del día, en la fila o antes de responder un mensaje, respira y pronuncia el Nombre.'},
+      {dia:'miércoles', letra:'X', tema:'La guarda del corazón',
+       cita:'Por encima de todo cuidado, guarda tu corazón, porque de él brotan las fuentes de la vida.', ref:'Proverbios 4, 23',
+       texto:'Los Padres llaman sobriedad a esta vigilancia: ver llegar el pensamiento antes de que nos arrastre. No se trata de pelear con él, sino de no seguirlo y regresar a la oración.',
+       atento:'Trata de estar atento al primer pensamiento que te quita la paz.', gesto:'Míralo llegar, no lo sigas y vuelve al Nombre.'},
+      {dia:'jueves', letra:'J', tema:'Fiel en lo pequeño',
+       cita:'El que es fiel en lo mínimo, lo es también en lo mucho.', ref:'Lucas 16, 10',
+       texto:'La presencia de Dios se aprende en los gestos pequeños: lavar un plato, subir una escalera, escuchar a alguien. Lo que se hace con atención se vuelve oración.',
+       atento:'Trata de estar atento a tus manos.', gesto:'Haz una sola cosa a la vez, y hazla en presencia de Dios.'},
+      {dia:'viernes', letra:'V', tema:'Ten compasión de mí',
+       cita:'¡Hijo de David, Jesús, ten compasión de mí!', ref:'Marcos 10, 47',
+       texto:'El ciego del camino no explica nada: llama. La oración de Jesús nace de ese grito sencillo, que reconoce la propia pobreza y lo espera todo de la misericordia.',
+       atento:'Trata de estar atento a los rostros.', gesto:'Por cada persona que encuentres, di por dentro: Señor, ten piedad de nosotros.'},
+      {dia:'sábado', letra:'S', tema:'El silencio',
+       cita:'Mantengo mi alma en paz y silencio, como niño destetado en el regazo de su madre.', ref:'Salmo 131, 2',
+       texto:'El silencio no es un vacío: es un descanso confiado. Callan las palabras, se aquieta el pensamiento y queda la atención sencilla de quien se sabe sostenido.',
+       atento:'Trata de estar atento a los ruidos que eliges.', gesto:'Deja hoy un rato sin pantalla ni música, y quédate ahí.'},
+      {dia:'domingo', letra:'D', tema:'Dar gracias',
+       cita:'Dad gracias en toda ocasión.', ref:'1 Tesalonicenses 5, 18',
+       texto:'La gratitud ensancha el corazón y lo vuelve hacia quien lo da todo. Quien agradece deja de mirar lo que falta y empieza a ver lo que recibe.',
+       atento:'Trata de estar atento a lo que recibes.', gesto:'Antes de cada comida, detente un momento y agradece en silencio.'}
+    ]
+  };
+  function indiceHoy(){ return (new Date().getDay() + 6) % 7; }
+  var diaVisto = indiceHoy();
+  var sem = $('#semana');
+  SEMANA.dias.forEach(function(d, i){
+    var b = el('button', '', d.letra); b.type = 'button';
+    b.setAttribute('aria-label', mayus(d.dia));
+    b.addEventListener('click', function(){ diaVisto = i; pintaItinerario(); surgePractica('itinerario'); });
+    sem.appendChild(b);
+  });
+  function pintaItinerario(){
+    var hoy = indiceHoy(), d = SEMANA.dias[diaVisto], h = SEMANA.dias[hoy], esHoy = (diaVisto === hoy);
+    $$('#semana button').forEach(function(b, i){
+      b.className = (i === hoy) ? 'hoy' : '';
+      b.setAttribute('aria-pressed', i === diaVisto ? 'true' : 'false');
+    });
+    $('#iti-semana').textContent = 'Esta semana · ' + SEMANA.titulo;
+    $('#iti-l1').textContent = esHoy ? 'Hoy meditamos' : 'Meditación del ' + d.dia;
+    $('#iti-l2').textContent = esHoy ? 'Práctica del día' : 'Práctica del ' + d.dia;
+    $('#iti-tema').textContent = d.tema;
+    $('#iti-cita').textContent = d.cita;
+    $('#iti-ref').textContent = d.ref;
+    $('#iti-texto').textContent = d.texto;
+    $('#iti-atento').textContent = d.atento;
+    $('#iti-gesto').textContent = d.gesto;
+    $('#hoy-iti-frase').textContent = h.cita;
+    $('#hoy-iti-ref').textContent = h.ref;
+    $('#hoy-iti-atento').textContent = h.atento;
+    $('#hoy-iti-gesto').textContent = h.gesto;
+  }
+  pintaItinerario();
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) pintaItinerario(); });
+  /* La práctica surge y destella una vez cada vez que aparece: al abrir, al entrar a la pestaña
+     y al cambiar de día. Si está más abajo, espera a que entre en pantalla para que se vea. */
+  var armadas = [], ojo = null;
+  function juega(b){
+    var i = armadas.indexOf(b); if(i < 0) return;
+    armadas.splice(i, 1);
+    b.classList.remove('surge'); void b.offsetWidth; b.classList.add('surge');
+  }
+  try{
+    ojo = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting && e.intersectionRatio >= 0.35) juega(e.target); });
+    }, {threshold:[0.35]});
+  }catch(e){ ojo = null; }
+  function surgePractica(v){
+    var b = v === 'hoy' ? $('#hoy-iti .practica') : (v === 'itinerario' ? $('#v-itinerario .practica') : null);
+    if(!b) return;
+    if(armadas.indexOf(b) < 0) armadas.push(b);
+    if(ojo){ ojo.unobserve(b); ojo.observe(b); } else juega(b);
+  }
+  alMostrar.push(surgePractica); surgePractica(vistaActual);
+
+  var recordar = $('#iti-recordar'), recOn = store.get('sn-iti-recordar', false) === true;
+  function pintaRecordar(){
+    recordar.setAttribute('aria-pressed', recOn ? 'true' : 'false');
+    recordar.textContent = recOn ? 'Recordatorio puesto' : 'Recordármelo durante el día';
+  }
+  pintaRecordar();
+  recordar.addEventListener('click', function(){
+    recOn = !recOn; store.set('sn-iti-recordar', recOn); pintaRecordar();
+    aviso(recOn ? 'Recordatorio puesto. En este ejemplo no se envía nada; en la app llegarían tres avisos suaves a lo largo del día.' : 'Recordatorio quitado.');
+  });
+
+  var llave = $('#seguir'), sigue = store.get('sn-iti-seguir', true) !== false;
+  function pintaSeguir(){
+    llave.setAttribute('aria-checked', sigue ? 'true' : 'false');
+    $('#hoy-iti').hidden = !sigue;
+  }
+  pintaSeguir();
+  llave.addEventListener('click', function(){
+    sigue = !sigue; store.set('sn-iti-seguir', sigue); pintaSeguir();
+    aviso(sigue ? 'Itinerario encendido. Aparece en Hoy y, en la app, llega un aviso cada mañana.' : 'Itinerario apagado. Ya no aparece en Hoy ni llegan avisos.');
+  });
+
+  /* ---------- Tablón de anuncios (ejemplos; en la app, los del tablón de WhatsApp) ---------- */
+  var ANUNCIOS = [
+    {id:'a3', f:'10 de diciembre', t:'Nueva clase en el canal', x:'Ya está publicada una nueva clase del curso de Filocalía. La encuentras en Canales.'},
+    {id:'a2', f:'8 de diciembre',  t:'Cartel de diciembre', x:'Ya está el cartel con las actividades del mes. Lo encuentras aquí abajo, junto a los próximos eventos.'},
+    {id:'a1', f:'5 de diciembre',  t:'Bienvenida a los nuevos', x:'Esta semana se sumaron hermanos de varios países. Si es tu caso, el equipo de acogida te orienta.'}
+  ];
+  var vistoHasta = store.get('sn-tablon-visto', '');
+  var hayNuevo = ANUNCIOS.length > 0 && vistoHasta !== ANUNCIOS[0].id;
+  (function(){
+    var cont = $('#tablon');
+    ANUNCIOS.forEach(function(a, i){
+      var art = el('article', 'anuncio');
+      var meta = el('span', 'meta'); meta.appendChild(el('span', '', a.f));
+      if(i === 0 && hayNuevo) meta.appendChild(el('span', 'nuevo', 'Nuevo'));
+      art.appendChild(meta); art.appendChild(el('b', '', a.t)); art.appendChild(el('p', '', a.x));
+      cont.appendChild(art);
+    });
+    var h = $('#hoy-anuncio');
+    if(ANUNCIOS.length){ $('small', h).textContent = 'Tablón de anuncios · ' + ANUNCIOS[0].f; $('b', h).textContent = ANUNCIOS[0].t; }
+    else h.hidden = true;
+  })();
+  var tabTablon = $('.tabs a[data-tab="tablon"]');
+  function marcaTablon(v){
+    if(v === 'tablon' && hayNuevo){ hayNuevo = false; store.set('sn-tablon-visto', ANUNCIOS[0].id); }
+    tabTablon.classList.toggle('novedad', hayNuevo);
+  }
+  alMostrar.push(marcaTablon); marcaTablon(vistaActual);
+  var llaveT = $('#tablon-avisos'), avisaT = store.get('sn-tablon-avisos', true) !== false;
+  llaveT.setAttribute('aria-checked', avisaT ? 'true' : 'false');
+  llaveT.addEventListener('click', function(){
+    avisaT = !avisaT; store.set('sn-tablon-avisos', avisaT);
+    llaveT.setAttribute('aria-checked', avisaT ? 'true' : 'false');
+    aviso(avisaT ? 'Avisos encendidos. En este ejemplo no se envía nada; en la app llega uno por cada anuncio y otro el día antes de cada evento.' : 'Avisos del tablón apagados.');
+  });
+
+  /* ---------- Eventos (ejemplos; en la app, los del cartel del mes) ---------- */
+  /* «en» son los días que faltan, contados en España, para que el primero caiga siempre mañana. */
+  var EVENTOS = [
+    {en:1,  h:17, m:0,  t:'Encuentro con el Evangelio'},
+    {en:9,  h:18, m:30, t:'Charla abierta sobre la Filocalía'},
+    {en:19, h:17, m:0,  t:'Encuentro fraterno'}
+  ];
+  var ZOOM = 'En la app, este botón abre directamente el Zoom del evento.';
+  function horaEvento(ev, ahora){
+    var p;
+    try{ p = partes(ahora); }catch(e){ p = {year:ahora.getFullYear(), month:ahora.getMonth()+1, day:ahora.getDate()}; }
+    var guess = Date.UTC(p.year, p.month-1, p.day + ev.en, ev.h, ev.m);
+    return guess - desfase(new Date(guess)) * 60000;
+  }
+  function pintaEventos(){
+    var ahora = new Date(), box = $('#evento-1'), ul = $('#eventos'), fila = $('#hoy-evento');
+    box.textContent = ''; ul.textContent = '';
+    EVENTOS.forEach(function(ev, i){
+      var t = horaEvento(ev, ahora), d = new Date(t), dl = diaLocal(t, ahora);
+      var cerca = (dl === 'hoy' || dl === 'mañana');
+      if(i === 0){
+        var larga = d.toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'});
+        box.appendChild(el('p', 'nombre', cerca ? mayus(dl) + ' · ' + larga : larga));
+        box.appendChild(el('p', 'evento-t', ev.t));
+        box.appendChild(el('p', 'cuando', fmtHora(t) + ' en tu hora local'));
+        var acc = el('div', 'acciones');
+        var z = el('button', 'btn', 'Entrar al Zoom'); z.type = 'button'; z.setAttribute('data-demo', ZOOM);
+        acc.appendChild(z); box.appendChild(acc);
+        fila.hidden = !cerca;
+        $('small', fila).textContent = 'Evento de ' + dl + ' · ' + fmtHora(t);
+        $('b', fila).textContent = ev.t;
+        return;
+      }
+      var li = el('li');
+      var dia = el('span', 'dia'); dia.appendChild(el('b', '', d.getDate()));
+      dia.appendChild(el('small', '', d.toLocaleDateString('es-ES', {month:'short'}).replace('.', ''))); li.appendChild(dia);
+      var tx = el('span', 't'); tx.appendChild(el('b', '', ev.t));
+      tx.appendChild(el('span', '', mayus(d.toLocaleDateString('es-ES', {weekday:'long'})) + ' · ' + fmtHora(t))); li.appendChild(tx);
+      var b = el('button', 'zoom', 'Zoom'); b.type = 'button'; b.setAttribute('aria-label', 'Entrar al Zoom de: ' + ev.t); b.setAttribute('data-demo', ZOOM);
+      li.appendChild(b); ul.appendChild(li);
+    });
+  }
+  pintaEventos();
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) pintaEventos(); });
+
+  /* ---------- Blog ---------- */
+  var POSTS = [
+    {t:'El tiempo del secreto',            f:'10 de diciembre', u:'https://elsantonombre.org/2026/12/10/el-tiempo-del-secreto/'},
+    {t:'La canción de su corazón',         f:'8 de diciembre',  u:'https://elsantonombre.org/2026/12/08/la-cancion-de-su-corazon/'},
+    {t:'Una desnuda y pura atención',      f:'6 de diciembre',  u:'https://elsantonombre.org/2026/12/06/desnuda-y-pura-atencion/'},
+    {t:'¿Cómo volver al camino correcto?', f:'3 de diciembre',  u:'https://elsantonombre.org/2026/12/03/volver-al-camino-correcto/'},
+    {t:'El tiempo de la presencia',        f:'29 de noviembre', u:'https://elsantonombre.org/2026/11/29/tiempo-de-la-presencia/'},
+    {t:'Los disfraces de Dios',            f:'26 de noviembre', u:'https://elsantonombre.org/2026/11/26/los-disfraces-de-dios/'}
+  ];
+  (function(){
+    var u = $('#ultimo-post'); u.href = POSTS[0].u; $('b', u).textContent = POSTS[0].t;
+    $('small', u).textContent = 'Último post del blog · ' + POSTS[0].f;
+  })();
+  function llano(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  function pintaEntradas(q){
+    var cont = $('#entradas'); cont.textContent = '';
+    var k = llano(q || '').trim(), n = 0;
+    POSTS.forEach(function(p){
+      if(k && llano(p.t).indexOf(k) < 0) return;
+      var a = el('a', 'fila'); a.href = p.u; a.target = '_blank'; a.rel = 'noopener';
+      var t = el('span', 't'); t.appendChild(el('b', '', p.t)); t.appendChild(el('small', '', p.f)); a.appendChild(t);
+      var go = el('span', 'go', '›'); go.setAttribute('aria-hidden', 'true'); a.appendChild(go);
+      cont.appendChild(a); n++;
+    });
+    $('#sin-resultados').hidden = n > 0;
+  }
+  pintaEntradas('');
+  $('#buscar').addEventListener('input', function(e){ pintaEntradas(e.target.value); });
+
+  /* ---------- Canales ---------- */
+  var PLAY = '<span class="play" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z"/></svg></span>';
+  $$('[data-videos]').forEach(function(c){
+    c.getAttribute('data-videos').split('|').forEach(function(nombre){
+      var b = el('button', 'fila'); b.type = 'button'; b.innerHTML = PLAY;
+      var t = el('span', 't'); t.appendChild(el('b', '', nombre)); b.appendChild(t);
+      b.setAttribute('data-demo', 'En la app, los videos se ven aquí mismo, sin salir a YouTube.');
+      c.appendChild(b);
+    });
+  });
+  $$('.seg [role="tab"]').forEach(function(b){
+    b.addEventListener('click', function(){
+      $$('.seg [role="tab"]').forEach(function(x){
+        var on = (x === b);
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+        $('#' + x.getAttribute('aria-controls')).hidden = !on;
+      });
+    });
+  });
+
+  /* ---------- Cuerda de oración: 100 cuentas en diez decenas ---------- */
+  var NS = 'http://www.w3.org/2000/svg';
+  var gC = $('#cuentas'), cuentas = [];
+  for(var i = 0; i < 11; i++){
+    var ang = (-90 + i * 360 / 11) * Math.PI / 180;
+    var c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', (120 + 96 * Math.cos(ang)).toFixed(1));
+    c.setAttribute('cy', (120 + 96 * Math.sin(ang)).toFixed(1));
+    c.setAttribute('r', i === 0 ? 7 : 11);
+    c.setAttribute('class', i === 0 ? 'sep' : 'cuenta');   /* la cuenta del medio separa cada decena */
+    gC.appendChild(c);
+    if(i > 0) cuentas.push(c);
+  }
+  var dec = $('#decenas');
+  for(var j = 0; j < 10; j++) dec.appendChild(document.createElement('li'));
+  var n = parseInt(store.get('sn-cuerda', 0), 10); if(!(n >= 0 && n <= 100)) n = 0;
+  function pintaCuerda(){
+    var enDecena = n === 0 ? 0 : ((n - 1) % 10) + 1;
+    var decena = n === 0 ? 1 : Math.floor((n - 1) / 10) + 1;
+    var hechas = Math.floor(n / 10);
+    var actual = (n % 10 !== 0) ? hechas : (n === 0 ? 0 : -1);
+    cuentas.forEach(function(b, k){ b.setAttribute('class', k < enDecena ? 'cuenta on' : 'cuenta'); });
+    $('#cuerda-num').textContent = enDecena;
+    $$('#decenas li').forEach(function(li, k){ li.className = k < hechas ? 'hecha' : (k === actual ? 'actual' : ''); });
+    $('#cuerda-estado').textContent = n === 100 ? 'Cien invocaciones completas' : 'Decena ' + decena + ' de 10 · ' + n + ' de 100';
+  }
+  pintaCuerda();
+  $('#cuerda').addEventListener('click', function(){
+    if(n >= 100){ aviso('Las cien cuentas están completas. Toca «Empezar de nuevo» para otra vuelta.'); return; }
+    n++; store.set('sn-cuerda', n); pintaCuerda();
+    try{ if(navigator.vibrate) navigator.vibrate(n === 100 ? [80, 60, 160] : (n % 10 === 0 ? 70 : 15)); }catch(e){}
+  });
+  var rb = $('#cuerda-reset'), resetT, confirma = false;
+  function finReset(){ clearTimeout(resetT); confirma = false; rb.textContent = 'Empezar de nuevo'; }
+  rb.addEventListener('click', function(){
+    if(confirma){ n = 0; store.set('sn-cuerda', 0); pintaCuerda(); finReset(); return; }
+    if(n === 0) return;
+    confirma = true; rb.textContent = 'Toca otra vez para confirmar';
+    resetT = setTimeout(finReset, 3500);
+  });
+
+  /* ---------- Tiempo de silencio ---------- */
+  var actx;
+  function campana(){
+    try{
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if(actx.state === 'suspended') actx.resume();
+      var t0 = actx.currentTime;
+      [[528, 0.45], [1056, 0.16], [1590, 0.07]].forEach(function(par){
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.type = 'sine'; o.frequency.value = par[0];
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(par[1], t0 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 4.5);
+        o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + 4.6);
+      });
+    }catch(e){}
+  }
+  var reloj = $('#reloj'), go = $('#t-go'), stop = $('#t-stop');
+  var durMin = 20, resto = durMin * 60000, finEn = 0, tick = null, lock = null;
+  function mmss(ms){ var s = Math.max(0, Math.ceil(ms / 1000)); return ('0' + Math.floor(s / 60)).slice(-2) + ':' + ('0' + (s % 60)).slice(-2); }
+  function bloqueaDur(si){ $$('input[name="dur"]').forEach(function(x){ x.disabled = si; }); }
+  function termina(conCampana){
+    clearInterval(tick); tick = null; resto = durMin * 60000;
+    go.textContent = 'Empezar'; stop.hidden = true; bloqueaDur(false); reloj.textContent = mmss(resto);
+    if(conCampana){ campana(); aviso('Tiempo de silencio cumplido.'); }
+    try{ if(lock) lock.release(); }catch(e){} lock = null;
+  }
+  function corre(){ var r = finEn - Date.now(); if(r <= 0){ termina(true); return; } reloj.textContent = mmss(r); }
+  go.addEventListener('click', function(){
+    if(tick){ resto = Math.max(0, finEn - Date.now()); clearInterval(tick); tick = null; go.textContent = 'Reanudar'; reloj.textContent = mmss(resto); return; }
+    var nuevo = (resto === durMin * 60000);
+    finEn = Date.now() + resto; tick = setInterval(corre, 250);
+    go.textContent = 'Pausar'; stop.hidden = false; bloqueaDur(true);
+    if(nuevo) campana(); else { try{ if(actx && actx.state === 'suspended') actx.resume(); }catch(e){} }
+    try{ if(navigator.wakeLock) navigator.wakeLock.request('screen').then(function(l){ lock = l; }).catch(function(){}); }catch(e){}
+  });
+  stop.addEventListener('click', function(){ termina(false); });
+  $$('input[name="dur"]').forEach(function(x){
+    x.addEventListener('change', function(){ durMin = +x.value; resto = durMin * 60000; reloj.textContent = mmss(resto); });
+  });
+
+  /* ---------- Fraternidad: copiar la dirección ---------- */
+  $('#copiar').addEventListener('click', function(){
+    var nodo = $('#correo'), txt = nodo.textContent.trim();
+    function selecciona(){
+      try{ var r = document.createRange(); r.selectNodeContents(nodo); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); aviso('Dirección seleccionada: ya puedes copiarla.'); }catch(e){}
+    }
+    try{ navigator.clipboard.writeText(txt).then(function(){ aviso('Dirección copiada.'); }, selecciona); }catch(e){ selecciona(); }
+  });
+})();
+</script>
+<script>
+/* App instalable: registra el service worker (copia para abrir sin conexión). */
+if('serviceWorker' in navigator){
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
+</script>
+</body>
+</html>

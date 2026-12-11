@@ -8,9 +8,9 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fdf3d6">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" sizes="32x32" href="https://i0.wp.com/elsantonombre.org/wp-content/uploads/2026/07/cropped-salvador-alta-res-para-baner-canva.png?resize=32%2C32&amp;ssl=1">
-<link rel="icon" sizes="192x192" href="https://i0.wp.com/elsantonombre.org/wp-content/uploads/2026/07/cropped-salvador-alta-res-para-baner-canva.png?resize=192%2C192&amp;ssl=1">
-<link rel="apple-touch-icon" href="https://i0.wp.com/elsantonombre.org/wp-content/uploads/2026/07/cropped-salvador-alta-res-para-baner-canva.png?resize=180%2C180&amp;ssl=1">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Santo Nombre">
@@ -60,6 +60,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   flex:1 0 auto;width:100%;max-width:460px;margin:0 auto;
   background:var(--surface);box-shadow:0 0 60px rgba(37,48,65,.08);
   padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));
+}
+
+/* Medallón con el ícono del Santo Nombre: abre la primera pantalla (Hoy) y se va al deslizar */
+.insignia{display:flex;justify-content:center;background:var(--luz);padding:18px 20px 6px}
+.insignia img{
+  display:block;width:92px;height:92px;border-radius:50%;object-fit:cover;background:var(--card);
+  box-shadow:0 0 0 1.5px var(--oro-claro),0 0 0 6px rgba(255,255,255,.75),0 8px 22px rgba(134,104,28,.2);
 }
 
 /* Cabecera: la luz entra desde arriba */
@@ -346,6 +353,9 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 </head>
 <body>
 <div class="app">
+  <div class="insignia" id="insignia">
+    <img src="icons/logo.png" width="92" height="92" alt="Rostro de Cristo, ícono del Santo Nombre">
+  </div>
   <header class="top">
     <h1>El Santo Nombre</h1>
     <p class="sub">La paz del corazón</p>
@@ -625,6 +635,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     $$('.tabs a').forEach(function(a){
       if(a.getAttribute('data-tab') === v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
     });
+    $('#insignia').hidden = (v !== 'hoy');
     window.scrollTo(0, 0);
     alMostrar.forEach(function(f){ f(v); });
   }

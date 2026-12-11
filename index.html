@@ -194,6 +194,10 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .proxima .nombre{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0}
 .proxima .hora{font-family:var(--display);font-size:76px;font-weight:400;line-height:1;margin:4px 0 0;font-variant-numeric:lining-nums tabular-nums}
 .proxima .cuando{margin:0 0 12px;color:var(--muted);font-size:16.5px}
+.esp{display:block;color:var(--muted);font-size:13.5px;font-weight:400;letter-spacing:.01em;font-variant-numeric:lining-nums tabular-nums}
+.proxima p.esp{margin:2px 0 6px}
+.esp.linea{display:inline}
+.lista .t span.esp{font-size:13.5px}
 .proxima .sala{margin:12px 0 0;color:var(--muted);font-size:15px;line-height:1.35;text-wrap:balance}
 .proxima .sala a{color:var(--oro-hondo);font-weight:700;overflow-wrap:anywhere}
 
@@ -734,6 +738,15 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     return out.slice(0, 6);
   }
   function fmtHora(t){ return new Date(t).toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'}); }
+  /* Cuando el teléfono no está en la hora de España, junto a la hora local va la de España,
+     que es la que dicen el cartel y el blog. En España devuelve '' y no se muestra nada. */
+  function enEspana(t){
+    try{
+      var d = new Date(t);
+      if(desfase(d) === -d.getTimezoneOffset()) return '';
+      return d.toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit', timeZone:TZ}) + ' en España';
+    }catch(e){ return ''; }
+  }
   function diaLocal(t, ahora){
     var a = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate()).getTime();
     var d = new Date(t), b = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
@@ -768,6 +781,8 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     var f = falta(p.t, ahora), dl = diaLocal(p.t, ahora), enCurso = p.t <= ahora.getTime();
     box.appendChild(el('p', 'nombre', p.o.nombre));
     box.appendChild(el('p', 'hora', fmtHora(p.t)));
+    var esp = enEspana(p.t);
+    if(esp) box.appendChild(el('p', 'esp', esp));
     box.appendChild(el('p', 'cuando', mayus(dl) + (f ? ' · ' + f : '')));
     var acc = el('div', 'acciones');
     if(enCurso && p.o.yt){
@@ -786,7 +801,10 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       var li = el('li');
       li.appendChild(el('span', 'h', fmtHora(x.t)));
       var t = el('span', 't'); t.appendChild(el('b', '', x.o.nombre));
-      t.appendChild(el('span', '', mayus(diaLocal(x.t, ahora)) + ' · ' + (x.o.yt ? 'Zoom y YouTube' : 'Solo Zoom'))); li.appendChild(t);
+      t.appendChild(el('span', '', mayus(diaLocal(x.t, ahora)) + ' · ' + (x.o.yt ? 'Zoom y YouTube' : 'Solo Zoom')));
+      var e = enEspana(x.t);
+      if(e) t.appendChild(el('span', 'esp', e));
+      li.appendChild(t);
       ul.appendChild(li);
     });
   }
@@ -1032,7 +1050,10 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
           if(ev.info) px.appendChild(enlace('', 'Qué es', ev.info));
           box.appendChild(px);
         }
-        box.appendChild(el('p', 'cuando', fmtHora(t) + ' en tu hora local'));
+        var pcu = el('p', 'cuando', fmtHora(t) + ' en tu hora local');
+        var e1 = enEspana(t);
+        if(e1) pcu.appendChild(el('span', 'esp', e1));
+        box.appendChild(pcu);
         if(ev.zoom){
           var acc = el('div', 'acciones'); acc.appendChild(enlace('btn', 'Entrar al Zoom', ev.zoom)); box.appendChild(acc);
         } else if(ev.correo){
@@ -1040,7 +1061,9 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
           pc.appendChild(enlace('', ev.correo, 'mailto:' + ev.correo)); box.appendChild(pc);
         }
         fila.hidden = !cerca;
-        $('small', fila).textContent = 'Evento de ' + dl + ' · ' + fmtHora(t);
+        var sf = $('small', fila);
+        sf.textContent = 'Evento de ' + dl + ' · ' + fmtHora(t);
+        if(e1) sf.appendChild(el('span', 'esp linea', ' · ' + e1));
         $('b', fila).textContent = ev.t;
         return;
       }
@@ -1048,7 +1071,10 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       var dia = el('span', 'dia'); dia.appendChild(el('b', '', d.getDate()));
       dia.appendChild(el('small', '', d.toLocaleDateString('es-ES', {month:'short'}).replace('.', ''))); li.appendChild(dia);
       var tx = el('span', 't'); tx.appendChild(el('b', '', ev.t));
-      tx.appendChild(el('span', '', mayus(d.toLocaleDateString('es-ES', {weekday:'long'})) + ' · ' + fmtHora(t))); li.appendChild(tx);
+      tx.appendChild(el('span', '', mayus(d.toLocaleDateString('es-ES', {weekday:'long'})) + ' · ' + fmtHora(t)));
+      var ee = enEspana(t);
+      if(ee) tx.appendChild(el('span', 'esp', ee));
+      li.appendChild(tx);
       var b = ev.zoom ? enlace('zoom', 'Zoom', ev.zoom) : (ev.correo ? enlace('zoom', 'Pedir enlace', 'mailto:' + ev.correo) : null);
       if(b){ b.setAttribute('aria-label', (ev.zoom ? 'Entrar al Zoom de: ' : 'Pedir por correo el enlace de: ') + ev.t); li.appendChild(b); }
       ul.appendChild(li);
@@ -1210,7 +1236,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   }
   pintaListas();
   var firmaEstrenos = null;
-  function filaVideo(v, cuando, prox){
+  function filaVideo(v, cuando, prox, esp){
     var a = el('a', 'fila video' + (prox ? ' prox' : '')); a.href = 'https://www.youtube.com/watch?v=' + v.id; a.target = '_blank'; a.rel = 'noopener';
     var mini = el('span', 'mini'); mini.setAttribute('aria-hidden', 'true');
     mini.innerHTML = '<svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z"/></svg>';
@@ -1218,7 +1244,9 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     img.onerror = function(){ if(img.parentNode) img.parentNode.removeChild(img); };
     img.src = 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg';
     mini.appendChild(img); a.appendChild(mini);
-    var t = el('span', 't'); t.appendChild(el('b', '', v.t)); t.appendChild(el('small', '', cuando)); a.appendChild(t);
+    var t = el('span', 't'); t.appendChild(el('b', '', v.t)); var sm = el('small', '', cuando);
+    if(esp) sm.appendChild(el('span', 'esp', esp));
+    t.appendChild(sm); a.appendChild(t);
     return a;
   }
   function pintaEstrenos(){
@@ -1254,7 +1282,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
           : mayus(new Date(x.t).toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'}).replace(',', ''));
         cuando = dia + ' · ' + fmtHora(x.t); conHora = true;
       }
-      cp.appendChild(filaVideo(x.v, cuando, true));
+      cp.appendChild(filaVideo(x.v, cuando, true, isNaN(x.t) ? '' : enEspana(x.t)));
     });
     nota.hidden = !hay || (prox.length > 0 && !conHora);
     nota.textContent = !prox.length ? 'Por ahora no hay estrenos programados.' : 'En tu hora local';

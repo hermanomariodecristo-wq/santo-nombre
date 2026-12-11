@@ -69,6 +69,35 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   box-shadow:0 0 0 1.5px var(--oro-claro),0 0 0 6px rgba(255,255,255,.75),0 8px 22px rgba(134,104,28,.2);
 }
 
+/* Bienvenida: al abrir la app, el ícono redondo con un aro de oro que gira y un saludo. Dura un instante
+   y se va sola (o al tocarla). Continúa la pantalla de arranque de Android, que muestra el mismo ícono. */
+.bienvenida{
+  position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;
+  padding:24px;text-align:center;cursor:pointer;
+  background:radial-gradient(circle at 50% 40%,var(--luz) 0%,var(--surface) 62%);
+  animation:bv-sale .55s ease 2.4s forwards;
+}
+.bienvenida.fuera{animation:bv-sale .3s ease forwards}
+.bv-sello{position:relative;width:136px;height:136px;animation:bv-entra .7s cubic-bezier(.2,.7,.2,1) both}
+.bv-sello img{
+  display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--card);
+  box-shadow:0 0 0 1.5px var(--oro-claro),0 10px 30px rgba(134,104,28,.22);
+}
+.bv-sello::before{
+  content:"";position:absolute;inset:-13px;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(207,166,63,0) 0deg,rgba(207,166,63,0) 70deg,var(--oro) 340deg,rgba(207,166,63,0) 360deg);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));
+          mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));
+  animation:bv-gira 2.6s linear infinite;
+}
+.bv-texto{margin:0;animation:bv-texto .8s ease .25s both}
+.bv-texto span{display:block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.bv-texto b{display:block;margin-top:8px;font-family:var(--display);font-weight:500;font-size:31px;line-height:1.1;letter-spacing:.01em;color:var(--ink)}
+@keyframes bv-entra{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes bv-texto{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes bv-gira{to{transform:rotate(360deg)}}
+@keyframes bv-sale{to{opacity:0;visibility:hidden}}
+
 /* Cabecera: la luz entra desde arriba */
 .top{
   position:sticky;top:env(safe-area-inset-top,0px);z-index:5;text-align:center;
@@ -348,10 +377,27 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 @media (prefers-reduced-motion: reduce){
   .cuenta,.llave,.llave::after{transition:none}
   .view.entra,.practica.surge,.practica.surge::after{animation:none}
+  .bv-sello,.bv-texto,.bv-sello::before{animation:none}
+  .bienvenida{animation-delay:1.8s}
 }
 </style>
 </head>
 <body>
+<div class="bienvenida" id="bienvenida">
+  <div class="bv-sello"><img src="icons/logo.png" width="136" height="136" alt=""></div>
+  <p class="bv-texto"><span>Bienvenido al camino del</span><b>Santo Nombre de Jesús</b></p>
+</div>
+<script>
+/* La bienvenida sale una vez cada vez que se abre la app, no al recargar ni al cambiar de pestaña. */
+(function(){
+  var b = document.getElementById('bienvenida'), vista = false;
+  try{ vista = sessionStorage.getItem('bienvenida') === '1'; sessionStorage.setItem('bienvenida','1'); }catch(e){}
+  if(vista){ b.remove(); return; }
+  b.addEventListener('animationend', function(e){ if(e.animationName === 'bv-sale') b.remove(); });
+  b.addEventListener('click', function(){ b.classList.add('fuera'); });
+  setTimeout(function(){ if(b.parentNode) b.remove(); }, 4500);
+})();
+</script>
 <div class="app">
   <div class="insignia" id="insignia">
     <img src="icons/logo.png" width="92" height="92" alt="Rostro de Cristo, ícono del Santo Nombre">

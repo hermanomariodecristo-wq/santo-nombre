@@ -4,7 +4,7 @@ App de la Fraternidad del Santo Nombre, como app web instalable (PWA).
 
 - `index.html`: la app completa (una sola página).
 - `manifest.webmanifest`: nombre, colores e íconos para instalarla en el teléfono.
-- `icons/`: el ícono de la app, que es el logo de la cabecera del blog (elsantonombre.org). `fuente.png` es la copia del logo; los demás archivos los arma `.github/scripts/iconos.py` a partir de ella. Si cambia el logo, se reemplaza `fuente.png`, se corre el script y se sube `VERSION` en `sw.js`.
+- `icons/`: el ícono de la app, que es el logo de la cabecera del blog (elsantonombre.org). `fuente.png` es la copia del logo; los demás archivos los arma `.github/scripts/iconos.py` a partir de ella. Si cambia el logo, se reemplaza `fuente.png`, se corre el script y se sube `VERSION` en `sw.js`. Los de ahora se armaron con `python3 .github/scripts/iconos.py --arriba 0 --margen 0.9 --fondo '#98601b'` (recorte desde arriba, un margen del color del fondo del ícono en el recortable).
 - `sw.js`: copia local para que abra sin conexión.
 
 Se publica con GitHub Pages desde la rama `main`.

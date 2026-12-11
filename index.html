@@ -92,8 +92,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 }
 .bv-texto{margin:0;animation:bv-texto .8s ease .25s both}
 .bv-texto span{display:block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
-.bv-texto b{display:block;margin-top:8px;font-family:var(--display);font-weight:500;font-size:29px;line-height:1.12;letter-spacing:.01em;color:var(--ink);text-wrap:balance}
-.bv-texto em{display:block;margin-top:14px;font-family:var(--display);font-style:italic;font-size:18px;line-height:1.3;color:var(--muted)}
+.bv-texto b{display:block;margin-top:8px;font-family:var(--display);font-weight:500;font-size:31px;line-height:1.1;letter-spacing:.01em;color:var(--ink);text-wrap:balance}
+/* Segundo tiempo: tras una pausa aparece el nombre de la Fraternidad, y recién entonces se entra. */
+.bv-frat{margin:-4px 0 0;font-size:clamp(10.5px,3.3vw,13px);font-weight:500;letter-spacing:.18em;white-space:nowrap;text-transform:uppercase;color:var(--oro-hondo);animation:bv-texto 1s ease 2.3s both}
+.bv-frat::before{content:"";display:block;width:36px;height:1px;margin:0 auto 20px;background:var(--oro)}
 @keyframes bv-entra{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
 @keyframes bv-texto{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes bv-gira{to{transform:rotate(360deg)}}
@@ -378,7 +380,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 @media (prefers-reduced-motion: reduce){
   .cuenta,.llave,.llave::after{transition:none}
   .view.entra,.practica.surge,.practica.surge::after{animation:none}
-  .bv-sello,.bv-texto,.bv-sello::before{animation:none}
+  .bv-sello,.bv-texto,.bv-frat,.bv-sello::before{animation:none}
   .bienvenida{animation-delay:4.45s}
 }
 </style>
@@ -386,7 +388,8 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 <body>
 <div class="bienvenida" id="bienvenida">
   <div class="bv-sello"><img src="icons/logo.png" width="136" height="136" alt=""></div>
-  <p class="bv-texto"><span>Bienvenido a la</span><b>Fraternidad del Santo Nombre</b><em>Un camino hacia la paz del corazón</em></p>
+  <p class="bv-texto"><span>Bienvenido al camino del</span><b>Santo Nombre de Jesús</b></p>
+  <p class="bv-frat">Fraternidad del Santo Nombre</p>
 </div>
 <script>
 /* La bienvenida sale una vez cada vez que se abre la app, no al recargar ni al cambiar de pestaña. */

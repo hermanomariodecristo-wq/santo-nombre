@@ -12,6 +12,7 @@ Se publica con GitHub Pages desde la rama `main`.
 Qué hay que tocar en `index.html` cuando cambia algo:
 
 - Eventos del mes: la lista `EVENTOS` (fecha y hora de España) y el enlace «Ver el cartel del mes». Salen de la página «Eventos» del blog.
+- Oraciones con fecha, fuera del horario de cada semana (por ejemplo las vigilias de Adviento): la lista `ORACIONES_FECHA` (fecha y hora de España). Aparecen en «Próximas oraciones» de la pestaña Hoy.
 - Lista de oraciones del mes (canal «La oración incesante»): la fila «Oraciones de …» dentro de `VIDEOS`. Es el mismo enlace que lleva la página de oficios breves del blog.
 - Itinerario: la lista `ITI` (un día por fecha, con cita, fuente y práctica).
 - Tablón: la lista `ANUNCIOS` (vacía mientras no haya de dónde cargarla).

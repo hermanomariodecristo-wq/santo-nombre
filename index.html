@@ -710,6 +710,12 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     {id:'vespertino',    nombre:'Oficio vespertino',      h:20, m:25, dias:[1,2,3,4,5], yt:true},
     {id:'intercesion',   nombre:'Oración de intercesión', h:20, m:25, dias:[6]}
   ];
+  /* Oraciones con fecha, fuera del horario de cada semana. Fecha y hora de España.
+     Vigilias de Adviento: sábados, de 19 a 19:30, por el Zoom habitual (página «Vigilias de Adviento» del blog). */
+  var ORACIONES_FECHA = [
+    {a:2026, me:12, d:12, h:19, m:0, o:{id:'vigilia', nombre:'Vigilia de Adviento', via:'Zoom'}},
+    {a:2026, me:12, d:19, h:19, m:0, o:{id:'vigilia', nombre:'Vigilia de Adviento', via:'Zoom'}}
+  ];
   function partes(date){
     var o = {};
     new Intl.DateTimeFormat('en-GB', {timeZone:TZ, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'})
@@ -734,6 +740,11 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
         if(t + DUR > ahora.getTime()) out.push({o:o, t:t});
       });
     }
+    ORACIONES_FECHA.forEach(function(f){
+      var guess = Date.UTC(f.a, f.me - 1, f.d, f.h, f.m);
+      var t = guess - desfase(new Date(guess)) * 60000;
+      if(t + DUR > ahora.getTime()) out.push({o:f.o, t:t});
+    });
     out.sort(function(a, b){ return a.t - b.t; });
     return out.slice(0, 6);
   }
@@ -801,7 +812,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       var li = el('li');
       li.appendChild(el('span', 'h', fmtHora(x.t)));
       var t = el('span', 't'); t.appendChild(el('b', '', x.o.nombre));
-      t.appendChild(el('span', '', mayus(diaLocal(x.t, ahora)) + ' · ' + (x.o.yt ? 'Zoom y YouTube' : 'Solo Zoom')));
+      t.appendChild(el('span', '', mayus(diaLocal(x.t, ahora)) + ' · ' + (x.o.via || (x.o.yt ? 'Zoom y YouTube' : 'Solo Zoom'))));
       var e = enEspana(x.t);
       if(e) t.appendChild(el('span', 'esp', e));
       li.appendChild(t);

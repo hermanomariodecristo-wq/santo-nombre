@@ -15,3 +15,4 @@ Qué hay que tocar en `index.html` cuando cambia algo:
 - Itinerario: la lista `ITI` (un día por fecha, con cita, fuente y práctica).
 - Tablón: la lista `ANUNCIOS` (vacía mientras no haya de dónde cargarla).
 - Las últimas entradas del blog se leen solas al abrir la app.
+- Estrenos del canal de YouTube (pestaña Canales): no se tocan a mano. La tarea `.github/workflows/estrenos.yml` corre cada media hora, arma `estrenos.json` con `.github/scripts/estrenos.py` y lo guarda en la rama `datos`, de donde lo lee la app. El `estrenos.json` de esta rama es solo la copia de partida. Sin clave se usa el feed público del canal, que no trae la fecha de los estrenos programados (salen como «Próximamente»); con una clave de la YouTube Data API guardada como secreto `YT_API_KEY` del repositorio, salen con día y hora.

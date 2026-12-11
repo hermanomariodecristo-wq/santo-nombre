@@ -1,0 +1,54 @@
+# Mantiene al día los estrenos del canal de YouTube que muestra la app (pestaña Canales).
+# Cada media hora arma estrenos.json y, si cambió, lo guarda en la rama «datos»; la app lo lee de allí,
+# así que no hace falta volver a publicar la página. Ver .github/scripts/estrenos.py.
+name: Estrenos del canal
+
+on:
+  schedule:
+    - cron: '9,39 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/estrenos.yml'
+      - '.github/scripts/estrenos.py'
+      - 'estrenos.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estrenos
+  cancel-in-progress: false
+
+jobs:
+  estrenos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Actualizar estrenos.json en la rama «datos»
+        env:
+          # Opcional: clave de la YouTube Data API v3. Con ella se sabe la fecha de cada estreno programado.
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        run: |
+          set -e
+          D="$RUNNER_TEMP/datos"
+          if git fetch -q --depth 1 origin datos 2>/dev/null; then
+            git worktree add -q -B datos "$D" FETCH_HEAD
+          else
+            git worktree add -q --detach "$D"
+            git -C "$D" checkout -q --orphan datos
+            git -C "$D" rm -rfq .
+          fi
+          python3 .github/scripts/estrenos.py --salida "$D/estrenos.json" --semilla estrenos.json
+          cd "$D"
+          git add estrenos.json
+          if git diff --cached --quiet; then
+            echo "Nada que guardar."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Estrenos del canal al día"
+          git push -q origin HEAD:datos

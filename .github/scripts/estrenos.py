@@ -16,11 +16,16 @@ El archivo solo se reescribe cuando cambia la lista. Cada video lleva:
   f     fecha y hora (UTC) del estreno; null si está programado y no se sabe para cuándo
   prox  true si, al armar el archivo, todavía no se había estrenado
 La app vuelve a mirar la hora al mostrarlos: un programado cuya hora ya pasó cuenta como estrenado.
+
+Con la clave se guardan además las «listas»: las secciones de la pestaña Inicio del canal que son listas
+de reproducción, en el orden en que el canal las muestra (id de la lista y título). Sin clave, o si esa
+consulta falla, quedan las que ya estaban.
 """
 import argparse
 import html
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -111,6 +116,37 @@ def con_api(clave, ahora):
     return ordena(out, ahora)
 
 
+def lista_ok(x):
+    return (isinstance(x, dict) and isinstance(x.get('id'), str) and re.fullmatch(r'[A-Za-z0-9_-]{10,64}', x['id'])
+            and isinstance(x.get('t'), str) and x['t'].strip() != '')
+
+
+def listas_de_inicio(clave):
+    """Las listas de la pestaña Inicio del canal, en su orden."""
+    q = urllib.parse.urlencode({'part': 'snippet,contentDetails', 'channelId': CANAL, 'key': clave})
+    j = json.loads(pide(API + 'channelSections?' + q))
+    secciones = sorted(j.get('items', []), key=lambda s: s.get('snippet', {}).get('position', 0))
+    ids = []
+    for sec in secciones:
+        if sec.get('snippet', {}).get('type') not in ('singlePlaylist', 'multiplePlaylists'):
+            continue
+        for pl in sec.get('contentDetails', {}).get('playlists', []) or []:
+            if isinstance(pl, str) and pl not in ids:
+                ids.append(pl)
+    if not ids:
+        raise RuntimeError('el canal no tiene listas en Inicio')
+    titulos = {}
+    for n in range(0, len(ids), 50):
+        q = urllib.parse.urlencode({'part': 'snippet', 'maxResults': 50, 'id': ','.join(ids[n:n + 50]), 'key': clave})
+        for it in json.loads(pide(API + 'playlists?' + q)).get('items', []):
+            titulos[it.get('id')] = (it.get('snippet', {}).get('title') or '').strip()
+    out = [{'id': i, 't': titulos.get(i, '')} for i in ids]
+    out = [x for x in out if lista_ok(x)]
+    if not out:
+        raise RuntimeError('no se pudieron leer los títulos de las listas')
+    return out
+
+
 def con_feed(anterior, ahora):
     raiz = ET.fromstring(pide(FEED))
     antes = {v['id']: v for v in anterior if limpio(v)}
@@ -185,15 +221,27 @@ def main():
             else:
                 return 0
 
-    if previo is not None and previo.get('videos') == videos and previo.get('fuente') == fuente:
-        print('Sin cambios (%d videos, fuente: %s).' % (len(videos), fuente))
+    listas = None
+    if clave and fuente == 'api':
+        try:
+            listas = listas_de_inicio(clave)
+        except Exception as e:
+            print('::warning::No se pudieron leer las listas de Inicio del canal (%s); quedan las que estaban.' % e)
+    if listas is None:
+        listas = [x for x in (base.get('listas') or []) if lista_ok(x)]
+
+    if (previo is not None and previo.get('videos') == videos and previo.get('fuente') == fuente
+            and (previo.get('listas') or []) == listas):
+        print('Sin cambios (%d videos, %d listas, fuente: %s).' % (len(videos), len(listas), fuente))
         return 0
     nuevo = {'canal': CANAL, 'actualizado': iso(ahora), 'fuente': fuente, 'videos': videos}
+    if listas:
+        nuevo['listas'] = listas
     with open(a.salida, 'w', encoding='utf-8') as fh:
         json.dump(nuevo, fh, ensure_ascii=False, indent=1)
         fh.write('\n')
-    print('Actualizado: %d programados y %d estrenados (fuente: %s).'
-          % (sum(1 for v in videos if v['prox']), sum(1 for v in videos if not v['prox']), fuente))
+    print('Actualizado: %d programados, %d estrenados y %d listas (fuente: %s).'
+          % (sum(1 for v in videos if v['prox']), sum(1 for v in videos if not v['prox']), len(listas), fuente))
     return 0
 
 

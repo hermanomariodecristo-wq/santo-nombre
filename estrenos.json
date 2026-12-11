@@ -1,6 +1,6 @@
 {
  "canal": "UCVW3TaEupCwXr8oJOepbQ5A",
- "actualizado": "2026-12-11T09:55:00Z",
+ "actualizado": "2026-12-11T12:05:00Z",
  "fuente": "copia",
  "videos": [
   {"id": "b6J3LvEbVbs", "t": "Evangelio de San Marcos · Lectura completa con voz humana - Familiarizarnos con la Sagrada Escritura", "f": "2026-12-12T20:00:00Z", "prox": true},
@@ -15,5 +15,18 @@
   {"id": "4csIGPtBSao", "t": "Contemplación: el arte de comenzar de nuevo · Pincelada contemplativa con Pilar de Mambré", "f": "2026-11-27T19:11:10Z", "prox": false},
   {"id": "__RGplkyNcY", "t": "Peregrinación al corazón · Juan María de la Torre (fragmento de una clase)", "f": "2026-11-26T09:00:06Z", "prox": false},
   {"id": "G2HNoEp1LLc", "t": "Seréis como dioses · Juan María de la Torre (fragmento de una clase del 2.º curso de Filocalía)", "f": "2026-11-25T20:30:07Z", "prox": false}
+ ],
+ "listas": [
+  {"id": "PLdZ9TYHgSEeQsPQZTIEp9AWUx3V-Q_1bG", "t": "Caminando junto al peregrino ruso · Lectura comentada hacia la oración incesante"},
+  {"id": "PLdZ9TYHgSEeQwyF6ONoCUAaJj7laDn4Vx", "t": "Pinceladas contemplativas · Breves comentarios sobre la práctica contemplativa"},
+  {"id": "PLdZ9TYHgSEeQrbiSqLvldlk3-KWJQjmhg", "t": "Reflexiones breves para el tiempo de Adviento"},
+  {"id": "PLdZ9TYHgSEeRl2qAPODHdNci-Ztx_4Rtj", "t": "Curso de mística universal 2026 · Místicos de distintas tradiciones"},
+  {"id": "PLdZ9TYHgSEeQ8nGb0Ge4Tl1B3oKPZk53O", "t": "Entrevistas del Santo Nombre · Conversaciones sobre el camino interior"},
+  {"id": "PLdZ9TYHgSEeTqpbjj9_3sAfop0LJ_r6xV", "t": "El peregrino ruso · Audio del relato, capítulos 1 a 4"},
+  {"id": "PLdZ9TYHgSEeSXbZ7bI2zv_KrJ7z0QtF2M", "t": "Está escrito · Lecturas de Mariam para la Fraternidad del Santo Nombre"},
+  {"id": "PLdZ9TYHgSEeQG01EVbqKy9q5x7bVoQM-V", "t": "Sobre la oración de Jesús · Teófano el Recluso, Calixto e Ignacio Xantópulos"},
+  {"id": "PLPvGpFlLqZ1c", "t": "El abandono en la divina Providencia · Caussade, lectura comentada"},
+  {"id": "PLdZ9TYHgSEeTmLTkaT4HhmzJsuJx9xscU", "t": "Prácticas sugeridas · Espiritualidad hesicasta en la vida cotidiana"},
+  {"id": "PLdZ9TYHgSEeTsG0sC1iYOObvqCYKvmKX9", "t": "La práctica de la Presencia de Dios · Hermano Lorenzo, lectura comentada"}
  ]
 }

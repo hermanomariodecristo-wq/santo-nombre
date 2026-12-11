@@ -128,7 +128,8 @@ def listas_de_inicio(clave):
     secciones = sorted(j.get('items', []), key=lambda s: s.get('snippet', {}).get('position', 0))
     ids = []
     for sec in secciones:
-        if sec.get('snippet', {}).get('type') not in ('singlePlaylist', 'multiplePlaylists'):
+        # La API escribe el tipo todo en minúsculas («singleplaylist»), aunque la documentación diga otra cosa.
+        if str(sec.get('snippet', {}).get('type')).lower() not in ('singleplaylist', 'multipleplaylists'):
             continue
         for pl in sec.get('contentDetails', {}).get('playlists', []) or []:
             if isinstance(pl, str) and pl not in ids:

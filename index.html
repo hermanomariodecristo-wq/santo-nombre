@@ -711,10 +711,11 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     {id:'intercesion',   nombre:'Oración de intercesión', h:20, m:25, dias:[6]}
   ];
   /* Oraciones con fecha, fuera del horario de cada semana. Fecha y hora de España.
-     Vigilias de Adviento: sábados, de 19 a 19:30, por el Zoom habitual (página «Vigilias de Adviento» del blog). */
+     Vigilias de Adviento: sábados, de 19 a 19:30, por el Zoom habitual (página «Vigilias de Adviento» del blog).
+     Las oraciones se transmiten siempre por el canal «La oración incesante». */
   var ORACIONES_FECHA = [
-    {a:2026, me:12, d:12, h:19, m:0, o:{id:'vigilia', nombre:'Vigilia de Adviento', via:'Zoom'}},
-    {a:2026, me:12, d:19, h:19, m:0, o:{id:'vigilia', nombre:'Vigilia de Adviento', via:'Zoom'}}
+    {a:2026, me:12, d:12, h:19, m:0, o:{id:'vigilia', nombre:'Vigilia de Adviento', yt:true}},
+    {a:2026, me:12, d:19, h:19, m:0, o:{id:'vigilia', nombre:'Vigilia de Adviento', yt:true}}
   ];
   function partes(date){
     var o = {};

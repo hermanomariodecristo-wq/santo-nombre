@@ -134,7 +134,12 @@ def listas_de_inicio(clave):
             if isinstance(pl, str) and pl not in ids:
                 ids.append(pl)
     if not ids:
-        raise RuntimeError('el canal no tiene listas en Inicio')
+        tipos = {}
+        for sec in secciones:
+            t = str(sec.get('snippet', {}).get('type'))
+            tipos[t] = tipos.get(t, 0) + 1
+        raise RuntimeError('la API no informa listas en Inicio; secciones: %s'
+                           % (', '.join('%s x%d' % kv for kv in sorted(tipos.items())) or 'ninguna'))
     titulos = {}
     for n in range(0, len(ids), 50):
         q = urllib.parse.urlencode({'part': 'snippet', 'maxResults': 50, 'id': ','.join(ids[n:n + 50]), 'key': clave})

@@ -1024,10 +1024,12 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   alMostrar.push(marcaTablon); marcaTablon(vistaActual);
 
   /* ---------- Eventos: los del cartel de diciembre de 2026 (página «Eventos» del blog) ---------- */
-  /* Fecha y hora de España. «zoom» es el enlace para entrar; «correo», a quién pedirlo cuando el evento tiene enlace propio. */
+  /* Fecha y hora de España. «zoom» es el enlace para entrar; «correo», a quién pedirlo cuando el evento tiene enlace propio.
+     «yt» es el directo de YouTube, solo en los eventos que se transmiten: todo lo que va en vivo sale por
+     «La oración incesante», salvo las clases de mística, que salen por el canal principal. */
   var EVENTOS = [
     {a:2026, me:12, d:13, h:19, m:0, t:'Eucaristía del Santo Nombre', zoom:ZOOM_SALA},
-    {a:2026, me:12, d:16, h:19, m:0, t:'Curso de mística', x:'Antonio Blay: desarrollo personal y despertar espiritual, con Javi Martínez', zoom:ZOOM_SALA},
+    {a:2026, me:12, d:16, h:19, m:0, t:'Curso de mística', x:'Antonio Blay: desarrollo personal y despertar espiritual, con Javi Martínez', zoom:ZOOM_SALA, yt:YT_CANAL + '/live'},
     {a:2026, me:12, d:19, h:17, m:0, t:'Encuentro fraternal', zoom:ZOOM_SALA},
     {a:2026, me:12, d:20, h:20, m:0, t:'Lectio Fraternus', x:'Lectio divina en grupo: Palabra, silencio y fraternidad.', info:BLOG + 'lectio-fraternus/', zoom:ZOOM_SALA},
     {a:2026, me:12, d:21, h:18, m:0, t:'Enseñanza del corazón', x:'Una escuela de aproximación a los Evangelios.', info:BLOG + 'ensenanza-del-corazon/', correo:'elsantonombre.edcorazon@gmail.com'}
@@ -1067,7 +1069,9 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
         if(e1) pcu.appendChild(el('span', 'esp', e1));
         box.appendChild(pcu);
         if(ev.zoom){
-          var acc = el('div', 'acciones'); acc.appendChild(enlace('btn', 'Entrar al Zoom', ev.zoom)); box.appendChild(acc);
+          var acc = el('div', 'acciones'); acc.appendChild(enlace('btn', 'Entrar al Zoom', ev.zoom));
+          if(ev.yt) acc.appendChild(enlace('btn sec', 'Ver en YouTube', ev.yt));
+          box.appendChild(acc);
         } else if(ev.correo){
           var pc = el('p', 'sala', 'Por Zoom, con enlace propio. Para recibirlo, escribe a ');
           pc.appendChild(enlace('', ev.correo, 'mailto:' + ev.correo)); box.appendChild(pc);

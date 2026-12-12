@@ -1,6 +1,6 @@
 {
  "canal": "UCVW3TaEupCwXr8oJOepbQ5A",
- "actualizado": "2026-12-11T12:04:43Z",
+ "actualizado": "2026-12-12T00:42:41Z",
  "fuente": "api",
  "videos": [
   {
@@ -14,6 +14,12 @@
    "t": "\"Hasta los confines de la tierra\". I. \"La fuerza del Espíritu\", en la enseñanza del corazón.",
    "f": "2026-12-13T09:00:00Z",
    "prox": true
+  },
+  {
+   "id": "ardr5SIUPQo",
+   "t": "Dios se manifiesta en lo cotidiano · Pincelada contemplativa con María Robledo",
+   "f": "2026-12-11T20:15:20Z",
+   "prox": false
   },
   {
    "id": "j02zvHET0o8",
@@ -67,12 +73,6 @@
    "id": "__RGplkyNcY",
    "t": "Peregrinación al corazón · Juan María de la Torre (fragmento de una clase)",
    "f": "2026-11-26T09:00:06Z",
-   "prox": false
-  },
-  {
-   "id": "G2HNoEp1LLc",
-   "t": "Seréis como dioses · Juan María de la Torre (fragmento de una clase del 2.º curso de Filocalía)",
-   "f": "2026-11-25T20:30:07Z",
    "prox": false
   }
  ],

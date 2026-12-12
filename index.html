@@ -1411,7 +1411,14 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
           alguna = true;
           if(estrenos && estrenos.actualizado >= j.actualizado) return;
           estrenos = {actualizado:j.actualizado, videos:j.videos.map(function(v){ return {id:v.id, t:v.t, f:v.f || null, prox:!!v.prox}; })};
-          if(listasOk(j.listas)) estrenos.listas = j.listas.map(function(x){ return {id:x.id, t:x.t}; });
+          if(listasOk(j.listas)) estrenos.listas = j.listas.map(function(x){
+            var o = {id:x.id, t:x.t};
+            if(Array.isArray(x.v)){
+              o.v = x.v.filter(videoOk).slice(0, 60).map(function(v){ return {id:v.id, t:v.t}; });
+              o.n = Math.max(+x.n || 0, o.v.length);
+            }
+            return o;
+          });
           store.set('sn-estrenos', estrenos);
           pintaEstrenos(); pintaListas();
         })

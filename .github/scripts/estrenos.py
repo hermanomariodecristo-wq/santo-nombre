@@ -121,6 +121,26 @@ def lista_ok(x):
             and isinstance(x.get('t'), str) and x['t'].strip() != '')
 
 
+def videos_de_lista(clave, lid, tope=50):
+    """Los primeros videos de una lista, en su orden, y cuántos tiene en total. Para verla dentro de la app."""
+    q = urllib.parse.urlencode({'part': 'snippet,status', 'maxResults': tope, 'playlistId': lid, 'key': clave})
+    j = json.loads(pide(API + 'playlistItems?' + q))
+    out = []
+    for it in j.get('items', []):
+        sn = it.get('snippet', {})
+        vid = (sn.get('resourceId') or {}).get('videoId')
+        t = (sn.get('title') or '').strip()
+        if (it.get('status') or {}).get('privacyStatus') not in (None, 'public', 'unlisted'):
+            continue
+        if not isinstance(vid, str) or not re.fullmatch(r'[A-Za-z0-9_-]{6,20}', vid):
+            continue
+        if not t or t in ('Private video', 'Deleted video'):
+            continue
+        out.append({'id': vid, 't': t})
+    total = (j.get('pageInfo') or {}).get('totalResults')
+    return out, (total if isinstance(total, int) else len(out))
+
+
 def listas_de_inicio(clave):
     """Las listas de la pestaña Inicio del canal, en su orden."""
     q = urllib.parse.urlencode({'part': 'snippet,contentDetails', 'channelId': CANAL, 'key': clave})
@@ -150,6 +170,13 @@ def listas_de_inicio(clave):
     out = [x for x in out if lista_ok(x)]
     if not out:
         raise RuntimeError('no se pudieron leer los títulos de las listas')
+    for x in out:
+        try:
+            vs, total = videos_de_lista(clave, x['id'])
+            if vs:
+                x['v'], x['n'] = vs, max(total, len(vs))
+        except Exception as e:
+            print('::warning::No se pudieron leer los videos de la lista «%s» (%s).' % (x['t'], e))
     return out
 
 

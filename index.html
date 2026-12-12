@@ -258,6 +258,23 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .mini{position:relative;flex:none;width:112px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--hundido);display:grid;place-items:center;color:var(--oro)}
 .mini svg{width:16px;height:16px;fill:currentColor;margin-left:2px}
 .mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+/* Visor: una lista del canal, vista y reproducida dentro de la app */
+.visor{position:fixed;inset:0;z-index:20;left:50%;transform:translateX(-50%);width:min(100%,460px);display:flex;flex-direction:column;background:var(--surface);
+  padding-top:env(safe-area-inset-top,0px)}
+.visor[hidden]{display:none}
+.visor-top{flex:none;display:flex;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--luz)}
+.visor-volver{font:inherit;font-weight:700;font-size:17px;color:var(--oro-hondo);background:none;border:0;padding:10px 10px;min-height:48px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.visor-volver span{font-size:26px;line-height:.8}
+.visor-cuerpo{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 20px calc(28px + env(safe-area-inset-bottom,0px))}
+.visor-cuerpo h2{margin:0 0 4px;font-family:var(--display);font-weight:500;font-size:27px;line-height:1.12;text-align:center;text-wrap:balance}
+.visor-cuerpo > .nota{margin-bottom:14px}
+.visor-video{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#10151d;margin:0 0 10px}
+.visor-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.visor-ahora{margin:0 0 12px;text-align:center;font-weight:500;font-size:17px;line-height:1.3;text-wrap:balance;min-height:1.3em}
+.visor .fila.video[aria-current="true"] b{color:var(--oro-hondo);font-weight:700}
+.visor .fila.video .n{flex:none;width:1.6em;text-align:right;color:var(--muted);font-size:15px;padding-top:2px;font-variant-numeric:lining-nums tabular-nums}
+.visor .acciones{margin-top:18px}
 .panel .acciones{margin-top:6px}
 
 /* Itinerario */
@@ -435,7 +452,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       <div class="proxima" id="proxima"></div>
       <ul class="lista" id="siguientes"></ul>
 
-      <h2>Para hoy</h2>
+      <h2>Para tener en cuenta</h2>
       <div class="filas">
         <a class="fila" id="hoy-evento" href="#tablon" data-ir="tablon">
           <span class="t"><small></small><b></b></span><span class="go" aria-hidden="true">›</span>
@@ -554,7 +571,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     <!-- ORACIÓN -->
     <section class="view" id="v-oracion" hidden>
       <h2>Cuerda de oración</h2>
-      <p class="formula">Señor Jesucristo, Hijo de Dios, ten piedad de nosotros</p>
+      <p class="formula">Señor Jesucristo, Hijo de Dios, ten piedad</p>
       <button type="button" class="cuerda" id="cuerda" aria-label="Contar una invocación" aria-describedby="cuerda-estado">
         <svg viewBox="0 0 240 240" aria-hidden="true">
           <circle class="hilo" cx="120" cy="120" r="96"/>
@@ -616,6 +633,19 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       </div>
     </section>
   </main>
+
+  <div class="visor" id="visor" role="dialog" aria-modal="true" aria-labelledby="visor-t" hidden>
+    <div class="visor-top"><button type="button" class="visor-volver" id="visor-volver"><span aria-hidden="true">‹</span> Volver a las listas</button></div>
+    <div class="visor-cuerpo" id="visor-cuerpo">
+      <h2 id="visor-t"></h2>
+      <p class="nota" id="visor-s"></p>
+      <div class="visor-video" id="visor-video"></div>
+      <p class="visor-ahora" id="visor-ahora" aria-live="polite"></p>
+      <div class="filas" id="visor-lista"></div>
+      <p class="nota chica" id="visor-nota" hidden></p>
+      <div class="acciones"><a class="btn sec" id="visor-yt" href="#" target="_blank" rel="noopener">Abrir la lista en YouTube</a></div>
+    </div>
+  </div>
 
   <nav class="tabs" aria-label="Secciones de la app">
     <a href="#hoy" data-tab="hoy">
@@ -1238,7 +1268,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   var firmaListas = null;
   function pintaListas(){
     var ls = (estrenos && listasOk(estrenos.listas)) ? estrenos.listas : LISTAS_INICIO;
-    var firma = ls.map(function(x){ return x.id + x.t; }).join('|');
+    var firma = ls.map(function(x){ return x.id + x.t + (Array.isArray(x.v) ? x.v.length : 0); }).join('|');
     if(firma === firmaListas) return;
     firmaListas = firma;
     var c = $('#yt-listas'); c.textContent = '';
@@ -1248,8 +1278,72 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       var t = el('span', 't'); t.appendChild(el('b', '', corte > 0 ? x.t.slice(0, corte) : x.t));
       if(corte > 0) t.appendChild(el('small', '', x.t.slice(corte + 3)));
       a.appendChild(t); c.appendChild(a);
+      a.addEventListener('click', function(e){ e.preventDefault(); abreLista(x); });
     });
   }
+
+  /* ---------- Visor: la lista se abre y se reproduce dentro de la app ---------- */
+  /* Los videos de cada lista vienen en estrenos.json (campo «v»); si faltan, queda el reproductor con la lista entera.
+     El reproductor es el de YouTube incrustado: los anuncios, si los hay, los decide YouTube. */
+  var visor = $('#visor'), visorAbierto = false, visorLista = null;
+  var EMBED = 'https://www.youtube-nocookie.com/embed/';
+  function videoOk(v){ return v && /^[A-Za-z0-9_-]{6,20}$/.test(v.id) && typeof v.t === 'string' && v.t; }
+  function ponVideo(lista, v, sonando){
+    var caja = $('#visor-video'); caja.textContent = '';
+    var f = document.createElement('iframe');
+    f.title = v ? v.t : lista.t;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.src = EMBED + (v ? v.id + '?list=' + lista.id + '&' : 'videoseries?list=' + lista.id + '&') + 'playsinline=1&rel=0' + (sonando ? '&autoplay=1' : '');
+    caja.appendChild(f);
+    $('#visor-ahora').textContent = v ? v.t : '';
+    $$('#visor-lista .fila').forEach(function(a){ a.setAttribute('aria-current', v && a.dataset.id === v.id ? 'true' : 'false'); });
+  }
+  function abreLista(x){
+    var corte = x.t.indexOf(' · ');
+    var vs = Array.isArray(x.v) ? x.v.filter(videoOk) : [];
+    visorLista = x;
+    $('#visor-t').textContent = corte > 0 ? x.t.slice(0, corte) : x.t;
+    $('#visor-s').textContent = corte > 0 ? x.t.slice(corte + 3) : '';
+    $('#visor-s').hidden = corte <= 0;
+    $('#visor-yt').href = YT_LISTA + x.id;
+    var c = $('#visor-lista'); c.textContent = '';
+    vs.forEach(function(v, i){
+      var a = el('a', 'fila video'); a.href = 'https://www.youtube.com/watch?v=' + v.id + '&list=' + x.id; a.dataset.id = v.id;
+      a.appendChild(el('span', 'n', i + 1));
+      var mini = el('span', 'mini'); mini.setAttribute('aria-hidden', 'true');
+      mini.innerHTML = '<svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z"/></svg>';
+      var img = new Image(); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.width = 320; img.height = 180;
+      img.onerror = function(){ if(img.parentNode) img.parentNode.removeChild(img); };
+      img.src = 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg';
+      mini.appendChild(img); a.appendChild(mini);
+      var t = el('span', 't'); t.appendChild(el('b', '', v.t)); a.appendChild(t);
+      a.addEventListener('click', function(e){
+        e.preventDefault(); ponVideo(x, v, true);
+        $('#visor-cuerpo').scrollTo({top:0, behavior:'smooth'});
+      });
+      c.appendChild(a);
+    });
+    var nota = $('#visor-nota'), total = +x.n || 0;
+    nota.hidden = !(vs.length && total > vs.length) && vs.length > 0;
+    nota.textContent = !vs.length ? 'Usa el menú del reproductor para elegir otro video de la lista.'
+      : 'Aquí van los primeros ' + vs.length + ' de ' + total + ' videos. El reproductor sigue con los demás.';
+    ponVideo(x, vs[0] || null, false);
+    visor.hidden = false; visorAbierto = true;
+    $('#visor-cuerpo').scrollTop = 0;
+    try{ history.pushState({visor: x.id}, ''); }catch(e){}
+    $('#visor-volver').focus();
+  }
+  function cierraVisor(){
+    if(!visorAbierto) return;
+    visorAbierto = false; visorLista = null; visor.hidden = true;
+    $('#visor-video').textContent = '';   /* corta el sonido */
+  }
+  $('#visor-volver').addEventListener('click', function(){
+    if(history.state && history.state.visor){ history.back(); } else { cierraVisor(); }
+  });
+  window.addEventListener('popstate', cierraVisor);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && visorAbierto) $('#visor-volver').click(); });
   pintaListas();
   var firmaEstrenos = null;
   function filaVideo(v, cuando, prox, esp){
@@ -1436,6 +1530,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     var a = document.activeElement, t = a && a.tagName;
     if((t === 'INPUT' && !/^(radio|checkbox|button)$/.test(a.type)) || t === 'TEXTAREA') return true;
     if(tick || resto !== durMin * 60000) return true;
+    if(visorAbierto) return true;
     var o = $('#v-oracion');
     return !!(o && !o.hidden);
   }

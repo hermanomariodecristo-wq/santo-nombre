@@ -1421,6 +1421,43 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     x.addEventListener('change', function(){ durMin = +x.value; resto = durMin * 60000; reloj.textContent = mmss(resto); });
   });
 
+  /* ---------- Versión nueva: la app se recarga sola ---------- */
+  /* Al volver a la app, y cada tanto si queda a la vista, pregunta al servidor por la fecha de la página.
+     Si cambió desde que se abrió, recarga sin que la persona haga nada. No recarga en la pestaña Oración
+     (cuerda o silencio), ni con un silencio empezado, ni mientras se escribe; lo intenta la vez siguiente. */
+  var verBase = null, verVisto = 0;
+  function versionRed(){
+    return fetch('./index.html', {method:'HEAD', cache:'no-store'}).then(function(r){
+      if(!r.ok) return null;
+      return r.headers.get('last-modified') || (r.headers.get('etag') || '').replace(/^W\//, '') || null;
+    });
+  }
+  function ocupado(){
+    var a = document.activeElement, t = a && a.tagName;
+    if((t === 'INPUT' && !/^(radio|checkbox|button)$/.test(a.type)) || t === 'TEXTAREA') return true;
+    if(tick || resto !== durMin * 60000) return true;
+    var o = $('#v-oracion');
+    return !!(o && !o.hidden);
+  }
+  function miraVersion(){
+    if(!window.fetch || document.hidden || Date.now() - verVisto < 5 * 60000) return;
+    verVisto = Date.now();
+    versionRed().then(function(v){
+      if(!v) return;
+      if(verBase === null){ verBase = v; return; }
+      if(v === verBase) return;
+      if(ocupado()){ verVisto = 0; return; }
+      try{
+        if(sessionStorage.getItem('sn-recarga') === v) return;   /* ya se recargó por esta versión: no insistir */
+        sessionStorage.setItem('sn-recarga', v);
+      }catch(e){ return; }
+      location.reload();
+    }).catch(function(){});
+  }
+  miraVersion();
+  setInterval(miraVersion, 10 * 60000);
+  document.addEventListener('visibilitychange', miraVersion);
+
   /* ---------- Fraternidad: copiar la dirección ---------- */
   $('#copiar').addEventListener('click', function(){
     var nodo = $('#correo'), txt = nodo.textContent.trim();

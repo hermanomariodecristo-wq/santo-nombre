@@ -101,6 +101,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes bv-gira{to{transform:rotate(360deg)}}
 @keyframes bv-sale{to{opacity:0;visibility:hidden}}
 
+/* Umbral de la Oración: al tocar la pestaña aparece la Virgen de Vladimir, redonda, con el mismo aro de oro
+   que la bienvenida. Dura un par de segundos y se va sola (o al tocarla); debajo ya está la pestaña. */
+.umbral{animation:bv-sale .5s ease 2.3s forwards}
+.umbral .bv-sello{width:172px;height:172px}
+
 /* Cabecera: la luz entra desde arriba */
 .top{
   position:sticky;top:env(safe-area-inset-top,0px);z-index:5;text-align:center;
@@ -403,6 +408,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   .view.entra,.practica.surge,.practica.surge::after{animation:none}
   .bv-sello,.bv-texto,.bv-frat,.bv-sello::before{animation:none}
   .bienvenida{animation-delay:4.45s}
+  .umbral{animation-delay:2.3s}
 }
 </style>
 </head>
@@ -425,7 +431,8 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 </script>
 <div class="app">
   <div class="insignia" id="insignia">
-    <img src="icons/logo.png" width="92" height="92" alt="Rostro de Cristo, ícono del Santo Nombre">
+    <img src="icons/logo.png" width="92" height="92" alt="Rostro de Cristo, ícono del Santo Nombre" data-de="hoy">
+    <img src="icons/virgen.jpg" width="92" height="92" alt="Virgen de Vladimir" data-de="oracion" hidden>
   </div>
   <header class="top">
     <h1>El Santo Nombre</h1>
@@ -712,15 +719,34 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     $$('.tabs a').forEach(function(a){
       if(a.getAttribute('data-tab') === v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
     });
-    $('#insignia').hidden = (v !== 'hoy');
+    $('#insignia').hidden = (v !== 'hoy' && v !== 'oracion');
+    $$('#insignia img').forEach(function(i){ i.hidden = (i.getAttribute('data-de') !== v); });
     window.scrollTo(0, 0);
     alMostrar.forEach(function(f){ f(v); });
   }
   function ir(v){ mostrar(v); try{ location.hash = v; }catch(err){} }
+  /* Umbral de la Oración: la Virgen de Vladimir con el aro de oro, un momento, antes de la cuerda y el silencio.
+     Sale cada vez que se toca la pestaña desde otra; no sale si hay un silencio en marcha. */
+  function umbral(){
+    var u = $('#umbral');
+    if(u) u.parentNode.removeChild(u);
+    if(tick) return;
+    u = el('div', 'bienvenida umbral'); u.id = 'umbral';
+    var s = el('div', 'bv-sello'), i = new Image(172, 172);
+    i.src = 'icons/virgen.jpg'; i.alt = 'Virgen de Vladimir';
+    s.appendChild(i); u.appendChild(s);
+    function fuera(){ if(u.parentNode) u.parentNode.removeChild(u); }
+    u.addEventListener('animationend', function(e){ if(e.animationName === 'bv-sale') fuera(); });
+    u.addEventListener('click', function(){ u.classList.add('fuera'); });
+    setTimeout(fuera, 4000);
+    document.body.appendChild(u);
+  }
   $$('.tabs a, [data-ir]').forEach(function(a){
     a.addEventListener('click', function(e){
       e.preventDefault();
-      ir(a.getAttribute('data-tab') || a.getAttribute('data-ir'));
+      var v = a.getAttribute('data-tab') || a.getAttribute('data-ir');
+      if(v === 'oracion' && vistaActual !== 'oracion') umbral();
+      ir(v);
     });
   });
   window.addEventListener('hashchange', function(){ mostrar((location.hash || '').replace('#','')); });

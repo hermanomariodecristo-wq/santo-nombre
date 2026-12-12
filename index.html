@@ -198,7 +198,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 @keyframes surge{from{opacity:0;transform:translateY(12px) scale(.93)}55%{opacity:1}to{opacity:1;transform:none}}
 @keyframes destello{from{opacity:1;transform:translateX(-130%) skewX(-14deg)}to{opacity:1;transform:translateX(350%) skewX(-14deg)}}
 @keyframes halo{from{box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 0 0 0 rgba(207,166,63,.6)}to{box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 0 0 20px rgba(207,166,63,0)}}
-/* Evangelio del día: cierra «Para tener en cuenta», en su lugar de siempre, pero como tarjeta azul,
+/* Evangelio del día: abre «Para tener en cuenta», antes del evento y del último post, como tarjeta azul,
    el único bloque de ese color. Al entrar en pantalla surge, la cruza un destello y la rodea un halo; después queda quieta. */
 .evangelio{
   --ev-tinta:#1d3557; --ev-azul:#2f5f9e; --ev-letra:#385785;
@@ -496,6 +496,10 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       <ul class="lista" id="siguientes"></ul>
 
       <h2>Para tener en cuenta</h2>
+      <a class="evangelio" id="evangelio" href="https://www.vaticannews.va/es/evangelio-de-hoy.html" target="_blank" rel="noopener">
+        <span class="ev-libro" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5.5" y="3.5" width="13" height="17" rx="2"/><path d="M12 7.8v8.4M9.2 10.8h5.6"/></svg></span>
+        <span class="t"><small>Vatican News</small><b>Evangelio del día</b></span><span class="go" aria-hidden="true">›</span>
+      </a>
       <div class="filas">
         <a class="fila" id="hoy-evento" href="#tablon" data-ir="tablon">
           <span class="t"><small></small><b></b></span><span class="go" aria-hidden="true">›</span>
@@ -507,10 +511,6 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
           <span class="t"><small>Último post del blog</small><b></b></span><span class="go" aria-hidden="true">›</span>
         </a>
       </div>
-      <a class="evangelio" id="evangelio" href="https://www.vaticannews.va/es/evangelio-de-hoy.html" target="_blank" rel="noopener">
-        <span class="ev-libro" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5.5" y="3.5" width="13" height="17" rx="2"/><path d="M12 7.8v8.4M9.2 10.8h5.6"/></svg></span>
-        <span class="t"><small>Vatican News</small><b>Evangelio del día</b></span><span class="go" aria-hidden="true">›</span>
-      </a>
     </section>
 
     <!-- ITINERARIO -->

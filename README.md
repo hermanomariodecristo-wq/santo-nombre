@@ -15,6 +15,7 @@ Qué hay que tocar en `index.html` cuando cambia algo:
 - Oraciones con fecha, fuera del horario de cada semana (por ejemplo las vigilias de Adviento): la lista `ORACIONES_FECHA` (fecha y hora de España). Aparecen en «Próximas oraciones» de la pestaña Hoy.
 - Lista de oraciones del mes (canal «La oración incesante»): la fila «Oraciones de …» dentro de `VIDEOS`. Es el mismo enlace que lleva la página de oficios breves del blog.
 - Itinerario: la lista `ITI` (un día por fecha, con cita, fuente y práctica).
+- La práctica cotidiana de la semana (tarjeta que abre la pestaña Hoy): el bloque `COTIDIANA`, con el texto tal cual lo trae el post, el post del que viene y los días `desde` y `hasta` en que se muestra. Pasado `hasta`, la tarjeta se retira sola.
 - Tablón: la lista `ANUNCIOS` (vacía mientras no haya de dónde cargarla).
 - Las últimas entradas del blog se leen solas al abrir la app.
 - Estrenos del canal de YouTube (pestaña Canales): no se tocan a mano. La tarea `.github/workflows/estrenos.yml` corre cada media hora, arma `estrenos.json` con `.github/scripts/estrenos.py` y lo guarda en la rama `datos`, de donde lo lee la app. El `estrenos.json` de esta rama es solo la copia de partida. Sin clave se usa el feed público del canal, que no trae la fecha de los estrenos programados (salen como «Próximamente»); con una clave de la YouTube Data API guardada como secreto `YT_API_KEY` del repositorio, salen con día y hora.

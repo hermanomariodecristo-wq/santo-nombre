@@ -198,6 +198,26 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 @keyframes surge{from{opacity:0;transform:translateY(12px) scale(.93)}55%{opacity:1}to{opacity:1;transform:none}}
 @keyframes destello{from{opacity:1;transform:translateX(-130%) skewX(-14deg)}to{opacity:1;transform:translateX(350%) skewX(-14deg)}}
 @keyframes halo{from{box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 0 0 0 rgba(207,166,63,.6)}to{box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 0 0 20px rgba(207,166,63,0)}}
+/* La práctica cotidiana: la que propone el post de la semana. Abre Hoy, debajo de la fecha.
+   Tarjeta blanca con borde de oro; el oro lleno queda para la práctica del día del itinerario.
+   Al aparecer surge, la cruza un destello dorado y la rodea un halo; después queda quieta. */
+.cotidiana{
+  position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;
+  padding:24px 20px 20px;border-radius:22px;background:linear-gradient(180deg,#fffdf6 0%,var(--card) 60%);color:var(--ink);
+  box-shadow:0 0 0 2px var(--oro-claro), 0 12px 30px rgba(207,166,63,.24);
+}
+.cotidiana .sello{color:var(--on-oro);background:linear-gradient(180deg,var(--oro-claro),var(--oro))}
+.cotidiana .texto{margin:0;font-family:var(--display);font-weight:500;font-size:23.5px;line-height:1.3;text-wrap:pretty}
+.cotidiana .texto b{font-weight:700;color:var(--oro-hondo)}
+.cotidiana .leer{font-weight:700;font-size:16px;color:var(--oro-hondo);text-decoration:none;padding:4px 6px}
+.cotidiana::after{
+  content:"";position:absolute;top:0;bottom:0;left:0;width:45%;pointer-events:none;opacity:0;
+  background:linear-gradient(100deg,rgba(236,208,138,0) 0%,rgba(236,208,138,.55) 50%,rgba(236,208,138,0) 100%);
+  transform:translateX(-130%) skewX(-14deg);
+}
+.cotidiana.surge{animation:surge .75s cubic-bezier(.2,.9,.25,1) .12s backwards, halo-cot 1.5s ease-out .75s 1}
+.cotidiana.surge::after{animation:destello 1.15s ease-in-out .75s 1}
+@keyframes halo-cot{from{box-shadow:0 0 0 2px var(--oro-claro), 0 0 0 0 rgba(207,166,63,.6)}to{box-shadow:0 0 0 2px var(--oro-claro), 0 0 0 20px rgba(207,166,63,0)}}
 /* Evangelio del día: abre «Para tener en cuenta», antes del evento y del último post, como tarjeta azul,
    el único bloque de ese color. Al entrar en pantalla surge, la cruza un destello y la rodea un halo; después queda quieta. */
 .evangelio{
@@ -442,7 +462,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 
 @media (prefers-reduced-motion: reduce){
   .cuenta,.llave,.llave::after{transition:none}
-  .view.entra,.practica.surge,.practica.surge::after,.evangelio.surge,.evangelio.surge::after{animation:none}
+  .view.entra,.practica.surge,.practica.surge::after,.evangelio.surge,.evangelio.surge::after,.cotidiana.surge,.cotidiana.surge::after{animation:none}
   .bv-sello,.bv-texto,.bv-frat,.bv-sello::before,.virgen::before{animation:none}
   .bienvenida{animation-delay:4.45s}
 }
@@ -478,6 +498,11 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     <!-- HOY -->
     <section class="view" id="v-hoy">
       <p class="fecha" id="fecha"></p>
+      <section class="cotidiana" id="cotidiana" aria-label="La práctica cotidiana" hidden>
+        <p class="sello">La práctica cotidiana</p>
+        <p class="texto" id="cotidiana-x"></p>
+        <a class="leer" id="cotidiana-post" href="https://elsantonombre.org/" target="_blank" rel="noopener"></a>
+      </section>
       <a class="hoy-iti" id="hoy-iti" href="#itinerario" data-ir="itinerario">
         <span class="eti" id="hoy-iti-eti">Hoy meditamos</span>
         <span class="frase" id="hoy-iti-frase"></span>
@@ -1067,6 +1092,40 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   }
   alMostrar.push(surgeEvangelio); surgeEvangelio(vistaActual);
 
+  /* ---------- La práctica cotidiana de la semana ---------- */
+  /* La propone el post del domingo y se carga a mano: el texto tal cual (lo que va entre «» sale destacado),
+     el post del que viene y los días en que se muestra, de `desde` a `hasta` inclusive. Pasado `hasta`
+     la tarjeta se retira sola, para que no quede una práctica vieja a la vista. */
+  var COTIDIANA = {
+    desde:'2026-12-13', hasta:'2026-12-19',
+    x:'Para esta semana, cada vez que algo nos moleste o nos fastidie, antes de responder, digamos en silencio «Bendito sea el nombre del Señor» y volvamos a la invocación de la oración de Jesús. Así mantendremos encendida la lámpara del corazón.',
+    post:{t:'De ahí brota la alegría', u:BLOG + '2026/12/13/de-ahi-brota-la-alegria/'}
+  };
+  function pintaCotidiana(){
+    var c = $('#cotidiana'), h = claveLocal(new Date());
+    var va = !!(COTIDIANA && COTIDIANA.x && h >= COTIDIANA.desde && h <= COTIDIANA.hasta);
+    if(va && !c.getAttribute('data-listo')){
+      var p = $('#cotidiana-x'); p.textContent = '';
+      COTIDIANA.x.split(/(«[^»]+»)/).forEach(function(t){
+        if(!t) return;
+        if(t.charAt(0) === '«') p.appendChild(el('b', '', t)); else p.appendChild(document.createTextNode(t));
+      });
+      var a = $('#cotidiana-post');
+      if(COTIDIANA.post){ a.href = COTIDIANA.post.u; a.textContent = 'Leer el post «' + COTIDIANA.post.t + '»'; } else a.hidden = true;
+      c.setAttribute('data-listo', '1');
+    }
+    c.hidden = !va;
+  }
+  pintaCotidiana();
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) pintaCotidiana(); });
+  function surgeCotidiana(v){
+    var b = $('#cotidiana');
+    if(v !== 'hoy' || b.hidden) return;
+    if(armadas.indexOf(b) < 0) armadas.push(b);
+    if(ojo){ ojo.unobserve(b); ojo.observe(b); } else juega(b);
+  }
+  alMostrar.push(surgeCotidiana); surgeCotidiana(vistaActual);
+
   var llave = $('#seguir'), sigue = store.get('sn-iti-seguir', true) !== false;
   function pintaSeguir(){
     llave.setAttribute('aria-checked', sigue ? 'true' : 'false');
@@ -1186,6 +1245,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   /* Se piden al blog cada vez que se abre la app. Esta lista es la copia de respaldo (10 de diciembre de 2026)
      para cuando no hay conexión; después se usa la última que se haya podido leer. */
   var POSTS = [
+    {t:'De ahí brota la alegría',          d:'2026-12-13', u:BLOG + '2026/12/13/de-ahi-brota-la-alegria/'},
     {t:'El tiempo del secreto',            d:'2026-12-10', u:BLOG + '2026/12/10/el-tiempo-del-secreto/'},
     {t:'La canción de su corazón',         d:'2026-12-08', u:BLOG + '2026/12/08/la-cancion-de-su-corazon/'},
     {t:'Una desnuda y pura atención',      d:'2026-12-06', u:BLOG + '2026/12/06/desnuda-y-pura-atencion/'},

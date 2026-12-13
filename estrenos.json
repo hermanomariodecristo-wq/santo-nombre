@@ -1,19 +1,19 @@
 {
  "canal": "UCVW3TaEupCwXr8oJOepbQ5A",
- "actualizado": "2026-12-12T09:58:05Z",
+ "actualizado": "2026-12-13T01:32:27Z",
  "fuente": "api",
  "videos": [
-  {
-   "id": "b6J3LvEbVbs",
-   "t": "Evangelio de San Marcos · Lectura completa con voz humana - Familiarizarnos con la Sagrada Escritura",
-   "f": "2026-12-12T20:00:00Z",
-   "prox": true
-  },
   {
    "id": "ITj480bFP2s",
    "t": "\"Hasta los confines de la tierra\". I. \"La fuerza del Espíritu\", en la enseñanza del corazón.",
    "f": "2026-12-13T09:00:00Z",
    "prox": true
+  },
+  {
+   "id": "b6J3LvEbVbs",
+   "t": "Evangelio de San Marcos · Lectura completa con voz humana - Familiarizarnos con la Sagrada Escritura",
+   "f": "2026-12-12T20:00:10Z",
+   "prox": false
   },
   {
    "id": "ardr5SIUPQo",
@@ -67,12 +67,6 @@
    "id": "4csIGPtBSao",
    "t": "Contemplación: el arte de comenzar de nuevo · Pincelada contemplativa con Pilar de Mambré",
    "f": "2026-11-27T19:11:10Z",
-   "prox": false
-  },
-  {
-   "id": "__RGplkyNcY",
-   "t": "Peregrinación al corazón · Juan María de la Torre (fragmento de una clase)",
-   "f": "2026-11-26T09:00:06Z",
    "prox": false
   }
  ],
@@ -1110,9 +1104,17 @@
     {
      "id": "6gQq3ZLg0JE",
      "t": "Charla sobre la oración del corazón, del hno. Eladi Freixa de Hospitalia, Fundación San Juan de Dios"
+    },
+    {
+     "id": "HANjsYJDuMA",
+     "t": "¿Cómo encender en el corazón una llama inextinguible? Lecturas para encender el corazón."
+    },
+    {
+     "id": "PQjjDpfzHLg",
+     "t": "Estar y caminar en la presencia del Señor. Lecturas para encender el corazón."
     }
    ],
-   "n": 15
+   "n": 17
   }
  ]
 }

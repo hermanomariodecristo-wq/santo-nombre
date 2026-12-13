@@ -290,6 +290,12 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .fila b{display:block;font-weight:500;font-size:19px;line-height:1.25}
 .fila small{display:block;color:var(--muted);font-size:15.5px;line-height:1.3}
 .fila .go{color:var(--oro);font-size:26px;line-height:1;flex:none}
+/* El evento de hoy: sube arriba de Hoy, debajo de la práctica cotidiana, como tarjeta blanca. */
+.filas.arriba > .fila, .filas.arriba > .fila:last-child{
+  border:0;border-radius:18px;padding:16px 16px 16px 20px;background:var(--card);box-shadow:var(--sombra);
+}
+.filas.arriba > .fila small{color:var(--oro-hondo);font-weight:500}
+.filas.arriba > .fila b{font-family:var(--display);font-weight:600;font-size:25px;line-height:1.12;margin-top:2px}
 .fila .play{flex:none;width:36px;height:36px;border-radius:50%;background:var(--oro-suave);display:grid;place-items:center;color:var(--oro-hondo)}
 .fila .play svg{width:13px;height:13px;fill:currentColor;margin-left:2px}
 
@@ -503,6 +509,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
         <p class="texto" id="cotidiana-x"></p>
         <a class="leer" id="cotidiana-post" href="https://elsantonombre.org/" target="_blank" rel="noopener"></a>
       </section>
+      <div class="filas arriba" id="hoy-arriba" hidden></div>
       <a class="hoy-iti" id="hoy-iti" href="#itinerario" data-ir="itinerario">
         <span class="eti" id="hoy-iti-eti">Hoy meditamos</span>
         <span class="frase" id="hoy-iti-frase"></span>
@@ -525,7 +532,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
         <span class="ev-libro" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5.5" y="3.5" width="13" height="17" rx="2"/><path d="M12 7.8v8.4M9.2 10.8h5.6"/></svg></span>
         <span class="t"><small>Vatican News</small><b>Evangelio del día</b></span><span class="go" aria-hidden="true">›</span>
       </a>
-      <div class="filas">
+      <div class="filas" id="hoy-filas">
         <a class="fila" id="hoy-evento" href="#tablon" data-ir="tablon">
           <span class="t"><small></small><b></b></span><span class="go" aria-hidden="true">›</span>
         </a>
@@ -1190,7 +1197,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     if(!quedan.length){
       box.appendChild(el('p', 'nombre', 'Cartel de diciembre'));
       box.appendChild(el('p', 'evento-x', 'Ya pasaron los eventos de este mes. Los del mes próximo aparecerán aquí cuando se publique el cartel.'));
-      fila.hidden = true;
+      fila.hidden = true; $('#hoy-arriba').hidden = true;
       return;
     }
     quedan.forEach(function(x, i){
@@ -1218,6 +1225,10 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
           pc.appendChild(enlace('', ev.correo, 'mailto:' + ev.correo)); box.appendChild(pc);
         }
         fila.hidden = !cerca;
+        /* El evento de hoy sube: va arriba, debajo de la práctica cotidiana. El de mañana queda en «Para tener en cuenta». */
+        var arriba = $('#hoy-arriba'), sube = (dl === 'hoy'), dest = sube ? arriba : $('#hoy-filas');
+        if(fila.parentNode !== dest) dest.insertBefore(fila, dest.firstChild);
+        arriba.hidden = !sube;
         var sf = $('small', fila);
         sf.textContent = 'Evento de ' + dl + ' · ' + fmtHora(t);
         if(e1) sf.appendChild(el('span', 'esp linea', ' · ' + e1));

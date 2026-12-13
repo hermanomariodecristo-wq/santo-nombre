@@ -290,12 +290,28 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .fila b{display:block;font-weight:500;font-size:19px;line-height:1.25}
 .fila small{display:block;color:var(--muted);font-size:15.5px;line-height:1.3}
 .fila .go{color:var(--oro);font-size:26px;line-height:1;flex:none}
-/* El evento de hoy: sube arriba de Hoy, debajo de la práctica cotidiana, como tarjeta blanca. */
+/* El evento de hoy: sube arriba de Hoy, debajo de la práctica cotidiana, como tarjeta llena de un naranja suave,
+   el único bloque de ese color. Tiene que pesar más que la práctica: la Eucaristía no puede quedar por debajo.
+   Al aparecer surge, la cruza un destello y la rodea un halo; después queda quieta. */
+.fila .caliz{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#b4581a;box-shadow:0 0 0 1px #efbd88, 0 4px 10px rgba(190,100,30,.2)}
+.fila .caliz svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .filas.arriba > .fila, .filas.arriba > .fila:last-child{
-  border:0;border-radius:18px;padding:16px 16px 16px 20px;background:var(--card);box-shadow:var(--sombra);
+  position:relative;overflow:hidden;border:0;border-radius:20px;padding:20px 16px 20px 18px;color:#48240a;
+  background:linear-gradient(160deg,#fff0de 0%,#f9cc9a 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 0 0 1.5px #efbd88, 0 12px 28px rgba(205,115,35,.28);
 }
-.filas.arriba > .fila small{color:var(--oro-hondo);font-weight:500}
-.filas.arriba > .fila b{font-family:var(--display);font-weight:600;font-size:25px;line-height:1.12;margin-top:2px}
+.filas.arriba > .fila small{color:#8a4710;font-size:13px;line-height:1.3;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.filas.arriba > .fila small .esp{color:inherit;font-weight:500;letter-spacing:.04em;text-transform:none}
+.filas.arriba > .fila b{font-family:var(--display);font-weight:700;font-size:29px;line-height:1.08;margin-top:4px;text-wrap:balance}
+.filas.arriba > .fila .go{color:#b4581a;font-size:30px}
+.filas.arriba > .fila::after{
+  content:"";position:absolute;top:0;bottom:0;left:0;width:45%;pointer-events:none;opacity:0;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.9) 50%,rgba(255,255,255,0) 100%);
+  transform:translateX(-130%) skewX(-14deg);
+}
+.filas.arriba > .fila.surge{animation:surge .75s cubic-bezier(.2,.9,.25,1) .4s backwards, halo-naranja 1.5s ease-out 1.05s 1}
+.filas.arriba > .fila.surge::after{animation:destello 1.15s ease-in-out 1.05s 1}
+@keyframes halo-naranja{from{box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 0 0 1.5px #efbd88, 0 0 0 0 rgba(214,120,40,.55)}to{box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 0 0 1.5px #efbd88, 0 0 0 20px rgba(214,120,40,0)}}
 .fila .play{flex:none;width:36px;height:36px;border-radius:50%;background:var(--oro-suave);display:grid;place-items:center;color:var(--oro-hondo)}
 .fila .play svg{width:13px;height:13px;fill:currentColor;margin-left:2px}
 
@@ -468,7 +484,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 
 @media (prefers-reduced-motion: reduce){
   .cuenta,.llave,.llave::after{transition:none}
-  .view.entra,.practica.surge,.practica.surge::after,.evangelio.surge,.evangelio.surge::after,.cotidiana.surge,.cotidiana.surge::after{animation:none}
+  .view.entra,.practica.surge,.practica.surge::after,.evangelio.surge,.evangelio.surge::after,.cotidiana.surge,.cotidiana.surge::after,.filas.arriba > .fila.surge,.filas.arriba > .fila.surge::after{animation:none}
   .bv-sello,.bv-texto,.bv-frat,.bv-sello::before,.virgen::before{animation:none}
   .bienvenida{animation-delay:4.45s}
 }
@@ -534,6 +550,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       </a>
       <div class="filas" id="hoy-filas">
         <a class="fila" id="hoy-evento" href="#tablon" data-ir="tablon">
+          <span class="caliz" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="4.9" r="2.5"/><path d="M6.8 9.6h10.4c0 3.9-2.1 6.4-5.2 6.4s-5.2-2.5-5.2-6.4zM12 16v4.200M8.400 20.600h7.200"/></svg></span>
           <span class="t"><small></small><b></b></span><span class="go" aria-hidden="true">›</span>
         </a>
         <a class="fila" id="hoy-anuncio" href="#tablon" data-ir="tablon">
@@ -1176,7 +1193,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
      «yt» es el directo de YouTube, solo en los eventos que se transmiten: todo lo que va en vivo sale por
      «La oración incesante», salvo las clases de mística, que salen por el canal principal. */
   var EVENTOS = [
-    {a:2026, me:12, d:13, h:19, m:0, t:'Eucaristía del Santo Nombre', zoom:ZOOM_SALA},
+    {a:2026, me:12, d:13, h:19, m:0, t:'Eucaristía del Santo Nombre', zoom:ZOOM_SALA, icono:'caliz'},
     {a:2026, me:12, d:16, h:19, m:0, t:'Curso de mística', x:'Antonio Blay: desarrollo personal y despertar espiritual, con Javi Martínez', zoom:ZOOM_SALA, yt:YT_CANAL + '/live'},
     {a:2026, me:12, d:19, h:17, m:0, t:'Encuentro fraternal', zoom:ZOOM_SALA},
     {a:2026, me:12, d:20, h:20, m:0, t:'Lectio Fraternus', x:'Lectio divina en grupo: Palabra, silencio y fraternidad.', info:BLOG + 'lectio-fraternus/', zoom:ZOOM_SALA},
@@ -1229,6 +1246,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
         var arriba = $('#hoy-arriba'), sube = (dl === 'hoy'), dest = sube ? arriba : $('#hoy-filas');
         if(fila.parentNode !== dest) dest.insertBefore(fila, dest.firstChild);
         arriba.hidden = !sube;
+        $('.caliz', fila).hidden = !(sube && ev.icono === 'caliz');
         var sf = $('small', fila);
         sf.textContent = 'Evento de ' + dl + ' · ' + fmtHora(t);
         if(e1) sf.appendChild(el('span', 'esp linea', ' · ' + e1));
@@ -1249,6 +1267,14 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     });
   }
   pintaEventos();
+  /* La tarjeta del evento de hoy surge y destella como la práctica, un instante después. */
+  function surgeEvento(v){
+    var b = $('#hoy-evento');
+    if(v !== 'hoy' || b.hidden || b.parentNode.id !== 'hoy-arriba') return;
+    if(armadas.indexOf(b) < 0) armadas.push(b);
+    if(ojo){ ojo.unobserve(b); ojo.observe(b); } else juega(b);
+  }
+  alMostrar.push(surgeEvento); surgeEvento(vistaActual);
   setInterval(pintaEventos, 60000);
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) pintaEventos(); });
 

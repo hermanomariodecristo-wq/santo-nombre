@@ -270,6 +270,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .lista .t{flex:1;min-width:0;line-height:1.25}
 .lista .t b{display:block;font-weight:500}
 .lista .t span{color:var(--muted);font-size:16px}
+.lista .t a.via{color:var(--oro-hondo);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;padding:8px 0}
 .campana{
   appearance:none;border:1px solid var(--line);background:var(--card);color:var(--muted);
   width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none;touch-action:manipulation;padding:0;
@@ -936,7 +937,14 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       var li = el('li');
       li.appendChild(el('span', 'h', fmtHora(x.t)));
       var t = el('span', 't'); t.appendChild(el('b', '', x.o.nombre));
-      t.appendChild(el('span', '', mayus(diaLocal(x.t, ahora)) + ' · ' + (x.o.via || (x.o.yt ? 'Zoom y YouTube' : 'Solo Zoom'))));
+      /* «Zoom» y «YouTube» son enlaces: la sala del oratorio y el directo de La oración incesante */
+      var v = el('span', '', mayus(diaLocal(x.t, ahora)) + ' · ' + (x.o.yt ? '' : 'Solo '));
+      v.appendChild(enlace('via', 'Zoom', ZOOM_SALA));
+      if(x.o.yt){
+        v.appendChild(document.createTextNode(' y '));
+        v.appendChild(enlace('via', 'YouTube', YT_ORACION + '/live'));
+      }
+      t.appendChild(v);
       var e = enEspana(x.t);
       if(e) t.appendChild(el('span', 'esp', e));
       li.appendChild(t);

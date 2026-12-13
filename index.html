@@ -291,6 +291,8 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .fila b{display:block;font-weight:500;font-size:19px;line-height:1.25}
 .fila small{display:block;color:var(--muted);font-size:15.5px;line-height:1.3}
 .fila .go{color:var(--oro);font-size:26px;line-height:1;flex:none}
+.fila.doble{cursor:default}
+.fila.doble b a{color:var(--oro-hondo);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;padding:8px 0}
 /* El evento de hoy: sube arriba de Hoy, debajo de la práctica cotidiana, como tarjeta llena de un naranja suave,
    el único bloque de ese color. Tiene que pesar más que la práctica: la Eucaristía no puede quedar por debajo.
    Al aparecer surge, la cruza un destello y la rodea un halo; después queda quieta. */
@@ -704,9 +706,10 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
         <a class="fila" href="https://elsantonombre.org/haz-oir-tu-voz/" target="_blank" rel="noopener">
           <span class="t"><b>Haz oír tu voz</b><small>Las direcciones de cada equipo</small></span><span class="go" aria-hidden="true">›</span>
         </a>
-        <a class="fila" href="https://elsantonombre.org/donaciones/" target="_blank" rel="noopener">
-          <span class="t"><b>Donativos</b><small>Todo es gratuito y de libre acceso. Quien quiera, puede donar.</small></span><span class="go" aria-hidden="true">›</span>
-        </a>
+        <!-- Dos enlaces en una fila: cada palabra lleva a su página del blog -->
+        <div class="fila doble">
+          <span class="t"><b><a href="https://elsantonombre.org/contacto-2/" target="_blank" rel="noopener">Contacto</a> y <a href="https://elsantonombre.org/donaciones/" target="_blank" rel="noopener">Donativos</a></b><small>Todo es gratuito y de libre acceso. Quien quiera, puede donar.</small></span>
+        </div>
       </div>
 
       <h3>Equipo de acogida</h3>

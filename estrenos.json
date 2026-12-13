@@ -1,13 +1,13 @@
 {
  "canal": "UCVW3TaEupCwXr8oJOepbQ5A",
- "actualizado": "2026-12-13T01:32:27Z",
+ "actualizado": "2026-12-13T14:59:46Z",
  "fuente": "api",
  "videos": [
   {
    "id": "ITj480bFP2s",
    "t": "\"Hasta los confines de la tierra\". I. \"La fuerza del Espíritu\", en la enseñanza del corazón.",
-   "f": "2026-12-13T09:00:00Z",
-   "prox": true
+   "f": "2026-12-13T09:00:07Z",
+   "prox": false
   },
   {
    "id": "b6J3LvEbVbs",
@@ -61,12 +61,6 @@
    "id": "F1NFzLpBWNw",
    "t": "Encuentro con el Evangelio - 28 de noviembre de 2026 - Fraternidad del Santo Nombre.",
    "f": "2026-11-29T20:00:07Z",
-   "prox": false
-  },
-  {
-   "id": "4csIGPtBSao",
-   "t": "Contemplación: el arte de comenzar de nuevo · Pincelada contemplativa con Pilar de Mambré",
-   "f": "2026-11-27T19:11:10Z",
    "prox": false
   }
  ],

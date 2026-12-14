@@ -785,6 +785,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 
   /* ---------- Enlaces de la Fraternidad ---------- */
   var ZOOM_SALA = 'https://us02web.zoom.us/j/88619724529';   /* oratorio virtual: oraciones y eventos */
+  var ZOOM_SILENCIO = 'https://us02web.zoom.us/j/89017863850';   /* oración de silencio: sala propia (página «Oración de silencio» del blog) */
   var YT_CANAL = 'https://www.youtube.com/@elsantonombre';
   var YT_ORACION = 'https://www.youtube.com/@Laoracionincesante';
   var YT_LISTA = 'https://www.youtube.com/playlist?list=';
@@ -825,14 +826,14 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 
   /* ---------- Hoy: próximas oraciones ---------- */
   /* Horas de España (Madrid); días: 0 = domingo … 6 = sábado, contados en España.
-     Todas son en la sala de Zoom; «yt» marca las que además se transmiten por YouTube. */
+     Todas son en la sala de Zoom habitual, salvo las que traen «zoom» propio (la de silencio); «yt» marca las que además se transmiten por YouTube. */
   var TZ = 'Europe/Madrid';
   var DUR = 30 * 60000;
   var ORACIONES = [
     {id:'nocturno',      nombre:'Oficio nocturno',        h:1,  m:55, dias:[2,3,4,5,6], yt:true},
-    {id:'silencio-1',    nombre:'Oración de silencio',    h:6,  m:55, dias:[1,2,3,4,5]},
+    {id:'silencio-1',    nombre:'Oración de silencio',    h:6,  m:55, dias:[1,2,3,4,5], zoom:ZOOM_SILENCIO},
     {id:'matutino',      nombre:'Oficio matutino',        h:10, m:55, dias:[1,2,3,4,5], yt:true},
-    {id:'silencio-2',    nombre:'Oración de silencio',    h:15, m:55, dias:[1,2,3,4,5]},
+    {id:'silencio-2',    nombre:'Oración de silencio',    h:15, m:55, dias:[1,2,3,4,5], zoom:ZOOM_SILENCIO},
     {id:'contemplativa', nombre:'Oración contemplativa',  h:16, m:55, dias:[1,2,3,4,5], yt:true},
     {id:'vespertino',    nombre:'Oficio vespertino',      h:20, m:25, dias:[1,2,3,4,5], yt:true},
     {id:'intercesion',   nombre:'Oración de intercesión', h:20, m:25, dias:[6]}
@@ -926,9 +927,9 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     var acc = el('div', 'acciones');
     if(enCurso && p.o.yt){
       acc.appendChild(enlace('btn', 'Seguir en YouTube', YT_ORACION + '/live'));
-      acc.appendChild(enlace('btn sec', 'Zoom', ZOOM_SALA));
+      acc.appendChild(enlace('btn sec', 'Zoom', p.o.zoom || ZOOM_SALA));
     } else {
-      acc.appendChild(enlace('btn', 'Entrar al Zoom', ZOOM_SALA));
+      acc.appendChild(enlace('btn', 'Entrar al Zoom', p.o.zoom || ZOOM_SALA));
       if(p.o.yt) acc.appendChild(enlace('btn sec', 'Ver en YouTube', YT_ORACION + '/live'));
     }
     box.appendChild(acc);
@@ -942,7 +943,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       var t = el('span', 't'); t.appendChild(el('b', '', x.o.nombre));
       /* «Zoom» y «YouTube» son enlaces: la sala del oratorio y el directo de La oración incesante */
       var v = el('span', '', mayus(diaLocal(x.t, ahora)) + ' · ' + (x.o.yt ? '' : 'Solo '));
-      v.appendChild(enlace('via', 'Zoom', ZOOM_SALA));
+      v.appendChild(enlace('via', 'Zoom', x.o.zoom || ZOOM_SALA));
       if(x.o.yt){
         v.appendChild(document.createTextNode(' y '));
         v.appendChild(enlace('via', 'YouTube', YT_ORACION + '/live'));

@@ -459,6 +459,8 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .lista.retiros .dia{padding-top:2px}
 .lista.retiros .t span{display:block;margin-top:2px}
 .lista.retiros .t span.chico{font-size:14.5px}
+.lista.retiros .t span.modo{margin-top:8px}
+.lista.retiros .t span.modo em{display:inline-block;margin-right:7px;padding:1px 9px;border-radius:999px;font-style:normal;font-weight:700;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;background:#e3edf9;color:#2f5f9e}
 .lista.retiros .zoom{align-self:center}
 .correo-ret{color:var(--oro-hondo);font-weight:700;word-break:break-word}
 .zoom{display:inline-flex;align-items:center;text-decoration:none;font:inherit;font-weight:500;font-size:16px;flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation}
@@ -605,7 +607,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       <div class="tablon" id="tablon"></div>
       <a class="evangelio retiros-ir" id="retiros-ir" href="#retiros-box" hidden>
         <span class="ev-libro" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19.5h18M5 19.5V10l7-5.5 7 5.5v9.5"/><path d="M10 19.5v-5h4v5M12 2.2v3"/></svg></span>
-        <span class="t"><small>Ávila · 2027</small><b>Retiros presenciales</b></span><span class="go" aria-hidden="true">›</span>
+        <span class="t"><small>Presenciales y virtuales</small><b>Retiros</b></span><span class="go" aria-hidden="true">›</span>
       </a>
 
       <h2>Próximos eventos</h2>
@@ -619,8 +621,8 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       </div>
 
       <div id="retiros-box" hidden>
-        <h2>Retiros presenciales</h2>
-        <p class="nota">En el CITeS de Ávila, España</p>
+        <h2>Retiros</h2>
+        <p class="nota">Presenciales en el CITeS de Ávila, España, y virtuales por Zoom</p>
         <ul class="lista retiros" id="retiros"></ul>
         <p class="nota chica">Para consultas, escribe al equipo de retiros, <a class="correo-ret" href="mailto:retiros.fraternidad@gmail.com">retiros.fraternidad@gmail.com</a></p>
       </div>
@@ -1297,15 +1299,22 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   }
   pintaEventos();
 
-  /* ---------- Retiros presenciales (pestaña Tablón) ---------- */
+  /* ---------- Retiros, presenciales y virtuales (pestaña Tablón) ---------- */
   /* Reservados en el CITeS de Ávila por el equipo de retiros. Fechas de España; cada retiro se retira solo
      el día después de terminar. Cuando no queda ninguno, la sección no se muestra. */
   var RETIROS = [
     {desde:'2027-02-18', hasta:'2027-02-21', t:'Retiro de la biografía espiritual',
-     x:'Del jueves 18 al domingo 21 de febrero de 2027', h:'Entrada el jueves a las 16:00, salida el domingo a las 12:00 (hora de España)',
+     x:'Del jueves 18 al domingo 21 de febrero de 2027',
+     modos:[
+       {m:'Presencial', x:'En el CITeS de Ávila. Entrada el jueves a las 16:00, salida el domingo a las 12:00 (hora de España).'},
+       {m:'Virtual', x:'Por Zoom, en directo, en las mismas fechas. No se graba.'}
+     ],
      info:BLOG + 'la-biografia-espiritual/'},
     {desde:'2027-06-21', hasta:'2027-06-27', t:'Retiro de verano, una semana',
-     x:'Del lunes 21 al domingo 27 de junio de 2027', h:'Entrada el lunes a las 16:00, salida el domingo a las 12:00 (hora de España). Programa por confirmar.',
+     x:'Del lunes 21 al domingo 27 de junio de 2027',
+     modos:[
+       {m:'Presencial', x:'En el CITeS de Ávila. Entrada el lunes a las 16:00, salida el domingo a las 12:00 (hora de España). Programa por confirmar.'}
+     ],
      info:BLOG + 'equipo-de-retiros/'}
   ];
   function pintaRetiros(){
@@ -1318,7 +1327,12 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       var dia = el('span', 'dia'); dia.appendChild(el('b', '', d.getDate()));
       dia.appendChild(el('small', '', d.toLocaleDateString('es-ES', {month:'short'}).replace('.', ''))); li.appendChild(dia);
       var tx = el('span', 't'); tx.appendChild(el('b', '', r.t));
-      tx.appendChild(el('span', '', r.x)); tx.appendChild(el('span', 'chico', r.h)); li.appendChild(tx);
+      tx.appendChild(el('span', '', r.x));
+      (r.modos || []).forEach(function(mo){
+        var sp = el('span', 'chico modo'); sp.appendChild(el('em', '', mo.m)); sp.appendChild(document.createTextNode(mo.x));
+        tx.appendChild(sp);
+      });
+      li.appendChild(tx);
       if(r.info){ var a = enlace('zoom', 'Info', r.info); a.setAttribute('aria-label', 'Más información: ' + r.t); li.appendChild(a); }
       ul.appendChild(li);
     });

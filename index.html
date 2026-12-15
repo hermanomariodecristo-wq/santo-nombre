@@ -198,6 +198,22 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 @keyframes surge{from{opacity:0;transform:translateY(12px) scale(.93)}55%{opacity:1}to{opacity:1;transform:none}}
 @keyframes destello{from{opacity:1;transform:translateX(-130%) skewX(-14deg)}to{opacity:1;transform:translateX(350%) skewX(-14deg)}}
 @keyframes halo{from{box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 0 0 0 rgba(207,166,63,.6)}to{box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 0 0 20px rgba(207,166,63,0)}}
+/* El último post del blog: abre Hoy, debajo de la fecha. Tarjeta blanca con la imagen del post y el título,
+   para que se vea al abrir la app sin competir con la Eucaristía de hoy (naranja) ni con la práctica (oro).
+   Al aparecer surge una vez, sin halo ni destello. */
+.post-hoy{
+  display:flex;align-items:center;gap:14px;padding:12px 14px 12px 12px;border-radius:20px;
+  background:var(--card);color:var(--ink);text-decoration:none;
+  box-shadow:0 0 0 1px var(--line), 0 8px 22px rgba(60,50,30,.10);
+}
+.post-hoy .img{flex:none;width:96px;height:96px;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#f6efdc,#e9dcb8)}
+.post-hoy .img img{display:block;width:100%;height:100%;object-fit:cover}
+.post-hoy .t{flex:1;min-width:0}
+.post-hoy small{display:block;color:var(--oro-hondo);font-size:12.5px;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.post-hoy small .esp{display:block;margin-top:2px;color:var(--muted);font-size:14px;font-weight:500;letter-spacing:.02em;text-transform:none}
+.post-hoy b{display:block;font-family:var(--display);font-weight:700;font-size:24px;line-height:1.12;margin-top:5px;text-wrap:balance}
+.post-hoy .go{color:var(--oro);font-size:26px;line-height:1;flex:none}
+.post-hoy.surge{animation:surge .7s cubic-bezier(.2,.9,.25,1) .05s backwards}
 /* La práctica cotidiana: la que propone el post de la semana. Abre Hoy, debajo de la fecha.
    Tarjeta blanca con borde de oro; el oro lleno queda para la práctica del día del itinerario.
    Al aparecer surge, la cruza un destello dorado y la rodea un halo; después queda quieta. */
@@ -495,7 +511,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 
 @media (prefers-reduced-motion: reduce){
   .cuenta,.llave,.llave::after{transition:none}
-  .view.entra,.practica.surge,.practica.surge::after,.evangelio.surge,.evangelio.surge::after,.cotidiana.surge,.cotidiana.surge::after,.filas.arriba > .fila.surge,.filas.arriba > .fila.surge::after{animation:none}
+  .view.entra,.practica.surge,.practica.surge::after,.evangelio.surge,.evangelio.surge::after,.cotidiana.surge,.cotidiana.surge::after,.post-hoy.surge,.filas.arriba > .fila.surge,.filas.arriba > .fila.surge::after{animation:none}
   .bv-sello,.bv-texto,.bv-frat,.bv-sello::before,.virgen::before{animation:none}
   .bienvenida{animation-delay:4.45s}
 }
@@ -531,6 +547,10 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     <!-- HOY -->
     <section class="view" id="v-hoy">
       <p class="fecha" id="fecha"></p>
+      <a class="post-hoy" id="ultimo-post" href="https://elsantonombre.org/" target="_blank" rel="noopener">
+        <span class="img" aria-hidden="true"><img id="ultimo-img" alt="" width="96" height="96" hidden></span>
+        <span class="t"><small></small><b></b></span><span class="go" aria-hidden="true">›</span>
+      </a>
       <section class="cotidiana" id="cotidiana" aria-label="La práctica cotidiana" hidden>
         <p class="sello">La práctica cotidiana</p>
         <p class="texto" id="cotidiana-x"></p>
@@ -566,9 +586,6 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
         </a>
         <a class="fila" id="hoy-anuncio" href="#tablon" data-ir="tablon">
           <span class="t"><small></small><b></b></span><span class="go" aria-hidden="true">›</span>
-        </a>
-        <a class="fila" id="ultimo-post" href="https://elsantonombre.org/" target="_blank" rel="noopener">
-          <span class="t"><small>Último post del blog</small><b></b></span><span class="go" aria-hidden="true">›</span>
         </a>
       </div>
     </section>
@@ -1375,8 +1392,12 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   /* Se piden al blog cada vez que se abre la app. Esta lista es la copia de respaldo (10 de diciembre de 2026)
      para cuando no hay conexión; después se usa la última que se haya podido leer. */
   var POSTS = [
-    {t:'De ahí brota la alegría',          d:'2026-12-13', u:BLOG + '2026/12/13/de-ahi-brota-la-alegria/'},
-    {t:'El tiempo del secreto',            d:'2026-12-10', u:BLOG + '2026/12/10/el-tiempo-del-secreto/'},
+    {t:'Nosotros, la gente de la calle',   d:'2026-12-15', u:BLOG + '2026/12/15/nosotros-la-gente-de-la-calle/',
+     i:BLOG + 'wp-content/uploads/2026/12/pissarro-boulevard-montmartre-primavera-1897.jpg'},
+    {t:'De ahí brota la alegría',          d:'2026-12-13', u:BLOG + '2026/12/13/de-ahi-brota-la-alegria/',
+     i:BLOG + 'wp-content/uploads/2026/11/albert-bierstadt-looking-down-yosemite-valley-1865.jpg'},
+    {t:'El tiempo del secreto',            d:'2026-12-10', u:BLOG + '2026/12/10/el-tiempo-del-secreto/',
+     i:BLOG + 'wp-content/uploads/2026/12/catel-monje-pensativo-apaisada.jpg'},
     {t:'La canción de su corazón',         d:'2026-12-08', u:BLOG + '2026/12/08/la-cancion-de-su-corazon/'},
     {t:'Una desnuda y pura atención',      d:'2026-12-06', u:BLOG + '2026/12/06/desnuda-y-pura-atencion/'},
     {t:'¿Cómo volver al camino correcto?', d:'2026-12-03', u:BLOG + '2026/12/03/volver-al-camino-correcto/'},
@@ -1397,11 +1418,30 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     try{ return (new DOMParser().parseFromString(String(html), 'text/html').documentElement.textContent || '').trim(); }
     catch(e){ return String(html).replace(/<[^>]*>/g, '').trim(); }
   }
-  function pintaUltimo(){
-    var u = $('#ultimo-post'); u.href = POSTS[0].u; $('b', u).textContent = POSTS[0].t;
-    $('small', u).textContent = 'Último post del blog · ' + fechaCorta(POSTS[0].d);
+  /* La imagen destacada, pedida chica al servicio de imágenes de WordPress.com. */
+  function miniatura(src){
+    var m = /^https:\/\/(?:i[0-3]\.wp\.com\/)?(elsantonombre\.org\/wp-content\/uploads\/[^?#]+\.(?:jpe?g|png|webp))/i.exec(src || '');
+    return m ? 'https://i0.wp.com/' + m[1] + '?resize=240%2C240&ssl=1' : '';
   }
+  function pintaUltimo(){
+    var p = POSTS[0], u = $('#ultimo-post'), s = $('small', u), img = $('#ultimo-img'), src = miniatura(p.i);
+    u.href = p.u; $('b', u).textContent = p.t;
+    /* «Nuevo» los tres primeros días; después, «Último post». */
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(p.d || ''), dias = m ? Math.round((new Date(claveLocal(new Date()) + 'T12:00') - new Date(m[0] + 'T12:00')) / 864e5) : 99;
+    s.textContent = dias >= 0 && dias <= 2 ? 'Nuevo en el blog' : 'Último post del blog';
+    s.appendChild(el('span', 'esp', fechaCorta(p.d)));
+    if(src){ if(img.getAttribute('src') !== src) img.src = src; img.hidden = false; }
+    else { img.removeAttribute('src'); img.hidden = true; }
+  }
+  $('#ultimo-img').addEventListener('error', function(){ this.hidden = true; });
   pintaUltimo();
+  function surgeUltimo(v){
+    var b = $('#ultimo-post');
+    if(v !== 'hoy') return;
+    if(armadas.indexOf(b) < 0) armadas.push(b);
+    if(ojo){ ojo.unobserve(b); ojo.observe(b); } else juega(b);
+  }
+  alMostrar.push(surgeUltimo); surgeUltimo(vistaActual);
   function llano(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
   function pintaEntradas(q){
     var cont = $('#entradas'); cont.textContent = '';
@@ -1432,13 +1472,13 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   function traePosts(){
     if(!window.fetch || Date.now() - postsLeidos < 10 * 60000) return;
     postsLeidos = Date.now();
-    fetch('https://public-api.wordpress.com/rest/v1.1/sites/elsantonombre.org/posts/?number=10&fields=title,URL,date')
+    fetch('https://public-api.wordpress.com/rest/v1.1/sites/elsantonombre.org/posts/?number=10&fields=title,URL,date,featured_image')
       .then(function(r){ if(!r.ok) throw new Error('sin respuesta'); return r.json(); })
       .then(function(j){
         var out = [];
         ((j && j.posts) || []).forEach(function(p){
           if(!p || typeof p.URL !== 'string' || p.URL.indexOf(BLOG) !== 0) return;
-          var t = soloTexto(p.title); if(t) out.push({t:t, d:String(p.date || '').slice(0, 10), u:p.URL});
+          var t = soloTexto(p.title); if(t) out.push({t:t, d:String(p.date || '').slice(0, 10), u:p.URL, i:String(p.featured_image || '')});
         });
         if(!out.length) return;
         POSTS = out; store.set('sn-posts', out);

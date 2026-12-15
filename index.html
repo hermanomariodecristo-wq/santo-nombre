@@ -455,6 +455,12 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .lista .dia{min-width:2.7em;display:flex;flex-direction:column;align-items:center;line-height:1;flex:none}
 .lista .dia b{font-family:var(--display);font-size:29px;font-weight:500}
 .lista .dia small{margin-top:3px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.lista.retiros li{align-items:flex-start}
+.lista.retiros .dia{padding-top:2px}
+.lista.retiros .t span{display:block;margin-top:2px}
+.lista.retiros .t span.chico{font-size:14.5px}
+.lista.retiros .zoom{align-self:center}
+.correo-ret{color:var(--oro-hondo);font-weight:700;word-break:break-word}
 .zoom{display:inline-flex;align-items:center;text-decoration:none;font:inherit;font-weight:500;font-size:16px;flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation}
 
 /* Barra de pestañas */
@@ -606,6 +612,13 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       <div class="acciones">
         <a class="btn sec" href="https://elsantonombre.org/wp-content/uploads/2026/12/eventos-fraternidad-diciembre-2026-corregido.png" target="_blank" rel="noopener">Ver el cartel del mes</a>
         <a class="btn sec" href="https://elsantonombre.org/eventos-2/" target="_blank" rel="noopener">Eventos en el blog</a>
+      </div>
+
+      <div id="retiros-box" hidden>
+        <h2>Retiros presenciales</h2>
+        <p class="nota">En el CITeS de Ávila, España</p>
+        <ul class="lista retiros" id="retiros"></ul>
+        <p class="nota chica">Para consultas, escribe al equipo de retiros, <a class="correo-ret" href="mailto:retiros.fraternidad@gmail.com">retiros.fraternidad@gmail.com</a></p>
       </div>
     </section>
 
@@ -1279,6 +1292,35 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     });
   }
   pintaEventos();
+
+  /* ---------- Retiros presenciales (pestaña Tablón) ---------- */
+  /* Reservados en el CITeS de Ávila por el equipo de retiros. Fechas de España; cada retiro se retira solo
+     el día después de terminar. Cuando no queda ninguno, la sección no se muestra. */
+  var RETIROS = [
+    {desde:'2027-02-18', hasta:'2027-02-21', t:'Retiro de la biografía espiritual',
+     x:'Del jueves 18 al domingo 21 de febrero de 2027', h:'Entrada el jueves a las 16:00, salida el domingo a las 12:00 (hora de España)',
+     info:BLOG + 'la-biografia-espiritual/'},
+    {desde:'2027-06-21', hasta:'2027-06-27', t:'Retiro de verano, una semana',
+     x:'Del lunes 21 al domingo 27 de junio de 2027', h:'Entrada el lunes a las 16:00, salida el domingo a las 12:00 (hora de España). Programa por confirmar.',
+     info:BLOG + 'equipo-de-retiros/'}
+  ];
+  function pintaRetiros(){
+    var ul = $('#retiros'), hoy = claveLocal(new Date()); ul.textContent = '';
+    var quedan = RETIROS.filter(function(r){ return r.hasta >= hoy; });
+    $('#retiros-box').hidden = !quedan.length;
+    quedan.forEach(function(r){
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(r.desde), d = new Date(+m[1], +m[2] - 1, +m[3]);
+      var li = el('li');
+      var dia = el('span', 'dia'); dia.appendChild(el('b', '', d.getDate()));
+      dia.appendChild(el('small', '', d.toLocaleDateString('es-ES', {month:'short'}).replace('.', ''))); li.appendChild(dia);
+      var tx = el('span', 't'); tx.appendChild(el('b', '', r.t));
+      tx.appendChild(el('span', '', r.x)); tx.appendChild(el('span', 'chico', r.h)); li.appendChild(tx);
+      if(r.info){ var a = enlace('zoom', 'Info', r.info); a.setAttribute('aria-label', 'Más información: ' + r.t); li.appendChild(a); }
+      ul.appendChild(li);
+    });
+  }
+  pintaRetiros();
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) pintaRetiros(); });
   /* La tarjeta del evento de hoy surge y destella como la práctica, un instante después. */
   function surgeEvento(v){
     var b = $('#hoy-evento');

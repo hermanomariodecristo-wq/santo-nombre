@@ -603,6 +603,10 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       <h2>Tablón de anuncios</h2>
       <p class="nota">Avisos de la Fraternidad</p>
       <div class="tablon" id="tablon"></div>
+      <a class="evangelio retiros-ir" id="retiros-ir" href="#retiros-box" hidden>
+        <span class="ev-libro" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19.5h18M5 19.5V10l7-5.5 7 5.5v9.5"/><path d="M10 19.5v-5h4v5M12 2.2v3"/></svg></span>
+        <span class="t"><small>Ávila · 2027</small><b>Retiros presenciales</b></span><span class="go" aria-hidden="true">›</span>
+      </a>
 
       <h2>Próximos eventos</h2>
       <p class="nota">Los del cartel de diciembre, en tu hora local</p>
@@ -1321,6 +1325,27 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   }
   pintaRetiros();
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) pintaRetiros(); });
+  /* Acceso destacado arriba del Tablón, en azul como el Evangelio del día: lleva a la lista de retiros, más abajo.
+     Mientras no haya anuncios, ocupa el lugar del recuadro «Por ahora no hay anuncios». */
+  function pintaAccesoRetiros(){
+    var hay = !$('#retiros-box').hidden;
+    $('#retiros-ir').hidden = !hay;
+    $('#tablon').hidden = hay && !ANUNCIOS.length;
+  }
+  pintaAccesoRetiros();
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) pintaAccesoRetiros(); });
+  $('#retiros-ir').addEventListener('click', function(e){
+    e.preventDefault();
+    var b = $('#retiros-box'), top = b.getBoundingClientRect().top + window.scrollY - ($('.top').offsetHeight || 0) - 8;
+    try{ window.scrollTo({top:top, behavior:'smooth'}); }catch(err){ window.scrollTo(0, top); }
+  });
+  function surgeRetiros(v){
+    var b = $('#retiros-ir');
+    if(v !== 'tablon' || b.hidden) return;
+    if(armadas.indexOf(b) < 0) armadas.push(b);
+    if(ojo){ ojo.unobserve(b); ojo.observe(b); } else juega(b);
+  }
+  alMostrar.push(surgeRetiros); surgeRetiros(vistaActual);
   /* La tarjeta del evento de hoy surge y destella como la práctica, un instante después. */
   function surgeEvento(v){
     var b = $('#hoy-evento');

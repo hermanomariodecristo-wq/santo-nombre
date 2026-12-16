@@ -1112,18 +1112,19 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     var leer = $('#iti-leer'); leer.hidden = !d.u; if(d.u) leer.href = d.u; else leer.removeAttribute('href');
     $('#iti-atento').textContent = d.practica;
 
-    /* Tarjeta de Hoy: la meditación y la práctica del día; fuera de las fechas, solo el aviso. */
-    var card = $('#hoy-iti'), h = hoy >= 0 ? ITI.dias[hoy] : null;
+    /* Tarjeta de Hoy: la meditación y la práctica del día. Antes del comienzo ya muestra el primer día;
+       después del final, solo el aviso. */
+    var antes = k < PRIMERO;
+    var card = $('#hoy-iti'), h = hoy >= 0 ? ITI.dias[hoy] : (antes ? ITI.dias[0] : null);
     card.classList.toggle('fuera', !h);
     $('#hoy-iti-practica').hidden = !h;
     if(h){
-      $('#hoy-iti-eti').textContent = 'Hoy meditamos';
+      $('#hoy-iti-eti').textContent = hoy >= 0 ? 'Hoy meditamos' : 'Primer día · ' + largaDe(PRIMERO);
       $('#hoy-iti-frase').textContent = h.cita;
       $('#hoy-iti-ref').textContent = h.ref;
       $('#hoy-iti-atento').textContent = h.practica;
       $('#hoy-iti-abrir').textContent = 'Abrir el itinerario';
     } else {
-      var antes = k < PRIMERO;
       $('#hoy-iti-eti').textContent = 'Itinerario de ' + ITI.titulo;
       $('#hoy-iti-frase').textContent = antes ? 'Comienza el ' + largaDe(PRIMERO) : 'Terminó el ' + largaDe(ULTIMO).replace(/^\S+\s/, '');
       $('#hoy-iti-ref').textContent = antes ? 'Una meditación y una práctica para cada día' : '';
@@ -1167,7 +1168,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
      el post del que viene y los días en que se muestra, de `desde` a `hasta` inclusive. Pasado `hasta`
      la tarjeta se retira sola, para que no quede una práctica vieja a la vista. */
   var COTIDIANA = {
-    desde:'2026-12-13', hasta:'2026-12-19',
+    desde:'2026-12-13', hasta:'2026-12-15',  /* retirada el 16 dic.: desde el 17 manda el itinerario de Adviento */
     x:'Para esta semana, cada vez que algo nos moleste o nos fastidie, antes de responder, digamos en silencio «Bendito sea el nombre del Señor» y volvamos a la invocación de la oración de Jesús. Así mantendremos encendida la lámpara del corazón.',
     post:{t:'De ahí brota la alegría', u:BLOG + '2026/12/13/de-ahi-brota-la-alegria/'}
   };

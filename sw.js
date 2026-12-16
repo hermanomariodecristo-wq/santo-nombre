@@ -4,7 +4,7 @@
    - El manifest, los íconos y las tipografías se sirven de la copia guardada y se renuevan por detrás.
    - Lo que viene de otros sitios (las últimas entradas del blog, los estrenos) no pasa por aquí.
    Para forzar una limpieza completa de copias viejas, cambiar VERSION. */
-const VERSION = 'santo-nombre-v6';
+const VERSION = 'santo-nombre-v8';
 const BASE = ['./', './index.html', './manifest.webmanifest', './icons/logo.png', './icons/virgen.jpg', './icons/icon-192.png'];
 const FUENTES = ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'];
 

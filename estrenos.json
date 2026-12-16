@@ -1,8 +1,14 @@
 {
  "canal": "UCVW3TaEupCwXr8oJOepbQ5A",
- "actualizado": "2026-12-13T14:59:46Z",
+ "actualizado": "2026-12-16T19:37:49Z",
  "fuente": "api",
  "videos": [
+  {
+   "id": "10EJHW34KYo",
+   "t": "Ahora en directo: Curso de mística sobre Antonio Blay y su enseñanza",
+   "f": "2026-12-16T18:01:20Z",
+   "prox": false
+  },
   {
    "id": "ITj480bFP2s",
    "t": "\"Hasta los confines de la tierra\". I. \"La fuerza del Espíritu\", en la enseñanza del corazón.",
@@ -55,12 +61,6 @@
    "id": "HANjsYJDuMA",
    "t": "¿Cómo encender en el corazón una llama inextinguible? Lecturas para encender el corazón.",
    "f": "2026-12-01T08:30:09Z",
-   "prox": false
-  },
-  {
-   "id": "F1NFzLpBWNw",
-   "t": "Encuentro con el Evangelio - 28 de noviembre de 2026 - Fraternidad del Santo Nombre.",
-   "f": "2026-11-29T20:00:07Z",
    "prox": false
   }
  ],

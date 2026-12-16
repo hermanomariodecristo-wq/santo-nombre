@@ -213,6 +213,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .post-hoy small .esp{display:block;margin-top:2px;color:var(--muted);font-size:14px;font-weight:500;letter-spacing:.02em;text-transform:none}
 .post-hoy b{display:block;font-family:var(--display);font-weight:700;font-size:24px;line-height:1.12;margin-top:5px;text-wrap:balance}
 .post-hoy .go{color:var(--oro);font-size:26px;line-height:1;flex:none}
+#v-tablon > .retiros-ir{margin-top:20px}
 .post-hoy.surge{animation:surge .7s cubic-bezier(.2,.9,.25,1) .05s backwards}
 /* La práctica cotidiana: la que propone el post de la semana. Abre Hoy, debajo de la fecha.
    Tarjeta blanca con borde de oro; el oro lleno queda para la práctica del día del itinerario.
@@ -622,11 +623,6 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       <h2>Tablón de anuncios</h2>
       <p class="nota">Avisos de la Fraternidad</p>
       <div class="tablon" id="tablon"></div>
-      <a class="evangelio retiros-ir" id="retiros-ir" href="#retiros-box" hidden>
-        <span class="ev-libro" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19.5h18M5 19.5V10l7-5.5 7 5.5v9.5"/><path d="M10 19.5v-5h4v5M12 2.2v3"/></svg></span>
-        <span class="t"><small>Presenciales y virtuales</small><b>Retiros</b></span><span class="go" aria-hidden="true">›</span>
-      </a>
-
       <h2>Próximos eventos</h2>
       <p class="nota">Los del cartel de diciembre, en tu hora local</p>
       <div class="proxima" id="evento-1"></div>
@@ -637,8 +633,11 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
         <a class="btn sec" href="https://elsantonombre.org/eventos-2/" target="_blank" rel="noopener">Eventos en el blog</a>
       </div>
 
+      <a class="evangelio retiros-ir" id="retiros-ir" href="#retiros-box" hidden>
+        <span class="ev-libro" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19.5h18M5 19.5V10l7-5.5 7 5.5v9.5"/><path d="M10 19.5v-5h4v5M12 2.2v3"/></svg></span>
+        <span class="t"><small>Presenciales y virtuales</small><b>Retiros</b></span><span class="go" aria-hidden="true">›</span>
+      </a>
       <div id="retiros-box" hidden>
-        <h2>Retiros</h2>
         <p class="nota">Presenciales en el CITeS de Ávila, España, y virtuales por Zoom</p>
         <ul class="lista retiros" id="retiros"></ul>
         <p class="nota chica">Para consultas, escribe al equipo de retiros, <a class="correo-ret" href="mailto:retiros.fraternidad@gmail.com">retiros.fraternidad@gmail.com</a></p>

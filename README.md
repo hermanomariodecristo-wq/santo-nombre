@@ -13,6 +13,7 @@ Qué hay que tocar en `index.html` cuando cambia algo:
 
 - Eventos del mes: la lista `EVENTOS` (fecha y hora de España) y el enlace «Ver el cartel del mes». Salen de la página «Eventos» del blog.
 - Oraciones con fecha, fuera del horario de cada semana (por ejemplo las vigilias de Adviento): la lista `ORACIONES_FECHA` (fecha y hora de España). Aparecen en «Próximas oraciones» de la pestaña Hoy.
+- Cambios del horario en días sueltos (una oración que se suspende o cambia de hora, como en Navidad y Año Nuevo): la lista `ORACIONES_CAMBIOS`. El aviso que los explica es el cartel del Tablón (`#cartel` en el HTML, con su franja `#nav-ir` en Hoy); `CARTEL.hasta` dice hasta cuándo se muestran y después se retiran solos.
 - Lista de oraciones del mes (canal «La oración incesante»): la fila «Oraciones de …» dentro de `VIDEOS`. Es el mismo enlace que lleva la página de oficios breves del blog.
 - Itinerario: la lista `ITI` (un día por fecha, con cita, fuente y práctica).
 - La práctica cotidiana de la semana (tarjeta que abre la pestaña Hoy): el bloque `COTIDIANA`, con el texto tal cual lo trae el post, el post del que viene y los días `desde` y `hasta` en que se muestra. Pasado `hasta`, la tarjeta se retira sola.

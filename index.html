@@ -268,6 +268,53 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .practica .atento.larga{font-size:22px;line-height:1.22}
 .practica.grande .atento.larga{font-size:26px;line-height:1.2;margin-bottom:4px}
 
+/* Navidad y Año Nuevo: cambios en los horarios de oración. Una franja en Hoy, debajo de «Próximas oraciones»,
+   y el cartel completo arriba del Tablón. Blanco y oro, con la estrella de Belén en línea fina.
+   Las dos se retiran solas cuando pasa la fecha (ver CARTEL). */
+.estrella{display:block;fill:none;stroke:var(--oro);stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round}
+.estrella .luz{fill:var(--oro-claro);stroke:none;opacity:.55}
+.nav-ir{
+  display:flex;align-items:center;gap:12px;padding:12px 14px 12px 12px;border-radius:18px;text-decoration:none;color:var(--ink);
+  background:linear-gradient(180deg,#fffdf6 0%,var(--oro-suave) 100%);
+  box-shadow:0 0 0 1px var(--oro-claro), 0 8px 20px rgba(207,166,63,.16);
+}
+.nav-ir .estrella{flex:none;width:30px;height:40px}
+.nav-ir .t{flex:1;min-width:0}
+.nav-ir small{display:block;font-size:12.5px;line-height:1.3;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--oro-hondo)}
+.nav-ir b{display:block;margin-top:2px;font-weight:500;font-size:18.5px;line-height:1.25}
+.nav-ir .go{flex:none;color:var(--oro);font-size:26px;line-height:1}
+.cartel{
+  position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:26px 20px 22px;border-radius:22px;color:var(--ink);
+  background:radial-gradient(120% 200px at 50% 0,var(--luz) 0%,rgba(253,243,214,0) 100%),var(--card);
+  box-shadow:0 0 0 1px var(--oro-claro), 0 12px 30px rgba(207,166,63,.18);
+}
+.cartel > .estrella{width:46px;height:62px;animation:titila 5s ease-in-out infinite}
+@keyframes titila{0%,100%{opacity:1;transform:none}50%{opacity:.72;transform:scale(.94)}}
+.cartel .c-eti{margin:10px 0 0;font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--oro-hondo)}
+.cartel .c-tit{margin:6px 0 0;font-family:var(--display);font-weight:500;font-size:34px;line-height:1.05;letter-spacing:.01em;text-transform:none;color:var(--ink);text-wrap:balance}
+.cartel .c-bloque{width:100%;margin-top:22px;padding-top:22px;position:relative;display:flex;flex-direction:column;align-items:center}
+.cartel .c-bloque::before{content:"";position:absolute;top:0;left:50%;width:120px;height:1px;margin-left:-60px;background:linear-gradient(90deg,rgba(207,166,63,0),var(--oro) 50%,rgba(207,166,63,0))}
+.cartel .c-bloque::after{content:"";position:absolute;top:-3px;left:50%;width:7px;height:7px;margin-left:-3.5px;transform:rotate(45deg);background:var(--oro)}
+.cartel .c-dias{display:flex;justify-content:center;gap:16px}
+.cartel .c-dia{
+  width:74px;height:74px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--card);box-shadow:0 0 0 1.5px var(--oro-claro), 0 0 0 5px rgba(255,255,255,.8), 0 6px 16px rgba(134,104,28,.14);
+}
+.cartel .c-dia b{font-family:var(--display);font-weight:500;font-size:35px;line-height:.9;font-variant-numeric:lining-nums}
+.cartel .c-dia small{margin-top:3px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--oro-hondo)}
+.cartel .c-sub{margin:0;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+.cartel .c-lema{margin:16px 0 0;font-family:var(--display);font-weight:600;font-size:26px;line-height:1.12;text-wrap:balance}
+.cartel .c-sub + .c-lema{margin-top:8px}
+.cartel .c-x{margin:6px 0 0;font-size:17px;line-height:1.4;color:var(--muted);text-wrap:balance}
+.cartel .c-x b{font-weight:700;color:var(--ink)}
+.cartel .c-x .esp{display:inline;font-size:inherit}
+.cartel .c-x a{color:var(--oro-hondo);font-weight:700}
+.cartel .c-firma{margin:24px 0 0;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--oro-hondo);font-weight:500}
+.lista .t span.cambio,.proxima p.cambio{color:var(--oro-hondo);font-weight:700}
+.lista .t span.cambio{display:block;font-size:14.5px}
+.proxima p.cambio{margin:0 0 4px;font-size:15.5px}
+
 /* Hoy: la próxima oración */
 .proxima{padding:22px 16px 20px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center}
 .proxima .nombre{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0}
@@ -513,7 +560,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 @media (prefers-reduced-motion: reduce){
   .cuenta,.llave,.llave::after{transition:none}
   .view.entra,.practica.surge,.practica.surge::after,.evangelio.surge,.evangelio.surge::after,.cotidiana.surge,.cotidiana.surge::after,.post-hoy.surge,.filas.arriba > .fila.surge,.filas.arriba > .fila.surge::after{animation:none}
-  .bv-sello,.bv-texto,.bv-frat,.bv-sello::before,.virgen::before{animation:none}
+  .bv-sello,.bv-texto,.bv-frat,.bv-sello::before,.virgen::before,.cartel > .estrella{animation:none}
   .bienvenida{animation-delay:4.45s}
 }
 </style>
@@ -572,6 +619,10 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       <div class="virgen"><img src="icons/virgen.jpg" width="116" height="116" alt="Virgen de Vladimir"></div>
       <h2>Próximas oraciones</h2>
       <p class="nota" id="zona">En tu hora local</p>
+      <a class="nav-ir" id="nav-ir" href="#tablon" data-ir="tablon" hidden>
+        <svg class="estrella" viewBox="0 0 48 64" aria-hidden="true"><circle class="luz" cx="24" cy="22" r="9"/><path d="M24 2l2.6 16.6L44 22l-17.4 3.4L24 62l-2.6-36.6L4 22l17.4-3.4z"/><path d="M13.5 11.5l5.2 5.2M34.5 11.5l-5.2 5.2M13.5 32.5l5.2-5.2M34.5 32.5l-5.2-5.2"/></svg>
+        <span class="t"><small>Navidad y Año Nuevo</small><b>Cambian los horarios de oración</b></span><span class="go" aria-hidden="true">›</span>
+      </a>
       <div class="proxima" id="proxima"></div>
       <ul class="lista" id="siguientes"></ul>
 
@@ -622,6 +673,28 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     <section class="view" id="v-tablon" hidden>
       <h2>Tablón de anuncios</h2>
       <p class="nota">Avisos de la Fraternidad</p>
+      <article class="cartel" id="cartel" aria-labelledby="cartel-t" hidden>
+        <svg class="estrella" viewBox="0 0 48 64" aria-hidden="true"><circle class="luz" cx="24" cy="22" r="9"/><path d="M24 2l2.6 16.6L44 22l-17.4 3.4L24 62l-2.6-36.6L4 22l17.4-3.4z"/><path d="M13.5 11.5l5.2 5.2M34.5 11.5l-5.2 5.2M13.5 32.5l5.2-5.2M34.5 32.5l-5.2-5.2"/></svg>
+        <p class="c-eti">Horarios de oración</p>
+        <h3 class="c-tit" id="cartel-t">Navidad y Año Nuevo</h3>
+        <div class="c-bloque">
+          <div class="c-dias"><span class="c-dia"><b>24</b><small>dic</small></span><span class="c-dia"><b>31</b><small>dic</small></span></div>
+          <p class="c-lema">Solo el oficio matutino</p>
+          <p class="c-x">Se suspenden el oficio vespertino y el nocturno de esa noche.</p>
+        </div>
+        <div class="c-bloque">
+          <div class="c-dias"><span class="c-dia"><b>25</b><small>dic</small></span><span class="c-dia"><b>1</b><small>ene</small></span></div>
+          <p class="c-lema">Oficios en su horario de siempre</p>
+          <p class="c-x">Matutino, vespertino y nocturno.</p>
+          <p class="c-x"><b>La oración de silencio de la mañana</b> empieza una hora más tarde, a las <span id="cartel-silencio">7:55 de España</span>.</p>
+        </div>
+        <div class="c-bloque">
+          <p class="c-sub">Todos estos días</p>
+          <p class="c-lema">Oración contemplativa a la hora de siempre</p>
+          <p class="c-x">Los viernes 25 de diciembre y 1 de enero, con pinceladas y compartida. La compartida no se transmite por YouTube; quien lo desee puede unirse en directo por <a href="https://us02web.zoom.us/j/88619724529" target="_blank" rel="noopener">Zoom</a>.</p>
+        </div>
+        <p class="c-firma">Equipo de oración</p>
+      </article>
       <div class="tablon" id="tablon"></div>
       <h2>Próximos eventos</h2>
       <div class="proxima" id="evento-1"></div>
@@ -879,6 +952,26 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     {a:2026, me:12, d:12, h:19, m:0, o:{id:'vigilia', nombre:'Vigilia de Adviento', yt:true}},
     {a:2026, me:12, d:19, h:19, m:0, o:{id:'vigilia', nombre:'Vigilia de Adviento', yt:true}}
   ];
+  /* Cambios del horario de cada semana en días sueltos (Navidad y Año Nuevo). Día de España en que caería la oración.
+     «quita» la suspende ese día; «h» y «m» la mueven de hora, y «nota» lo dice en la lista.
+     Aviso del equipo de oración (Candelas, 17 dic 2026): el 24 y el 31 de diciembre solo hay oficio matutino, sin vespertino
+     ni nocturno (el nocturno de esa noche cae a la 1:55 del día siguiente en España); el 25 de diciembre y el 1 de enero
+     la oración de silencio de la mañana empieza una hora más tarde. El resto sigue igual. */
+  var ORACIONES_CAMBIOS = [
+    {a:2026, me:12, d:24, id:'vespertino', quita:true},
+    {a:2026, me:12, d:25, id:'nocturno',   quita:true},
+    {a:2026, me:12, d:25, id:'silencio-1', h:7, m:55, nota:'Una hora más tarde'},
+    {a:2026, me:12, d:31, id:'vespertino', quita:true},
+    {a:2027, me:1,  d:1,  id:'nocturno',   quita:true},
+    {a:2027, me:1,  d:1,  id:'silencio-1', h:7, m:55, nota:'Una hora más tarde'}
+  ];
+  function cambioDe(base, o){
+    for(var i = 0; i < ORACIONES_CAMBIOS.length; i++){
+      var c = ORACIONES_CAMBIOS[i];
+      if(c.id === o.id && c.a === base.getUTCFullYear() && c.me === base.getUTCMonth() + 1 && c.d === base.getUTCDate()) return c;
+    }
+    return null;
+  }
   function partes(date){
     var o = {};
     new Intl.DateTimeFormat('en-GB', {timeZone:TZ, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'})
@@ -898,9 +991,11 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       var dia = base.getUTCDay();
       ORACIONES.forEach(function(o){
         if(o.dias.indexOf(dia) < 0) return;
-        var guess = Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate(), o.h, o.m);
+        var c = cambioDe(base, o);
+        if(c && c.quita) return;
+        var guess = Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate(), c ? c.h : o.h, c ? c.m : o.m);
         var t = guess - desfase(new Date(guess)) * 60000;
-        if(t + DUR > ahora.getTime()) out.push({o:o, t:t});
+        if(t + DUR > ahora.getTime()) out.push({o:o, t:t, nota:c ? c.nota : ''});
       });
     }
     ORACIONES_FECHA.forEach(function(f){
@@ -937,6 +1032,19 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     if(h < 24) return 'empieza en ' + h + ' h' + (r ? ' ' + r + ' min' : '');
     return '';
   }
+  /* Cartel de Navidad y Año Nuevo: la franja de Hoy y el cartel del Tablón se muestran hasta que termina
+     el 1 de enero de 2027 en España y después se retiran solos. Para otro aviso así, cambiar «id» y «hasta». */
+  var CARTEL = {id:'navidad-2026', hasta:Date.UTC(2027, 0, 1, 23, 0)};
+  function cartelVigente(ahora){ return (ahora || new Date()).getTime() < CARTEL.hasta; }
+  function pintaCartel(ahora){
+    var v = cartelVigente(ahora);
+    $('#nav-ir').hidden = !v; $('#cartel').hidden = !v;
+    if(!v) return;
+    /* La hora nueva del silencio, en la hora del teléfono y, si no es la de España, también en la de España */
+    var guess = Date.UTC(2026, 11, 25, 7, 55), t = guess - desfase(new Date(guess)) * 60000;
+    var s = $('#cartel-silencio'), e = enEspana(t);
+    s.textContent = fmtHora(t) + (e ? ' (' + e + ')' : '');
+  }
   function pintaHoy(){
     var ahora = new Date();
     var fecha = ahora.toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'});
@@ -946,6 +1054,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       var ciudad = z.split('/').pop().replace(/_/g, ' ');
       $('#zona').textContent = ciudad ? 'En tu hora local · ' + ciudad : 'En tu hora local';
     }catch(e){}
+    pintaCartel(ahora);
     var lista = proximas(ahora);
     var box = $('#proxima'), ul = $('#siguientes');
     box.textContent = ''; ul.textContent = '';
@@ -957,6 +1066,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     box.appendChild(el('p', 'hora', fmtHora(p.t)));
     var esp = enEspana(p.t);
     if(esp) box.appendChild(el('p', 'esp', esp));
+    if(p.nota) box.appendChild(el('p', 'cambio', p.nota));
     box.appendChild(el('p', 'cuando', mayus(dl) + (f ? ' · ' + f : '')));
     var acc = el('div', 'acciones');
     if(enCurso && p.o.yt){
@@ -975,6 +1085,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       var li = el('li');
       li.appendChild(el('span', 'h', fmtHora(x.t)));
       var t = el('span', 't'); t.appendChild(el('b', '', x.o.nombre));
+      if(x.nota) t.appendChild(el('span', 'cambio', x.nota));
       /* «Zoom» y «YouTube» son enlaces: la sala del oratorio y el directo de La oración incesante */
       var v = el('span', '', mayus(diaLocal(x.t, ahora)) + ' · ' + (x.o.yt ? '' : 'Solo '));
       v.appendChild(enlace('via', 'Zoom', x.o.zoom || ZOOM_SALA));
@@ -1214,6 +1325,8 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   var ANUNCIOS = [];
   var vistoHasta = store.get('sn-tablon-visto', '');
   var hayNuevo = ANUNCIOS.length > 0 && vistoHasta !== ANUNCIOS[0].id;
+  /* El cartel también cuenta como novedad del Tablón, hasta que se lo abre una vez */
+  var cartelNuevo = cartelVigente() && store.get('sn-cartel-visto', '') !== CARTEL.id;
   (function(){
     var cont = $('#tablon');
     ANUNCIOS.forEach(function(a, i){
@@ -1231,7 +1344,8 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   var tabTablon = $('.tabs a[data-tab="tablon"]');
   function marcaTablon(v){
     if(v === 'tablon' && hayNuevo){ hayNuevo = false; store.set('sn-tablon-visto', ANUNCIOS[0].id); }
-    tabTablon.classList.toggle('novedad', hayNuevo);
+    if(v === 'tablon' && cartelNuevo){ cartelNuevo = false; store.set('sn-cartel-visto', CARTEL.id); }
+    tabTablon.classList.toggle('novedad', hayNuevo || (cartelNuevo && cartelVigente()));
   }
   alMostrar.push(marcaTablon); marcaTablon(vistaActual);
 
@@ -1364,7 +1478,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   function pintaAccesoRetiros(){
     var hay = !$('#retiros-box').hidden;
     $('#retiros-ir').hidden = !hay;
-    $('#tablon').hidden = hay && !ANUNCIOS.length;
+    $('#tablon').hidden = (hay || cartelVigente()) && !ANUNCIOS.length;
   }
   pintaAccesoRetiros();
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) pintaAccesoRetiros(); });

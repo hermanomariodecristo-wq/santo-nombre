@@ -595,6 +595,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     <!-- HOY -->
     <section class="view" id="v-hoy">
       <p class="fecha" id="fecha"></p>
+      <div class="filas arriba" id="hoy-arriba" hidden></div>
       <a class="hoy-iti" id="hoy-iti" href="#itinerario" data-ir="itinerario">
         <span class="eti" id="hoy-iti-eti">Hoy meditamos</span>
         <span class="frase" id="hoy-iti-frase"></span>
@@ -614,7 +615,6 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
         <p class="texto" id="cotidiana-x"></p>
         <a class="leer" id="cotidiana-post" href="https://elsantonombre.org/" target="_blank" rel="noopener"></a>
       </section>
-      <div class="filas arriba" id="hoy-arriba" hidden></div>
 
       <div class="virgen"><img src="icons/virgen.jpg" width="116" height="116" alt="Virgen de Vladimir"></div>
       <h2>Próximas oraciones</h2>
@@ -1350,12 +1350,12 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   alMostrar.push(marcaTablon); marcaTablon(vistaActual);
 
   /* ---------- Eventos: los del cartel de diciembre de 2026 (página «Eventos» del blog) ---------- */
-  /* Fecha y hora de España. «zoom» es el enlace para entrar; «antes:true» lo sube, el día del evento, por encima de la práctica cotidiana; «correo», a quién pedirlo cuando el evento tiene enlace propio.
+  /* Fecha y hora de España. «zoom» es el enlace para entrar; «correo», a quién pedirlo cuando el evento tiene enlace propio.
      «yt» es el directo de YouTube, solo en los eventos que se transmiten: todo lo que va en vivo sale por
      «La oración incesante», salvo las clases de mística, que salen por el canal principal. */
   var EVENTOS = [
     {a:2026, me:12, d:13, h:19, m:0, t:'Eucaristía del Santo Nombre', zoom:ZOOM_SALA, icono:'caliz'},
-    {a:2026, me:12, d:16, h:19, m:0, t:'Curso de mística', x:'Antonio Blay: desarrollo personal y despertar espiritual, con Javi Martínez', zoom:ZOOM_SALA, yt:YT_CANAL + '/live', antes:true},
+    {a:2026, me:12, d:16, h:19, m:0, t:'Curso de mística', x:'Antonio Blay: desarrollo personal y despertar espiritual, con Javi Martínez', zoom:ZOOM_SALA, yt:YT_CANAL + '/live'},
     {a:2026, me:12, d:19, h:17, m:0, t:'Encuentro fraternal', zoom:ZOOM_SALA},
     {a:2026, me:12, d:20, h:20, m:0, t:'Lectio Fraternus', x:'Lectio divina en grupo: Palabra, silencio y fraternidad.', info:BLOG + 'lectio-fraternus/', zoom:ZOOM_SALA},
     {a:2026, me:12, d:21, h:18, m:0, t:'Enseñanza del corazón', x:'Una escuela de aproximación a los Evangelios.', info:BLOG + 'ensenanza-del-corazon/', correo:'elsantonombre.edcorazon@gmail.com'}
@@ -1403,14 +1403,13 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
           pc.appendChild(enlace('', ev.correo, 'mailto:' + ev.correo)); box.appendChild(pc);
         }
         fila.hidden = !cerca;
-        /* El evento de hoy sube: va arriba, debajo de la práctica cotidiana. El de mañana queda en «Para tener en cuenta». */
-        var arriba = $('#hoy-arriba'), sube = (dl === 'hoy'), dest = sube ? arriba : $('#hoy-filas');
+        /* Regla de Mario (18 dic. 2026): el evento de hoy y el de mañana van arriba de todo en Hoy,
+           debajo de la fecha y por encima de la meditación y la práctica del día. */
+        var arriba = $('#hoy-arriba'), sube = cerca, dest = sube ? arriba : $('#hoy-filas');
         if(fila.parentNode !== dest) dest.insertBefore(fila, dest.firstChild);
         arriba.hidden = !sube;
-        /* Con «antes», el día del evento la tarjeta va debajo del último post y arriba de la práctica cotidiana. */
-        var cot = $('#cotidiana');
-        if(sube && ev.antes) cot.parentNode.insertBefore(arriba, cot);
-        else if(cot.nextSibling !== arriba) cot.parentNode.insertBefore(arriba, cot.nextSibling);
+        var fe = $('#fecha');
+        if(fe.nextElementSibling !== arriba) fe.parentNode.insertBefore(arriba, fe.nextSibling);
         $('.caliz', fila).hidden = !(sube && ev.icono === 'caliz');
         var sf = $('small', fila);
         sf.textContent = 'Evento de ' + dl + ' · ' + fmtHora(t);

@@ -1,8 +1,14 @@
 {
  "canal": "UCVW3TaEupCwXr8oJOepbQ5A",
- "actualizado": "2026-12-17T01:23:20Z",
+ "actualizado": "2026-12-18T18:24:45Z",
  "fuente": "api",
  "videos": [
+  {
+   "id": "mza4D4C8CtU",
+   "t": "Contemplar al Sin-Nombre desde el Santo Nombre · Pincelada contemplativa con Pilar de Mambré",
+   "f": "2026-12-18T20:05:00Z",
+   "prox": true
+  },
   {
    "id": "10EJHW34KYo",
    "t": "Antonio Blay: desarrollo y despertar espiritual · Javi Martínez (Mística universal, clase 12)",
@@ -177,6 +183,10 @@
    "t": "Pinceladas contemplativas · Breves comentarios sobre la práctica contemplativa",
    "v": [
     {
+     "id": "mza4D4C8CtU",
+     "t": "Contemplar al Sin-Nombre desde el Santo Nombre · Pincelada contemplativa con Pilar de Mambré"
+    },
+    {
      "id": "ardr5SIUPQo",
      "t": "Dios se manifiesta en lo cotidiano · Pincelada contemplativa con María Robledo"
     },
@@ -289,7 +299,7 @@
      "t": "Las manos en la contemplación · Pincelada contemplativa con Pilar de Mambré"
     }
    ],
-   "n": 28
+   "n": 29
   },
   {
    "id": "PLdZ9TYHgSEeQrbiSqLvldlk3-KWJQjmhg",

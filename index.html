@@ -690,7 +690,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
         <div class="c-bloque">
           <p class="c-sub">Todos estos días</p>
           <p class="c-lema">Oración contemplativa a la hora de siempre</p>
-          <p class="c-x"><b>Pinceladas y compartida</b> de los viernes 25 de diciembre y 1 de enero: decisión todavía pendiente.</p>
+          <p class="c-x">El viernes 25 de diciembre y el viernes 1 de enero <b>no hay pinceladas ni compartida</b>, solo la oración contemplativa.</p>
         </div>
       </article>
       <div class="tablon" id="tablon"></div>
@@ -961,7 +961,9 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     {a:2026, me:12, d:25, id:'silencio-1', h:7, m:55, nota:'Una hora más tarde'},
     {a:2026, me:12, d:31, id:'vespertino', quita:true},
     {a:2027, me:1,  d:1,  id:'nocturno',   quita:true},
-    {a:2027, me:1,  d:1,  id:'silencio-1', h:7, m:55, nota:'Una hora más tarde'}
+    {a:2027, me:1,  d:1,  id:'silencio-1', h:7, m:55, nota:'Una hora más tarde'},
+    {a:2026, me:12, d:25, id:'contemplativa', nota:'Sin pinceladas ni compartida'},
+    {a:2027, me:1,  d:1,  id:'contemplativa', nota:'Sin pinceladas ni compartida'}
   ];
   function cambioDe(base, o){
     for(var i = 0; i < ORACIONES_CAMBIOS.length; i++){
@@ -991,7 +993,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
         if(o.dias.indexOf(dia) < 0) return;
         var c = cambioDe(base, o);
         if(c && c.quita) return;
-        var guess = Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate(), c ? c.h : o.h, c ? c.m : o.m);
+        var guess = Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate(), c && c.h != null ? c.h : o.h, c && c.h != null ? c.m : o.m);
         var t = guess - desfase(new Date(guess)) * 60000;
         if(t + DUR > ahora.getTime()) out.push({o:o, t:t, nota:c ? c.nota : ''});
       });

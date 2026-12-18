@@ -1,13 +1,13 @@
 {
  "canal": "UCVW3TaEupCwXr8oJOepbQ5A",
- "actualizado": "2026-12-18T18:24:45Z",
+ "actualizado": "2026-12-18T20:28:47Z",
  "fuente": "api",
  "videos": [
   {
    "id": "mza4D4C8CtU",
    "t": "Contemplar al Sin-Nombre desde el Santo Nombre · Pincelada contemplativa con Pilar de Mambré",
-   "f": "2026-12-18T20:05:00Z",
-   "prox": true
+   "f": "2026-12-18T20:05:06Z",
+   "prox": false
   },
   {
    "id": "10EJHW34KYo",
@@ -61,12 +61,6 @@
    "id": "lI0iNBujAog",
    "t": "Hechos de los Apóstoles: el Espíritu que pone en marcha la misión (Enseñanza del corazón)",
    "f": "2026-12-03T09:00:20Z",
-   "prox": false
-  },
-  {
-   "id": "HANjsYJDuMA",
-   "t": "¿Cómo encender en el corazón una llama inextinguible? Lecturas para encender el corazón.",
-   "f": "2026-12-01T08:30:09Z",
    "prox": false
   }
  ],

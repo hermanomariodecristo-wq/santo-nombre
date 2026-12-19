@@ -1422,7 +1422,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
         if(fe.nextElementSibling !== arriba) fe.parentNode.insertBefore(arriba, fe.nextSibling);
         $('.caliz', fila).hidden = !(sube && ev.icono === 'caliz');
         var sf = $('small', fila);
-        sf.textContent = 'Evento de ' + dl + ' · ' + fmtHora(t);
+        sf.textContent = 'Evento de ' + dl + ' · ' + d.toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'}).replace(',', '') + ' · ' + fmtHora(t);
         if(e1) sf.appendChild(el('span', 'esp linea', ' · ' + e1));
         $('b', fila).textContent = ev.t;
         /* Con «u», la tarjeta abre la página del evento en el blog; si no, lleva al evento en el Tablón. */

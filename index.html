@@ -609,12 +609,12 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
         </span>
         <span class="abrir" id="hoy-iti-abrir">Abrir el itinerario</span>
       </a>
-      <a class="post-hoy" id="ultimo-post" href="https://elsantonombre.org/" target="_blank" rel="noopener">
-        <span class="img" aria-hidden="true"><img id="ultimo-img" alt="" width="96" height="96" hidden></span>
-        <span class="t"><small></small><b></b></span><span class="go" aria-hidden="true">›</span>
-      </a>
       <a class="post-hoy video" id="estreno-hoy" href="https://www.youtube.com/@elsantonombre" target="_blank" rel="noopener" hidden>
         <span class="img" aria-hidden="true"><img id="estreno-img" alt="" width="120" height="68"><span class="pl"><svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z"/></svg></span></span>
+        <span class="t"><small></small><b></b></span><span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="post-hoy" id="ultimo-post" href="https://elsantonombre.org/" target="_blank" rel="noopener">
+        <span class="img" aria-hidden="true"><img id="ultimo-img" alt="" width="96" height="96" hidden></span>
         <span class="t"><small></small><b></b></span><span class="go" aria-hidden="true">›</span>
       </a>
       <section class="cotidiana" id="cotidiana" aria-label="La práctica cotidiana" hidden>
@@ -1810,7 +1810,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     nota.hidden = !hay || (prox.length > 0 && !conHora);
     nota.textContent = !prox.length ? 'Por ahora no hay estrenos programados.' : 'En tu hora local';
   }
-  /* En Hoy, debajo del último post: el estreno de hoy del canal principal, o el último estrenado,
+  /* En Hoy, encima del último post (Mario, 19 dic. 2026): el estreno de hoy del canal principal, o el último estrenado,
      durante tres días. Abre el video en YouTube. */
   function pintaEstrenoHoy(prox, ult, ahora){
     var a = $('#estreno-hoy'), x = null, eti = '';

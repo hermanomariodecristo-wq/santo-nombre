@@ -1810,23 +1810,27 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     nota.hidden = !hay || (prox.length > 0 && !conHora);
     nota.textContent = !prox.length ? 'Por ahora no hay estrenos programados.' : 'En tu hora local';
   }
-  /* En Hoy, encima del último post (Mario, 19 dic. 2026): el estreno de hoy del canal principal, o el último estrenado,
-     durante tres días. Abre el video en YouTube. */
+  /* En Hoy, encima del último post: el video del canal que Mario pide destacar, y solo ese.
+     No sale solo con cada estreno: se carga a mano en ESTRENO_DESTACADO, con «hasta» si él dice hasta cuándo
+     (sin «hasta», queda hasta que se cambie). Título y fecha salen de los datos de estrenos. */
+  var ESTRENO_DESTACADO = {id:'mza4D4C8CtU', t:'Contemplar al Sin-Nombre desde el Santo Nombre · Pincelada contemplativa con Pilar de Mambré'};
   function pintaEstrenoHoy(prox, ult, ahora){
-    var a = $('#estreno-hoy'), x = null, eti = '';
-    var hoyP = prox.filter(function(p){ return !isNaN(p.t) && diaLocal(p.t, ahora) === 'hoy'; })[0];
-    if(hoyP){ x = hoyP; eti = 'Estreno hoy · ' + fmtHora(hoyP.t); }
-    else if(ult.length){
-      var dias = Math.round((new Date(claveLocal(ahora) + 'T12:00') - new Date(claveLocal(new Date(ult[0].t)) + 'T12:00')) / 864e5);
-      if(dias >= 0 && dias <= 2){ x = ult[0]; eti = 'Nuevo en el canal'; }
-    }
-    a.hidden = !x;
-    if(!x) return;
-    a.href = 'https://www.youtube.com/watch?v=' + x.v.id;
-    $('b', a).textContent = x.v.t;
+    var a = $('#estreno-hoy'), D = ESTRENO_DESTACADO;
+    var va = !!(D && D.id) && !(D.hasta && claveLocal(ahora) > D.hasta);
+    a.hidden = !va;
+    if(!va) return;
+    var x = prox.concat(ult).filter(function(p){ return p.v.id === D.id; })[0];
+    var t = x && !isNaN(x.t) ? x.t : NaN, eti = 'Nuevo en el canal', cuando = '';
+    if(!isNaN(t) && t > ahora.getTime()){
+      var dl = diaLocal(t, ahora);
+      eti = (dl === 'hoy' || dl === 'mañana' ? 'Estreno ' + dl : 'Próximo estreno') + ' · ' + fmtHora(t);
+      if(dl !== 'hoy' && dl !== 'mañana') cuando = new Date(t).toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'});
+    } else if(!isNaN(t)) cuando = new Date(t).toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'});
+    a.href = 'https://www.youtube.com/watch?v=' + D.id;
+    $('b', a).textContent = (x && x.v.t) || D.t || '';
     var s = $('small', a); s.textContent = eti;
-    if(eti === 'Nuevo en el canal') s.appendChild(el('span', 'esp', new Date(x.t).toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'})));
-    var img = $('#estreno-img'), src = 'https://i.ytimg.com/vi/' + x.v.id + '/mqdefault.jpg';
+    if(cuando) s.appendChild(el('span', 'esp', cuando));
+    var img = $('#estreno-img'), src = 'https://i.ytimg.com/vi/' + D.id + '/mqdefault.jpg';
     if(img.getAttribute('src') !== src) img.src = src;
   }
   $('#estreno-img').addEventListener('error', function(){ this.style.visibility = 'hidden'; });

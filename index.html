@@ -214,6 +214,10 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .post-hoy b{display:block;font-family:var(--display);font-weight:700;font-size:24px;line-height:1.12;margin-top:5px;text-wrap:balance}
 .post-hoy .go{color:var(--oro);font-size:26px;line-height:1;flex:none}
 #v-tablon > .retiros-ir{margin-top:20px}
+.post-hoy.video .img{width:120px;height:68px;border-radius:12px;position:relative;background:#e9e4d8}
+.post-hoy.video .pl{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:#b3261e;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.post-hoy.video .pl svg{width:12px;height:12px;fill:currentColor;margin-left:2px}
+.post-hoy.video b{font-size:20px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .post-hoy.surge{animation:surge .7s cubic-bezier(.2,.9,.25,1) .05s backwards}
 /* La práctica cotidiana: la que propone el post de la semana. Abre Hoy, debajo de la fecha.
    Tarjeta blanca con borde de oro; el oro lleno queda para la práctica del día del itinerario.
@@ -607,6 +611,10 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       </a>
       <a class="post-hoy" id="ultimo-post" href="https://elsantonombre.org/" target="_blank" rel="noopener">
         <span class="img" aria-hidden="true"><img id="ultimo-img" alt="" width="96" height="96" hidden></span>
+        <span class="t"><small></small><b></b></span><span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="post-hoy video" id="estreno-hoy" href="https://www.youtube.com/@elsantonombre" target="_blank" rel="noopener" hidden>
+        <span class="img" aria-hidden="true"><img id="estreno-img" alt="" width="120" height="68"><span class="pl"><svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z"/></svg></span></span>
         <span class="t"><small></small><b></b></span><span class="go" aria-hidden="true">›</span>
       </a>
       <section class="cotidiana" id="cotidiana" aria-label="La práctica cotidiana" hidden>
@@ -1798,9 +1806,30 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       }
       cp.appendChild(filaVideo(x.v, cuando, true, isNaN(x.t) ? '' : enEspana(x.t)));
     });
+    pintaEstrenoHoy(prox, ult, ahora);
     nota.hidden = !hay || (prox.length > 0 && !conHora);
     nota.textContent = !prox.length ? 'Por ahora no hay estrenos programados.' : 'En tu hora local';
   }
+  /* En Hoy, debajo del último post: el estreno de hoy del canal principal, o el último estrenado,
+     durante tres días. Abre el video en YouTube. */
+  function pintaEstrenoHoy(prox, ult, ahora){
+    var a = $('#estreno-hoy'), x = null, eti = '';
+    var hoyP = prox.filter(function(p){ return !isNaN(p.t) && diaLocal(p.t, ahora) === 'hoy'; })[0];
+    if(hoyP){ x = hoyP; eti = 'Estreno hoy · ' + fmtHora(hoyP.t); }
+    else if(ult.length){
+      var dias = Math.round((new Date(claveLocal(ahora) + 'T12:00') - new Date(claveLocal(new Date(ult[0].t)) + 'T12:00')) / 864e5);
+      if(dias >= 0 && dias <= 2){ x = ult[0]; eti = 'Nuevo en el canal'; }
+    }
+    a.hidden = !x;
+    if(!x) return;
+    a.href = 'https://www.youtube.com/watch?v=' + x.v.id;
+    $('b', a).textContent = x.v.t;
+    var s = $('small', a); s.textContent = eti;
+    if(eti === 'Nuevo en el canal') s.appendChild(el('span', 'esp', new Date(x.t).toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'})));
+    var img = $('#estreno-img'), src = 'https://i.ytimg.com/vi/' + x.v.id + '/mqdefault.jpg';
+    if(img.getAttribute('src') !== src) img.src = src;
+  }
+  $('#estreno-img').addEventListener('error', function(){ this.style.visibility = 'hidden'; });
   pintaEstrenos();
   var estrenosLeidos = 0;
   function traeEstrenos(){

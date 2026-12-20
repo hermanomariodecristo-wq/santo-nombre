@@ -1,13 +1,13 @@
 {
  "canal": "UCVW3TaEupCwXr8oJOepbQ5A",
- "actualizado": "2026-12-20T11:33:18Z",
+ "actualizado": "2026-12-20T22:17:26Z",
  "fuente": "api",
  "videos": [
   {
    "id": "hdQrOHZB36w",
-   "t": "Thomas Merton, el verdadero viaje · Entrevista a Fernando Beltrán",
-   "f": "2026-12-20T20:15:00Z",
-   "prox": true
+   "t": "Thomas Merton, el verdadero viaje · Entrevista a Fernando Beltrán - Fraternidad del Santo Nombre.",
+   "f": "2026-12-20T20:15:11Z",
+   "prox": false
   },
   {
    "id": "mza4D4C8CtU",
@@ -61,12 +61,6 @@
    "id": "OogJ9VCBKUM",
    "t": "Permitir que Dios se encarne · Pincelada contemplativa con Hna. Loli Bózquez Rodríguez",
    "f": "2026-12-04T18:45:06Z",
-   "prox": false
-  },
-  {
-   "id": "lI0iNBujAog",
-   "t": "Hechos de los Apóstoles: el Espíritu que pone en marcha la misión (Enseñanza del corazón)",
-   "f": "2026-12-03T09:00:20Z",
    "prox": false
   }
  ],
@@ -565,7 +559,7 @@
     },
     {
      "id": "hdQrOHZB36w",
-     "t": "Thomas Merton, el verdadero viaje · Entrevista a Fernando Beltrán"
+     "t": "Thomas Merton, el verdadero viaje · Entrevista a Fernando Beltrán - Fraternidad del Santo Nombre."
     }
    ],
    "n": 38

@@ -1518,9 +1518,13 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) pintaEventos(); });
 
   /* ---------- Blog: las últimas entradas, leídas del blog ---------- */
-  /* Se piden al blog cada vez que se abre la app. Esta lista es la copia de respaldo (10 de diciembre de 2026)
+  /* Se piden al blog cada vez que se abre la app. Esta lista es la copia de respaldo (20 de diciembre de 2026)
      para cuando no hay conexión; después se usa la última que se haya podido leer. */
   var POSTS = [
+    {t:'El arte de comenzar de nuevo',     d:'2026-12-20', u:BLOG + '2026/12/20/arte-de-comenzar-de-nuevo/',
+     i:BLOG + 'wp-content/uploads/2026/12/uhde-camino-a-belen-apaisada.jpg'},
+    {t:'Antonio Blay, desarrollo personal y despertar espiritual', d:'2026-12-17', u:BLOG + '2026/12/17/antonio-blay-desarrollo-personal-despertar-espiritual/',
+     i:BLOG + 'wp-content/uploads/2026/12/mistica-universal-clase-12-antonio-blay-portada.jpg'},
     {t:'Nosotros, la gente de la calle',   d:'2026-12-15', u:BLOG + '2026/12/15/nosotros-la-gente-de-la-calle/',
      i:BLOG + 'wp-content/uploads/2026/12/pissarro-boulevard-montmartre-primavera-1897.jpg'},
     {t:'De ahí brota la alegría',          d:'2026-12-13', u:BLOG + '2026/12/13/de-ahi-brota-la-alegria/',
@@ -1531,9 +1535,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     {t:'Una desnuda y pura atención',      d:'2026-12-06', u:BLOG + '2026/12/06/desnuda-y-pura-atencion/'},
     {t:'¿Cómo volver al camino correcto?', d:'2026-12-03', u:BLOG + '2026/12/03/volver-al-camino-correcto/'},
     {t:'El tiempo de la presencia',        d:'2026-11-29', u:BLOG + '2026/11/29/tiempo-de-la-presencia/'},
-    {t:'Los disfraces de Dios',            d:'2026-11-26', u:BLOG + '2026/11/26/los-disfraces-de-dios/'},
-    {t:'¿Quién reina en mí?',              d:'2026-11-22', u:BLOG + '2026/11/22/quien-reina-en-mi/'},
-    {t:'La oración del corazón',           d:'2026-11-19', u:BLOG + '2026/11/19/la-oracion-del-corazon-2/'}
+    {t:'Los disfraces de Dios',            d:'2026-11-26', u:BLOG + '2026/11/26/los-disfraces-de-dios/'}
   ];
   (function(){
     var g = store.get('sn-posts', null);

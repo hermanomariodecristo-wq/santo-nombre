@@ -1784,6 +1784,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     prox = prox.slice(0, 3); ult = ult.slice(0, 5);
     var hoy = ahora.toDateString();
     var firma = hoy + '|' + prox.concat(ult).map(function(x){ return x.v.id + x.v.t + x.t; }).join('|');
+    pintaEstrenoHoy(prox, ult, ahora);
     if(firma === firmaEstrenos) return;
     firmaEstrenos = firma;
     var cu = $('#yt-ultimos'), cp = $('#yt-proximos'), nota = $('#yt-prox-nota');
@@ -1807,16 +1808,21 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       }
       cp.appendChild(filaVideo(x.v, cuando, true, isNaN(x.t) ? '' : enEspana(x.t)));
     });
-    pintaEstrenoHoy(prox, ult, ahora);
     nota.hidden = !hay || (prox.length > 0 && !conHora);
     nota.textContent = !prox.length ? 'Por ahora no hay estrenos programados.' : 'En tu hora local';
   }
   /* En Hoy, encima del último post: el video del canal que Mario pide destacar, y solo ese.
      No sale solo con cada estreno: se carga a mano en ESTRENO_DESTACADO, con «hasta» si él dice hasta cuándo
      (sin «hasta», queda hasta que se cambie). Título y fecha salen de los datos de estrenos. */
-  var ESTRENO_DESTACADO = {id:'mza4D4C8CtU', t:'Contemplar al Sin-Nombre desde el Santo Nombre · Pincelada contemplativa con Pilar de Mambré'};
+  /* Puede ser una lista: se muestra la última cuya hora «desde» ya pasó (así un video toma el lugar del anterior
+     cuando se estrena). */
+  var ESTRENO_DESTACADO = [
+    {id:'mza4D4C8CtU', t:'Contemplar al Sin-Nombre desde el Santo Nombre · Pincelada contemplativa con Pilar de Mambré'},
+    {id:'hdQrOHZB36w', t:'Thomas Merton, el verdadero viaje · Entrevista a Fernando Beltrán', desde:'2026-12-20T20:15:00Z'}
+  ];
   function pintaEstrenoHoy(prox, ult, ahora){
     var a = $('#estreno-hoy'), D = ESTRENO_DESTACADO;
+    if(Array.isArray(D)) D = D.filter(function(d){ return !d.desde || ahora.getTime() >= Date.parse(d.desde); }).pop() || null;
     var va = !!(D && D.id) && !(D.hasta && claveLocal(ahora) > D.hasta);
     a.hidden = !va;
     if(!va) return;

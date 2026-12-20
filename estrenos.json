@@ -1,8 +1,14 @@
 {
  "canal": "UCVW3TaEupCwXr8oJOepbQ5A",
- "actualizado": "2026-12-18T20:28:47Z",
+ "actualizado": "2026-12-20T11:33:18Z",
  "fuente": "api",
  "videos": [
+  {
+   "id": "hdQrOHZB36w",
+   "t": "Thomas Merton, el verdadero viaje · Entrevista a Fernando Beltrán",
+   "f": "2026-12-20T20:15:00Z",
+   "prox": true
+  },
   {
    "id": "mza4D4C8CtU",
    "t": "Contemplar al Sin-Nombre desde el Santo Nombre · Pincelada contemplativa con Pilar de Mambré",
@@ -556,9 +562,13 @@
     {
      "id": "AGEl0G9-4os",
      "t": "Purificar el espejo del corazón · Entrevista a Rafa Millán"
+    },
+    {
+     "id": "hdQrOHZB36w",
+     "t": "Thomas Merton, el verdadero viaje · Entrevista a Fernando Beltrán"
     }
    ],
-   "n": 37
+   "n": 38
   },
   {
    "id": "PLdZ9TYHgSEeTqpbjj9_3sAfop0LJ_r6xV",

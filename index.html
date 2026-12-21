@@ -603,6 +603,10 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
         <span class="img" aria-hidden="true"><img id="ultimo-img" alt="" width="96" height="96" hidden></span>
         <span class="t"><small></small><b></b></span><span class="go" aria-hidden="true">›</span>
       </a>
+      <a class="post-hoy video" id="estreno-hoy" href="https://www.youtube.com/@elsantonombre" target="_blank" rel="noopener" hidden>
+        <span class="img" aria-hidden="true"><img id="estreno-img" alt="" width="120" height="68"><span class="pl"><svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z"/></svg></span></span>
+        <span class="t"><small></small><b></b></span><span class="go" aria-hidden="true">›</span>
+      </a>
       <a class="hoy-iti" id="hoy-iti" href="#itinerario" data-ir="itinerario">
         <span class="eti" id="hoy-iti-eti">Hoy meditamos</span>
         <span class="frase" id="hoy-iti-frase"></span>
@@ -612,10 +616,6 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
           <span class="atento larga" id="hoy-iti-atento"></span>
         </span>
         <span class="abrir" id="hoy-iti-abrir">Abrir el itinerario</span>
-      </a>
-      <a class="post-hoy video" id="estreno-hoy" href="https://www.youtube.com/@elsantonombre" target="_blank" rel="noopener" hidden>
-        <span class="img" aria-hidden="true"><img id="estreno-img" alt="" width="120" height="68"><span class="pl"><svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z"/></svg></span></span>
-        <span class="t"><small></small><b></b></span><span class="go" aria-hidden="true">›</span>
       </a>
       <section class="cotidiana" id="cotidiana" aria-label="La práctica cotidiana" hidden>
         <p class="sello">La práctica cotidiana</p>
@@ -1521,7 +1521,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   /* Se piden al blog cada vez que se abre la app. Esta lista es la copia de respaldo (20 de diciembre de 2026)
      para cuando no hay conexión; después se usa la última que se haya podido leer. */
   var POSTS = [
-    {t:'El arte de comenzar de nuevo',     d:'2026-12-20', u:BLOG + '2026/12/20/arte-de-comenzar-de-nuevo/',
+    {t:'El arte de comenzar de nuevo',     d:'2026-12-20', f:'2026-12-20T09:30:00+01:00', u:BLOG + '2026/12/20/arte-de-comenzar-de-nuevo/',
      i:BLOG + 'wp-content/uploads/2026/12/uhde-camino-a-belen-apaisada.jpg'},
     {t:'Antonio Blay, desarrollo personal y despertar espiritual', d:'2026-12-17', u:BLOG + '2026/12/17/antonio-blay-desarrollo-personal-despertar-espiritual/',
      i:BLOG + 'wp-content/uploads/2026/12/mistica-universal-clase-12-antonio-blay-portada.jpg'},
@@ -1554,6 +1554,21 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     var m = /^https:\/\/(?:i[0-3]\.wp\.com\/)?(elsantonombre\.org\/wp-content\/uploads\/[^?#]+\.(?:jpe?g|png|webp))/i.exec(src || '');
     return m ? 'https://i0.wp.com/' + m[1] + '?resize=240%2C240&ssl=1' : '';
   }
+  /* Orden de Hoy (regla de Mario, 21 dic. 2026): arriba de todo, el evento próximo; después, lo último publicado
+     (el video destacado del canal y el último post del blog: el más reciente de los dos arriba y el otro debajo);
+     y recién después la meditación del día. El post no se mueve: el video se pone justo antes o justo después. */
+  var tVideoHoy = NaN;
+  function tPostHoy(){
+    var p = POSTS[0] || {}, t = Date.parse(p.f || '');
+    if(isNaN(t)){ var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(p.d || ''); if(m) t = new Date(+m[1], +m[2] - 1, +m[3]).getTime(); }
+    return t;
+  }
+  function ordenaHoy(){
+    var v = $('#estreno-hoy'), p = $('#ultimo-post'), tp = tPostHoy();
+    var arriba = !v.hidden && !isNaN(tVideoHoy) && (isNaN(tp) || tVideoHoy > tp);
+    if(arriba){ if(p.previousElementSibling !== v) p.parentNode.insertBefore(v, p); }
+    else if(p.nextElementSibling !== v) p.parentNode.insertBefore(v, p.nextSibling);
+  }
   function pintaUltimo(){
     var p = POSTS[0], u = $('#ultimo-post'), s = $('small', u), img = $('#ultimo-img'), src = miniatura(p.i);
     u.href = p.u; $('b', u).textContent = p.t;
@@ -1563,6 +1578,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     s.appendChild(el('span', 'esp', fechaCorta(p.d)));
     if(src){ if(img.getAttribute('src') !== src) img.src = src; img.hidden = false; }
     else { img.removeAttribute('src'); img.hidden = true; }
+    ordenaHoy();
   }
   $('#ultimo-img').addEventListener('error', function(){ this.hidden = true; });
   pintaUltimo();
@@ -1609,7 +1625,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
         var out = [];
         ((j && j.posts) || []).forEach(function(p){
           if(!p || typeof p.URL !== 'string' || p.URL.indexOf(BLOG) !== 0) return;
-          var t = soloTexto(p.title); if(t) out.push({t:t, d:String(p.date || '').slice(0, 10), u:p.URL, i:String(p.featured_image || '')});
+          var t = soloTexto(p.title); if(t) out.push({t:t, d:String(p.date || '').slice(0, 10), f:String(p.date || ''), u:p.URL, i:String(p.featured_image || '')});
         });
         if(!out.length) return;
         POSTS = out; store.set('sn-posts', out);
@@ -1811,7 +1827,8 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     nota.hidden = !hay || (prox.length > 0 && !conHora);
     nota.textContent = !prox.length ? 'Por ahora no hay estrenos programados.' : 'En tu hora local';
   }
-  /* En Hoy, encima del último post: el video del canal que Mario pide destacar, y solo ese.
+  /* En Hoy, junto al último post (encima si el video es más nuevo que el post, debajo si no; ver ordenaHoy):
+     el video del canal que Mario pide destacar, y solo ese.
      No sale solo con cada estreno: se carga a mano en ESTRENO_DESTACADO, con «hasta» si él dice hasta cuándo
      (sin «hasta», queda hasta que se cambie). Título y fecha salen de los datos de estrenos. */
   /* Puede ser una lista: se muestra la última cuya hora «desde» ya pasó (así un video toma el lugar del anterior
@@ -1825,9 +1842,11 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     if(Array.isArray(D)) D = D.filter(function(d){ return !d.desde || ahora.getTime() >= Date.parse(d.desde); }).pop() || null;
     var va = !!(D && D.id) && !(D.hasta && claveLocal(ahora) > D.hasta);
     a.hidden = !va;
-    if(!va) return;
+    if(!va){ tVideoHoy = NaN; ordenaHoy(); return; }
     var x = prox.concat(ult).filter(function(p){ return p.v.id === D.id; })[0];
     var t = x && !isNaN(x.t) ? x.t : NaN, eti = 'Nuevo en el canal', cuando = '';
+    /* Para ordenarlo con el último post: la hora del estreno; si los datos no la traen, la de «f» o «desde». */
+    tVideoHoy = !isNaN(t) ? t : Date.parse(D.f || D.desde || ''); ordenaHoy();
     if(!isNaN(t) && t > ahora.getTime()){
       var dl = diaLocal(t, ahora);
       eti = (dl === 'hoy' || dl === 'mañana' ? 'Estreno ' + dl : 'Próximo estreno') + ' · ' + fmtHora(t);

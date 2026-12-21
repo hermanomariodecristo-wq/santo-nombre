@@ -491,13 +491,17 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .estado{text-align:center;margin:0;font-weight:500;font-variant-numeric:lining-nums tabular-nums}
 
 /* Oración: silencio */
-.duras{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.duras{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .duras label{position:relative;cursor:pointer}
 .duras input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.duras span{display:block;padding:10px 20px;min-height:46px;border:1px solid var(--line);border-radius:999px;font-weight:500;background:var(--card);color:var(--ink)}
+.duras span{display:block;padding:10px 15px;min-height:46px;border:1px solid var(--line);border-radius:999px;font-weight:500;background:var(--card);color:var(--ink)}
 .duras input:checked + span{background:var(--oro-suave);border-color:var(--oro);color:var(--oro-hondo);font-weight:700}
 .duras input:focus-visible + span{outline:2px solid var(--oro);outline-offset:3px}
 .duras input:disabled + span{opacity:.5}
+.dur-otro{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:-4px}
+.dur-otro .paso{width:48px;height:48px;border-radius:50%;border:1px solid var(--oro);background:var(--card);color:var(--oro-hondo);font:inherit;font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.dur-otro .paso:disabled{opacity:.4;cursor:default}
+.dur-otro .dur-val{min-width:120px;text-align:center;font-family:var(--display);font-size:28px;font-weight:600;color:var(--ink)}
 .reloj{font-family:var(--display);font-size:84px;font-weight:400;line-height:1;text-align:center;margin:2px 0 0;font-variant-numeric:lining-nums tabular-nums}
 
 /* Fraternidad */
@@ -796,6 +800,12 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
         <label><input type="radio" name="dur" id="d10" value="10"><span>10 min</span></label>
         <label><input type="radio" name="dur" id="d20" value="20" checked><span>20 min</span></label>
         <label><input type="radio" name="dur" id="d30" value="30"><span>30 min</span></label>
+        <label><input type="radio" name="dur" id="dotro" value="otro"><span>Más</span></label>
+      </div>
+      <div class="dur-otro" id="dur-otro" hidden>
+        <button type="button" class="paso" id="dur-menos" aria-label="Cinco minutos menos">−</button>
+        <span class="dur-val" id="dur-val" aria-live="polite">45 min</span>
+        <button type="button" class="paso" id="dur-mas" aria-label="Cinco minutos más">+</button>
       </div>
       <p class="reloj" id="reloj" role="timer">20:00</p>
       <p class="nota">Suena una campana al empezar y al terminar</p>
@@ -1963,8 +1973,18 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   }
   var reloj = $('#reloj'), go = $('#t-go'), stop = $('#t-stop');
   var durMin = 20, resto = durMin * 60000, finEn = 0, tick = null, lock = null;
-  function mmss(ms){ var s = Math.max(0, Math.ceil(ms / 1000)); return ('0' + Math.floor(s / 60)).slice(-2) + ':' + ('0' + (s % 60)).slice(-2); }
-  function bloqueaDur(si){ $$('input[name="dur"]').forEach(function(x){ x.disabled = si; }); }
+  function mmss(ms){
+    var s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60;
+    function dd(n){ return ('0' + n).slice(-2); }
+    return (h ? h + ':' + dd(m) : dd(Math.floor(s / 60))) + ':' + dd(s % 60);
+  }
+  /* «Más»: de 35 minutos a 3 horas, de cinco en cinco. Se recuerda lo último elegido. */
+  var otroMin = Math.min(180, Math.max(35, +store.get('sn-dur-otro', 45) || 45));
+  function etiquetaMin(n){ var h = Math.floor(n / 60), m = n % 60; return h ? h + ' h' + (m ? ' ' + m + ' min' : '') : n + ' min'; }
+  function bloqueaDur(si){
+    $$('input[name="dur"]').forEach(function(x){ x.disabled = si; });
+    $('#dur-menos').disabled = si || otroMin <= 35; $('#dur-mas').disabled = si || otroMin >= 180;
+  }
   function termina(conCampana){
     clearInterval(tick); tick = null; resto = durMin * 60000;
     go.textContent = 'Empezar'; stop.hidden = true; bloqueaDur(false); reloj.textContent = mmss(resto);
@@ -1982,8 +2002,20 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   });
   stop.addEventListener('click', function(){ termina(false); });
   $$('input[name="dur"]').forEach(function(x){
-    x.addEventListener('change', function(){ durMin = +x.value; resto = durMin * 60000; reloj.textContent = mmss(resto); });
+    x.addEventListener('change', function(){
+      var otro = x.value === 'otro';
+      $('#dur-otro').hidden = !otro;
+      durMin = otro ? otroMin : +x.value; resto = durMin * 60000; reloj.textContent = mmss(resto);
+    });
   });
+  function cambiaOtro(d){
+    otroMin = Math.min(180, Math.max(35, otroMin + d)); store.set('sn-dur-otro', otroMin);
+    durMin = otroMin; resto = durMin * 60000; reloj.textContent = mmss(resto);
+    $('#dur-val').textContent = etiquetaMin(otroMin); bloqueaDur(false);
+  }
+  $('#dur-menos').addEventListener('click', function(){ cambiaOtro(-5); });
+  $('#dur-mas').addEventListener('click', function(){ cambiaOtro(5); });
+  $('#dur-val').textContent = etiquetaMin(otroMin); bloqueaDur(false);
 
   /* ---------- Versión nueva: la app se recarga sola ---------- */
   /* Al volver a la app, y cada tanto si queda a la vista, pregunta al servidor por la fecha de la página.

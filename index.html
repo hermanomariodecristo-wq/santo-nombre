@@ -477,6 +477,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--hundido);border-radius:18px}
 .seg button{font:inherit;font-weight:500;font-size:16.5px;line-height:1.15;padding:8px;min-height:54px;border:0;border-radius:14px;background:transparent;color:var(--muted);cursor:pointer}
 .seg.tres{grid-template-columns:1fr 1fr 1fr}
+.aspecto{display:flex;flex-direction:column;gap:12px;margin-top:22px}
 .seg button[aria-checked="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(37,48,65,.10)}
 .seg button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(37,48,65,.10)}
 .panel{display:flex;flex-direction:column;gap:12px}
@@ -924,6 +925,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
         </a>
       </div>
 
+      <div class="aspecto" id="aspecto">
       <h3>Aspecto de la app</h3>
       <div class="seg tres" id="tema" role="radiogroup" aria-label="Aspecto de la app">
         <button type="button" role="radio" data-tema="claro" aria-checked="true">Claro</button>
@@ -931,6 +933,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
         <button type="button" role="radio" data-tema="auto" aria-checked="false">Automático</button>
       </div>
       <p class="nota chica">Oscuro es más descansado de noche. Automático sigue lo que tenga puesto el teléfono.</p>
+      </div>
     </section>
   </main>
 
@@ -2103,6 +2106,9 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     if(temaMeta) temaMeta.setAttribute('content', oscuro ? '#1f1e1c' : '#fdf3d6');
     $$('#tema button').forEach(function(b){ b.setAttribute('aria-checked', b.getAttribute('data-tema') === t ? 'true' : 'false'); });
   }
+  /* Pedido de Mario (23 dic. 2026): el bloque va al final de cada pantalla; es uno solo y se muda a la vista abierta. */
+  function mudaAspecto(v){ var s = $('#v-' + v), b = $('#aspecto'); if(s && b && b.parentNode !== s) s.appendChild(b); }
+  alMostrar.push(mudaAspecto); mudaAspecto(vistaActual);
   var temaActual = store.get('sn-tema', 'claro');
   aplicaTema(temaActual);
   $$('#tema button').forEach(function(b){

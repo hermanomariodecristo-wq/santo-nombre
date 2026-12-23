@@ -1838,25 +1838,17 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     nota.textContent = !prox.length ? 'Por ahora no hay estrenos programados.' : 'En tu hora local';
   }
   /* En Hoy, junto al último post (encima si el video es más nuevo que el post, debajo si no; ver ordenaHoy):
-     el video del canal que Mario pide destacar, y solo ese.
-     No sale solo con cada estreno: se carga a mano en ESTRENO_DESTACADO, con «hasta» si él dice hasta cuándo
-     (sin «hasta», queda hasta que se cambie). Título y fecha salen de los datos de estrenos. */
-  /* Puede ser una lista: se muestra la última cuya hora «desde» ya pasó (así un video toma el lugar del anterior
-     cuando se estrena). */
-  var ESTRENO_DESTACADO = [
-    {id:'mza4D4C8CtU', t:'Contemplar al Sin-Nombre desde el Santo Nombre · Pincelada contemplativa con Pilar de Mambré'},
-    {id:'hdQrOHZB36w', t:'Thomas Merton, el verdadero viaje · Entrevista a Fernando Beltrán', desde:'2026-12-20T20:15:00Z'}
-  ];
+     el último estreno del canal principal, solo (pedido de Mario, 23 dic. 2026: «que ese lugar tome solo
+     el último estreno del canal»). Sale de los datos de estrenos; no se carga a mano. */
   function pintaEstrenoHoy(prox, ult, ahora){
-    var a = $('#estreno-hoy'), D = ESTRENO_DESTACADO;
-    if(Array.isArray(D)) D = D.filter(function(d){ return !d.desde || ahora.getTime() >= Date.parse(d.desde); }).pop() || null;
-    var va = !!(D && D.id) && !(D.hasta && claveLocal(ahora) > D.hasta);
+    var a = $('#estreno-hoy'), D = ult.length ? {id:ult[0].v.id, t:ult[0].v.t} : null;
+    var va = !!(D && D.id);
     a.hidden = !va;
     if(!va){ tVideoHoy = NaN; ordenaHoy(); return; }
     var x = prox.concat(ult).filter(function(p){ return p.v.id === D.id; })[0];
     var t = x && !isNaN(x.t) ? x.t : NaN, eti = 'Nuevo en el canal', cuando = '';
     /* Para ordenarlo con el último post: la hora del estreno; si los datos no la traen, la de «f» o «desde». */
-    tVideoHoy = !isNaN(t) ? t : Date.parse(D.f || D.desde || ''); ordenaHoy();
+    tVideoHoy = t; ordenaHoy();
     if(!isNaN(t) && t > ahora.getTime()){
       var dl = diaLocal(t, ahora);
       eti = (dl === 'hoy' || dl === 'mañana' ? 'Estreno ' + dl : 'Próximo estreno') + ' · ' + fmtHora(t);

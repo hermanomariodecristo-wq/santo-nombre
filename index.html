@@ -7,7 +7,8 @@
 <meta name="description" content="App de la Fraternidad del Santo Nombre: oración, itinerario diario, tablón, blog y canales.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fdf3d6">
-<script>try{var t=JSON.parse(localStorage.getItem("sn-tema"));if(t==="oscuro"||t==="auto")document.documentElement.setAttribute("data-tema",t);}catch(e){}</script>
+<script>/* Sin elección guardada, la app sigue al teléfono (Mario, 23 dic. 2026). */
+try{var t=JSON.parse(localStorage.getItem("sn-tema"));if(t!=="claro"&&t!=="oscuro")t="auto";if(t!=="claro")document.documentElement.setAttribute("data-tema",t);}catch(e){document.documentElement.setAttribute("data-tema","auto");}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -928,9 +929,9 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       <div class="aspecto" id="aspecto">
       <h3>Aspecto de la app</h3>
       <div class="seg tres" id="tema" role="radiogroup" aria-label="Aspecto de la app">
-        <button type="button" role="radio" data-tema="claro" aria-checked="true">Claro</button>
+        <button type="button" role="radio" data-tema="claro" aria-checked="false">Claro</button>
         <button type="button" role="radio" data-tema="oscuro" aria-checked="false">Oscuro</button>
-        <button type="button" role="radio" data-tema="auto" aria-checked="false">Automático</button>
+        <button type="button" role="radio" data-tema="auto" aria-checked="true">Automático</button>
       </div>
       <p class="nota chica">Oscuro es más descansado de noche. Automático sigue lo que tenga puesto el teléfono.</p>
       </div>
@@ -2109,7 +2110,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   /* Pedido de Mario (23 dic. 2026): el bloque va al final de cada pantalla; es uno solo y se muda a la vista abierta. */
   function mudaAspecto(v){ var s = $('#v-' + v), b = $('#aspecto'); if(s && b && b.parentNode !== s) s.appendChild(b); }
   alMostrar.push(mudaAspecto); mudaAspecto(vistaActual);
-  var temaActual = store.get('sn-tema', 'claro');
+  var temaActual = store.get('sn-tema', 'auto');
   aplicaTema(temaActual);
   $$('#tema button').forEach(function(b){
     b.addEventListener('click', function(){ temaActual = b.getAttribute('data-tema'); store.set('sn-tema', temaActual); aplicaTema(temaActual); });

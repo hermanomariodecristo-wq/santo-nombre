@@ -257,6 +257,85 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .navidad.llena .nv-velo{opacity:0}
 }
 
+/* ---------- Escena «estrella y gruta» (segunda versión, 24 dic.) ----------
+   Noche estrellada sobre las colinas de Belén. Se enciende la estrella, una chispa baja del cielo a la gruta
+   («tu Palabra omnipotente se lanzó desde el cielo») y la gruta se llena de luz, que al final lo cubre todo.
+   Medidas en --u (un 400avo del ancho); la estrella cuelga del 19 % del alto y la tierra va pegada abajo.
+   --nv-te es el segundo en que se enciende la estrella y --nv-tc el segundo en que cae la chispa. */
+.navidad{
+  --nv-w:100vw;--nv-h:100vh;--nv-te:3.9s;--nv-tc:5.2s;
+  --u:calc(min(var(--nv-w),var(--nv-h)*.56)/400);
+  --nv-ey:calc(var(--nv-h)*.19);                               /* altura de la estrella */
+  --nv-cae:calc(var(--nv-h)*.81 - var(--u)*108);               /* de la estrella al pesebre */
+}
+@supports (height:100dvh){.navidad{--nv-h:100dvh}}
+.nv-escena{display:none;position:absolute;inset:0}
+.navidad.escena{background:linear-gradient(180deg,#04070f 0%,#091124 42%,#101c38 72%,#1b2c50 100%)}
+.navidad.escena .nv-escena{display:block}
+.navidad.escena .nv-foco{display:none}
+.navidad.escena .nv-frase{top:max(33%,calc(var(--nv-ey) + var(--u)*128))}
+.navidad.escena.larga .nv-frase b{font-size:clamp(21px,6.2vw,30px)}
+.navidad.escena .nv-velo,.navidad.escena .nv-velo::after{--nv-y:calc(100% - var(--u)*108)}
+.nv-cielo{position:absolute;inset:-6% -6% 0 -6%;opacity:0;transform-origin:50% -30%;
+  animation:nv-aparece 2.6s ease .15s forwards,nv-gira 16s linear .15s forwards}
+.nv-est{position:absolute;left:0;top:0;width:100%;height:76%;overflow:visible}
+.nv-est1{animation:nv-titila 3.7s ease-in-out infinite}
+.nv-est2{animation:nv-titila 5.3s ease-in-out -2s infinite}
+.nv-est3{animation:nv-titila 4.5s ease-in-out -3.1s infinite}
+.nv-astro{
+  position:absolute;left:calc(50% - calc(var(--u)*100));top:calc(var(--nv-ey) - calc(var(--u)*130));width:calc(var(--u)*200);height:calc(var(--u)*260);
+  opacity:0;transform:scale(.05);transform-origin:50% 50%;
+  animation:nv-astro 1.9s cubic-bezier(.2,.75,.25,1) var(--nv-te) forwards,nv-astro-late 3.6s ease-in-out calc(var(--nv-te) + 1.9s) infinite;
+}
+.nv-chispa{
+  position:absolute;left:calc(50% - calc(var(--u)*3.5));top:calc(var(--nv-ey) - calc(var(--u)*3.5));width:calc(var(--u)*7);height:calc(var(--u)*7);border-radius:50%;
+  background:#fffdf2;box-shadow:0 0 calc(var(--u)*9) calc(var(--u)*3.5) rgba(255,228,150,.85);opacity:0;
+  animation:nv-cae .95s cubic-bezier(.55,.05,.9,.55) var(--nv-tc) forwards;
+}
+.nv-chispa::before{
+  content:"";position:absolute;left:calc(50% - calc(var(--u)*1.2));bottom:60%;width:calc(var(--u)*2.4);height:calc(var(--u)*86);border-radius:calc(var(--u)*2);
+  background:linear-gradient(to top,rgba(255,240,196,.9),rgba(255,236,180,0));
+}
+.nv-haz{
+  position:absolute;left:calc(50% - calc(var(--u)*22));top:var(--nv-ey);width:calc(var(--u)*44);height:var(--nv-cae);
+  background:linear-gradient(to bottom,rgba(255,240,200,.02) 0%,rgba(255,236,180,.15) 22%,rgba(255,226,150,.1) 100%);
+  clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);opacity:0;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 42%,#000 58%,transparent 100%);
+          mask-image:linear-gradient(to right,transparent 0,#000 42%,#000 58%,transparent 100%);
+  animation:nv-aparece 1.8s ease calc(var(--nv-tc) + .9s) forwards;
+}
+.nv-tierra{position:absolute;left:calc(50% - calc(var(--u)*200));bottom:0;width:calc(var(--u)*400);height:calc(var(--u)*240);overflow:visible}
+.nv-gruta{position:absolute;left:50%;bottom:calc(var(--u)*108);width:0;height:0;transition:transform 1.7s cubic-bezier(.55,0,.8,.45)}
+.nv-gruta-luz{
+  position:absolute;left:calc(50% - calc(var(--u)*60));bottom:calc(var(--u)*80);width:calc(var(--u)*120);height:calc(var(--u)*100);opacity:0;
+  animation:nv-aparece 1.3s ease calc(var(--nv-tc) + .88s) forwards;
+}
+.nv-gruta-halo{
+  position:absolute;left:calc(var(--u)*-230);top:calc(var(--u)*-236);width:calc(var(--u)*460);height:calc(var(--u)*460);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,222,142,.6) 0%,rgba(255,212,130,.3) 16%,rgba(250,200,118,.11) 40%,rgba(250,200,118,0) 68%);
+  opacity:0;transform:scale(.25);
+  animation:nv-halo 2.8s cubic-bezier(.2,.7,.3,1) calc(var(--nv-tc) + .9s) forwards,nv-halo-respira 4.4s ease-in-out calc(var(--nv-tc) + 3.7s) infinite;
+}
+.nv-gruta-suelo{
+  position:absolute;left:calc(var(--u)*-110);top:calc(var(--u)*3);width:calc(var(--u)*220);height:calc(var(--u)*30);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,224,150,.55),rgba(255,214,130,.18) 55%,rgba(255,214,130,0));
+  opacity:0;animation:nv-aparece 2s ease calc(var(--nv-tc) + 1s) forwards;
+}
+.navidad.escena.llena .nv-gruta{transform:scale(5)}
+.navidad.escena.llena.rapido .nv-gruta{transition-duration:.7s}
+@keyframes nv-gira{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@keyframes nv-titila{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes nv-astro{0%{opacity:0;transform:scale(.05) rotate(-18deg)}30%{opacity:1}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes nv-astro-late{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes nv-cae{0%{opacity:0;transform:translateY(0)}10%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translateY(var(--nv-cae))}}
+@media (max-height:560px){.navidad.escena .nv-astro,.navidad.escena .nv-haz,.navidad.escena .nv-chispa{display:none}.navidad.escena .nv-frase{top:9%}.navidad.escena .nv-frase b{font-size:22px}.navidad.escena.larga .nv-frase b{font-size:19px}}
+@media (prefers-reduced-motion: reduce){
+  .nv-cielo,.nv-est,.nv-astro,.nv-haz,.nv-gruta-luz,.nv-gruta-halo,.nv-gruta-suelo{animation:none;opacity:1;transform:none}
+  .nv-chispa{display:none}
+  .nv-gruta{transition:none}
+  .navidad.escena.llena .nv-gruta{transform:none}
+}
+
 
 /* Virgen de Vladimir: abre «Próximas oraciones» en Hoy. Redonda, con el aro de oro de la bienvenida,
    que aquí gira despacio alrededor. */
@@ -739,6 +818,66 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   <p class="bv-frat">Fraternidad del Santo Nombre</p>
 </div>
 <div class="navidad" id="navidad" role="dialog" aria-label="Navidad" hidden>
+  <div class="nv-escena" aria-hidden="true">
+    <div class="nv-cielo">
+    <svg class="nv-est nv-est1" viewBox="0 0 400 620" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><circle cx="307.1" cy="55.6" r="1.4" fill="#fff3d6" opacity="0.53"/><circle cx="236.2" cy="474.8" r="0.45" fill="#ffffff" opacity="0.93"/><circle cx="283.7" cy="443.0" r="1.4" fill="#fff3d6" opacity="0.5"/><circle cx="89.1" cy="20.5" r="1.15" fill="#fff3d6" opacity="0.83"/><circle cx="170.5" cy="444.2" r="0.7" fill="#ffffff" opacity="0.62"/><circle cx="30.3" cy="568.2" r="0.5" fill="#ffffff" opacity="0.35"/><circle cx="110.5" cy="361.5" r="1.15" fill="#ffffff" opacity="0.76"/><circle cx="-33.2" cy="65.8" r="0.5" fill="#dfe8ff" opacity="0.38"/><circle cx="415.4" cy="354.4" r="0.55" fill="#ffffff" opacity="0.7"/><circle cx="151.6" cy="121.2" r="0.55" fill="#ffffff" opacity="0.38"/><circle cx="337.0" cy="320.4" r="0.55" fill="#ffffff" opacity="0.75"/><circle cx="198.8" cy="483.8" r="0.95" fill="#ffffff" opacity="0.52"/><circle cx="-37.6" cy="57.7" r="1.15" fill="#fff3d6" opacity="0.74"/><circle cx="-11.0" cy="220.9" r="0.55" fill="#ffffff" opacity="0.74"/><circle cx="-9.8" cy="255.2" r="0.7" fill="#ffffff" opacity="0.6"/><circle cx="381.6" cy="174.5" r="0.8" fill="#ffffff" opacity="0.52"/><circle cx="16.8" cy="77.9" r="0.8" fill="#dfe8ff" opacity="0.71"/><circle cx="48.1" cy="17.6" r="1.4" fill="#fff3d6" opacity="0.76"/><circle cx="363.0" cy="342.8" r="1.4" fill="#dfe8ff" opacity="0.84"/><circle cx="286.0" cy="534.5" r="0.95" fill="#dfe8ff" opacity="0.77"/><circle cx="349.5" cy="556.2" r="0.7" fill="#fff3d6" opacity="0.46"/><circle cx="423.3" cy="65.1" r="0.55" fill="#dfe8ff" opacity="0.79"/><circle cx="391.5" cy="183.1" r="0.7" fill="#fff3d6" opacity="0.56"/><circle cx="349.8" cy="559.3" r="1.4" fill="#ffffff" opacity="0.45"/><circle cx="136.6" cy="134.0" r="0.55" fill="#ffffff" opacity="0.71"/><circle cx="18.1" cy="321.7" r="1.15" fill="#dfe8ff" opacity="0.9"/><circle cx="324.2" cy="217.1" r="0.95" fill="#fff3d6" opacity="0.48"/><circle cx="116.8" cy="483.5" r="1.15" fill="#dfe8ff" opacity="0.66"/><circle cx="59.1" cy="417.3" r="0.5" fill="#ffffff" opacity="0.69"/><circle cx="251.2" cy="158.3" r="0.8" fill="#ffffff" opacity="0.85"/><circle cx="112.6" cy="210.6" r="0.55" fill="#ffffff" opacity="0.4"/></svg>
+    <svg class="nv-est nv-est2" viewBox="0 0 400 620" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><circle cx="372.8" cy="63.6" r="0.6" fill="#fff3d6" opacity="0.89"/><circle cx="352.0" cy="278.8" r="1.15" fill="#ffffff" opacity="0.76"/><circle cx="27.6" cy="399.8" r="0.7" fill="#dfe8ff" opacity="0.36"/><circle cx="203.1" cy="465.1" r="1.15" fill="#dfe8ff" opacity="0.59"/><circle cx="281.5" cy="190.7" r="1.4" fill="#fff3d6" opacity="0.77"/><circle cx="132.8" cy="123.9" r="1.15" fill="#fff3d6" opacity="0.63"/><circle cx="424.3" cy="522.3" r="1.15" fill="#dfe8ff" opacity="0.91"/><circle cx="252.9" cy="123.3" r="0.5" fill="#dfe8ff" opacity="0.72"/><circle cx="25.0" cy="485.1" r="0.7" fill="#fff3d6" opacity="0.65"/><circle cx="270.2" cy="579.4" r="0.45" fill="#fff3d6" opacity="0.37"/><circle cx="221.6" cy="516.8" r="0.55" fill="#dfe8ff" opacity="0.93"/><circle cx="101.5" cy="166.2" r="1.4" fill="#dfe8ff" opacity="0.43"/><circle cx="-12.5" cy="145.8" r="0.7" fill="#dfe8ff" opacity="0.42"/><circle cx="284.4" cy="74.1" r="0.8" fill="#dfe8ff" opacity="0.87"/><circle cx="102.5" cy="258.3" r="0.45" fill="#dfe8ff" opacity="0.68"/><circle cx="386.8" cy="487.7" r="0.6" fill="#dfe8ff" opacity="0.36"/><circle cx="416.5" cy="144.2" r="0.7" fill="#ffffff" opacity="0.56"/><circle cx="33.8" cy="554.2" r="0.8" fill="#fff3d6" opacity="0.84"/><circle cx="315.0" cy="619.3" r="0.45" fill="#dfe8ff" opacity="0.67"/><circle cx="20.7" cy="610.7" r="1.15" fill="#ffffff" opacity="0.41"/><circle cx="-0.4" cy="483.0" r="0.5" fill="#dfe8ff" opacity="0.84"/><circle cx="119.3" cy="88.9" r="0.5" fill="#fff3d6" opacity="0.51"/><circle cx="328.2" cy="306.7" r="1.4" fill="#fff3d6" opacity="0.66"/><circle cx="237.9" cy="379.3" r="1.15" fill="#fff3d6" opacity="0.86"/><circle cx="11.9" cy="167.9" r="0.95" fill="#ffffff" opacity="0.38"/><circle cx="268.9" cy="82.6" r="1.15" fill="#dfe8ff" opacity="0.84"/><circle cx="239.2" cy="505.3" r="0.5" fill="#dfe8ff" opacity="0.79"/><circle cx="324.5" cy="597.7" r="1.4" fill="#fff3d6" opacity="0.66"/><circle cx="206.6" cy="490.8" r="0.7" fill="#fff3d6" opacity="0.82"/></svg>
+    <svg class="nv-est nv-est3" viewBox="0 0 400 620" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><circle cx="336.0" cy="339.6" r="1.15" fill="#fff3d6" opacity="0.8"/><circle cx="150.7" cy="215.5" r="0.8" fill="#ffffff" opacity="0.83"/><circle cx="365.3" cy="349.7" r="1.4" fill="#ffffff" opacity="0.66"/><circle cx="384.5" cy="526.8" r="0.5" fill="#fff3d6" opacity="0.73"/><circle cx="347.8" cy="345.9" r="0.7" fill="#ffffff" opacity="0.54"/><circle cx="393.6" cy="229.5" r="0.6" fill="#fff3d6" opacity="0.8"/><circle cx="117.3" cy="188.3" r="0.8" fill="#fff3d6" opacity="0.9"/><circle cx="301.3" cy="544.2" r="0.55" fill="#ffffff" opacity="0.74"/><circle cx="-2.2" cy="189.0" r="0.8" fill="#fff3d6" opacity="0.45"/><circle cx="342.4" cy="494.0" r="0.5" fill="#ffffff" opacity="0.86"/><circle cx="366.3" cy="218.1" r="1.4" fill="#dfe8ff" opacity="0.48"/><circle cx="361.9" cy="180.4" r="0.8" fill="#dfe8ff" opacity="0.45"/><circle cx="111.2" cy="282.7" r="0.45" fill="#dfe8ff" opacity="0.9"/><circle cx="146.7" cy="587.2" r="0.8" fill="#fff3d6" opacity="0.38"/><circle cx="54.8" cy="34.8" r="0.5" fill="#ffffff" opacity="0.45"/><circle cx="144.4" cy="148.4" r="0.95" fill="#ffffff" opacity="0.75"/><circle cx="219.8" cy="259.1" r="0.55" fill="#ffffff" opacity="0.92"/><circle cx="275.8" cy="7.1" r="0.6" fill="#ffffff" opacity="0.63"/><circle cx="234.9" cy="592.4" r="0.95" fill="#ffffff" opacity="0.67"/><circle cx="385.9" cy="319.3" r="0.45" fill="#ffffff" opacity="0.86"/><circle cx="143.0" cy="382.5" r="0.8" fill="#fff3d6" opacity="0.63"/><circle cx="110.6" cy="121.8" r="1.15" fill="#dfe8ff" opacity="0.48"/><circle cx="88.5" cy="518.1" r="0.8" fill="#fff3d6" opacity="0.51"/><circle cx="129.0" cy="204.9" r="0.95" fill="#ffffff" opacity="0.78"/><circle cx="122.6" cy="23.2" r="0.6" fill="#dfe8ff" opacity="0.73"/><circle cx="-34.5" cy="59.3" r="0.8" fill="#fff3d6" opacity="0.93"/><circle cx="434.4" cy="564.5" r="0.8" fill="#dfe8ff" opacity="0.56"/><circle cx="430.9" cy="382.2" r="1.4" fill="#fff3d6" opacity="0.71"/><circle cx="262.7" cy="573.8" r="0.6" fill="#ffffff" opacity="0.37"/><circle cx="25.6" cy="420.7" r="0.8" fill="#fff3d6" opacity="0.95"/></svg>
+    </div>
+    <svg class="nv-astro" viewBox="-100 -130 200 260" aria-hidden="true">
+      <defs>
+        <radialGradient id="nv-a-halo"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".5"/><stop offset=".35" stop-color="#ffdf9a" stop-opacity=".16"/><stop offset="1" stop-color="#ffdf9a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="nv-a-nucleo"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#fff6d6"/><stop offset=".6" stop-color="#ffdc8c" stop-opacity=".55"/><stop offset="1" stop-color="#ffdc8c" stop-opacity="0"/></radialGradient>
+        <linearGradient id="nv-a-v" x1="0" y1="-118" x2="0" y2="112" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".513" stop-color="#fffaf0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="nv-a-h" x1="-64" y1="0" x2="64" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fffaf0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="nv-a-d" x1="-30" y1="0" x2="30" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#ffefc4" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      </defs>
+      <circle r="78" fill="url(#nv-a-halo)"/>
+      <polygon points="0,-118 2.3,0 0,112 -2.3,0" fill="url(#nv-a-v)"/>
+      <polygon points="-64,0 0,-1.9 64,0 0,1.9" fill="url(#nv-a-h)"/>
+      <g class="nv-astro-d"><polygon points="-30,0 0,-1.2 30,0 0,1.2" fill="url(#nv-a-d)" transform="rotate(45)"/><polygon points="-30,0 0,-1.2 30,0 0,1.2" fill="url(#nv-a-d)" transform="rotate(-45)"/></g>
+      <circle r="17" fill="url(#nv-a-nucleo)"/>
+    </svg>
+    <svg class="nv-tierra" viewBox="0 640 400 240" overflow="visible" aria-hidden="true">
+      <defs>
+        <radialGradient id="nv-horiz" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#3b5488" stop-opacity=".42"/><stop offset=".55" stop-color="#2a3d68" stop-opacity=".16"/><stop offset="1" stop-color="#2a3d68" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="200" cy="690" rx="520" ry="130" fill="url(#nv-horiz)"/>
+      <path d="M-1600,880 L-1600,684 L-400,684 C-320,670 -250,662 -170,672 C-90,682 -40,676 0,690 C50,675 100,668 160,676 C230,686 280,660 340,664 C400,668 440,690 520,680 C620,668 700,676 800,686 L2000,686 L2000,880 Z" fill="#121d36"/>
+      <g fill="#0c1529">
+        <rect x="70" y="691" width="10" height="14"/><rect x="82" y="686" width="13" height="18"/><circle cx="88.5" cy="686" r="5.2"/>
+        <rect x="97" y="693" width="9" height="12"/><rect x="108" y="689" width="12" height="16"/><rect x="122" y="695" width="8" height="10"/>
+        <path d="M-1600,880 L-1600,712 L-400,712 C-300,700 -200,722 -100,708 C-60,702 -30,712 0,720 C40,700 90,690 140,705 C200,722 260,700 320,690 C360,684 385,692 400,700 C470,716 560,690 640,700 C700,708 760,700 800,706 L2000,706 L2000,880 Z"/>
+      </g>
+      <g fill="#e9b962" opacity=".5"><rect x="73" y="696" width="1.6" height="2.2"/><rect x="87" y="692" width="1.6" height="2.2"/><rect x="112" y="694" width="1.6" height="2.2"/></g>
+      <path d="M-1600,880 L-1600,790 L-400,790 C-250,772 -120,790 0,760 C60,745 110,700 200,690 C290,700 340,745 400,765 C520,792 650,770 800,788 L2000,788 L2000,880 Z" fill="#070c18"/>
+      <path d="M160,782 C157,760 163,738 181,727 C192,720 207,717 219,723 C236,731 243,752 241,782 Z" fill="#02040a"/>
+    </svg>
+    <div class="nv-haz"></div>
+    <div class="nv-chispa"></div>
+    <div class="nv-gruta">
+      <div class="nv-gruta-halo"></div>
+      <div class="nv-gruta-suelo"></div>
+    </div>
+    <svg class="nv-gruta-luz" viewBox="140 700 120 100" aria-hidden="true">
+        <defs>
+          <radialGradient id="nv-dentro" cx="200" cy="773" r="68" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#fffdf2"/><stop offset=".16" stop-color="#ffeeb9"/><stop offset=".42" stop-color="#f0bd59"/><stop offset=".75" stop-color="#a56d20"/><stop offset="1" stop-color="#4a2f0c"/>
+          </radialGradient>
+          <radialGradient id="nv-nino" cx="200" cy="767" r="15" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#fff6d8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <path d="M160,782 C157,760 163,738 181,727 C192,720 207,717 219,723 C236,731 243,752 241,782 Z" fill="url(#nv-dentro)"/>
+        <path d="M187.5,770 h25 l-3.4,8 h-18.2 Z" fill="#6a4614"/>
+        <path d="M191.5,777 l-3.6,5 M208.5,777 l3.6,5 M195,777.5 l10,4.5 M205,777.5 l-10,4.5" stroke="#6a4614" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <circle cx="200" cy="767" r="15" fill="url(#nv-nino)"/>
+        <ellipse cx="201.4" cy="768" rx="7.4" ry="2.9" fill="#fffef6"/>
+        <circle cx="192.6" cy="767.2" r="2.7" fill="#fffef6"/>
+      </svg>
+  </div>
   <div class="nv-foco"><div class="nv-halo"></div><div class="nv-luz"></div></div>
   <p class="nv-frase"><b><i id="nv-p1"></i><i id="nv-p2"></i></b><span id="nv-cita"></span></p>
   <p class="nv-toca"><span>Toca para entrar</span></p>
@@ -746,36 +885,46 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 </div>
 <script>
 /* Luz de Navidad: solo el 24 y el 25 de diciembre de 2026 (fecha del teléfono), la primera vez que se abre la app
-   cada día. Pasado el 25 no sale más. Mientras dura, la barra de arriba del teléfono va en azul noche.
+   cada día. Pasado el 25 no sale más. Mientras dura, la barra de arriba del teléfono va del color de la noche.
    Las frases van con lo que Hoy muestra ese día (Mario, 24 dic.): el 24, «El silencio de la Nochebuena», primero
-   el silencio y la noche y, al encenderse la luz, la Palabra que viene; el 25, «El tercer nacimiento».
+   el silencio y la noche y después la Palabra que viene; el 25, «El tercer nacimiento».
    Texto literal de El Libro del Pueblo de Dios, la Biblia que usa la Fraternidad (regla de Mario).
-   p1 y p2 son las dos partes de la frase; tl, t1, t2, t3 y th, los segundos en que aparecen la luz, cada parte,
-   la cita y «Toca para entrar»; fin, el milisegundo en que la luz empieza a llenar la pantalla. */
+   ESCENA elige la animación: true, la estrella y la gruta; false, la luz sola de la primera versión.
+   p1 y p2 son las dos partes de la frase. En «luz» y «esc» van los segundos en que aparece cada cosa (tl la luz,
+   te la estrella, tc la chispa que baja, t1 y t2 las partes de la frase, t3 la cita, th «Toca para entrar») y
+   fin, el milisegundo en que la luz empieza a llenar la pantalla. */
 (function(){
+  var ESCENA = true;
   var FRASES = {
     24: {p1:'Cuando un silencio apacible envolvía todas las cosas, y la noche había llegado a la mitad de su rápida carrera,',
          p2:'tu Palabra omnipotente se lanzó desde el cielo, desde el trono real',
-         cita:'Sabiduría 18, 14-15', larga:true, tl:3.9, t1:.7, t2:5.1, t3:6.2, th:7.4, fin:10800},
+         cita:'Sabiduría 18, 14-15', larga:true,
+         luz:{tl:3.9, t1:.7, t2:5.1, t3:6.2, th:7.4, fin:10800},
+         esc:{te:3.6, tc:5.3, t1:.9, t2:5.1, t3:6.5, th:8, fin:11800}},
     25: {p1:'Un niño nos ha nacido,', p2:'un hijo nos ha sido dado',
-         cita:'Isaías 9, 5', larga:false, tl:.8, t1:2.3, t2:3.5, t3:4.5, th:5, fin:7600}
+         cita:'Isaías 9, 5', larga:false,
+         luz:{tl:.8, t1:2.3, t2:3.5, t3:4.5, th:5, fin:7600},
+         esc:{te:.6, tc:2, t1:3.1, t2:4.3, t3:5.3, th:6.2, fin:9000}}
   };
   var n = document.getElementById('navidad'), d = new Date();
   var f = d.getFullYear() === 2026 && d.getMonth() === 11 ? FRASES[d.getDate()] : null;
-  var clave = '2026-12-' + d.getDate(), vista = false;
+  /* La «e» hace que quien ya vio la luz sola vea una vez la escena nueva. */
+  var clave = '2026-12-' + d.getDate() + (ESCENA ? '-e' : ''), vista = false;
   try{ vista = JSON.parse(localStorage.getItem('sn-navidad')) === clave; }catch(e){}
   if(!f || vista){ n.remove(); return; }
   try{ localStorage.setItem('sn-navidad', JSON.stringify(clave)); }catch(e){}
+  var t = ESCENA ? f.esc : f.luz, k;
   document.getElementById('nv-p1').textContent = f.p1;
   document.getElementById('nv-p2').textContent = f.p2;
   document.getElementById('nv-cita').textContent = f.cita;
-  ['tl','t1','t2','t3','th'].forEach(function(k){ n.style.setProperty('--nv-' + k, f[k] + 's'); });
+  for(k in t) if(k !== 'fin') n.style.setProperty('--nv-' + k, t[k] + 's');
   if(f.larga) n.classList.add('larga');
+  if(ESCENA) n.classList.add('escena');
   n.hidden = false;
   window.snNavidad = true;        /* la bienvenida no sale en esta apertura */
   window.snNavidadNoche = true;   /* el color de la barra del teléfono lo lleva la luz hasta que termina */
   var meta = document.querySelector('meta[name="theme-color"]');
-  if(meta) meta.setAttribute('content', '#0e1526');
+  if(meta) meta.setAttribute('content', ESCENA ? '#050912' : '#0e1526');
   var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var espera = null, hecho = false;
   function cierra(rapido){
@@ -792,7 +941,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     }, llena);
     setTimeout(function(){ n.remove(); }, llena + 950);
   }
-  espera = setTimeout(function(){ cierra(false); }, f.fin);
+  espera = setTimeout(function(){ cierra(false); }, t.fin);
   n.addEventListener('click', function(){ cierra(true); });
 })();
 </script>

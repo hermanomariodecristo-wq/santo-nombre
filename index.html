@@ -176,6 +176,88 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes bv-gira{to{transform:rotate(360deg)}}
 @keyframes bv-sale{to{opacity:0;visibility:hidden}}
 
+/* Navidad 2026 (pedido de Mario, 24 dic.): al abrir la app el 24 y el 25, una vez por día, la pantalla queda en
+   azul noche y en silencio, se enciende una luz pequeña, como la lámpara de la gruta, con la frase del día, y la
+   luz llena la pantalla para abrir Hoy. Se puede tocar para pasar. Reemplaza la bienvenida en esa apertura.
+   Los tiempos (--nv-tl la luz, --nv-t1 y --nv-t2 las dos partes de la frase, --nv-t3 la cita) los pone el script. */
+.navidad{
+  position:fixed;inset:0;z-index:60;overflow:hidden;cursor:pointer;
+  --nv-y:38%;--nv-oro:1;--nv-claro:1;--nv-dura:1850;
+  --nv-tl:.8s;--nv-t1:2.3s;--nv-t2:3.5s;--nv-t3:4.5s;--nv-th:5s;
+  background:radial-gradient(120% 85% at 50% var(--nv-y),#172238 0%,#0d1424 48%,#070b14 100%);
+  transition:opacity .9s ease;
+}
+/* Con el fondo oscuro la luz no llega al blanco: crece en oro, a media fuerza, y se abre la app. */
+:root[data-tema="oscuro"] .navidad{--nv-oro:.5;--nv-claro:0;--nv-dura:1400}
+@media (prefers-color-scheme:dark){:root[data-tema="auto"] .navidad{--nv-oro:.5;--nv-claro:0;--nv-dura:1400}}
+.nv-foco{position:absolute;left:50%;top:var(--nv-y);width:0;height:0;transition:transform 1.7s cubic-bezier(.55,0,.8,.45)}
+.nv-halo,.nv-luz{position:absolute;left:0;top:0;border-radius:50%}
+.nv-halo{
+  width:400px;height:400px;margin:-200px 0 0 -200px;
+  background:radial-gradient(circle,rgba(244,204,118,.26) 0%,rgba(244,204,118,.12) 26%,rgba(244,204,118,.04) 50%,rgba(244,204,118,0) 70%);
+  opacity:0;transform:scale(.45);
+  animation:nv-halo 3.6s ease-out calc(var(--nv-tl) + .3s) forwards,nv-halo-respira 4.4s ease-in-out calc(var(--nv-tl) + 3.9s) infinite;
+}
+.nv-luz{
+  width:132px;height:132px;margin:-66px 0 0 -66px;
+  background:radial-gradient(circle,#fffdf4 0%,#fff4d2 7%,rgba(251,220,140,.9) 13%,rgba(245,202,108,.46) 24%,rgba(243,198,102,.18) 40%,rgba(243,198,102,.06) 56%,rgba(243,198,102,0) 70%);
+  opacity:0;transform:scale(.04);
+  animation:nv-enciende 3s cubic-bezier(.22,.61,.3,1) var(--nv-tl) forwards,nv-respira 4.4s ease-in-out calc(var(--nv-tl) + 3s) infinite;
+}
+.nv-frase{
+  position:absolute;left:0;right:0;top:calc(var(--nv-y) + 84px);margin:0 auto;padding:0 26px;max-width:560px;
+  text-align:center;color:#f2e8cc;transition:opacity .5s ease;
+}
+.nv-frase b{display:block;font-family:var(--display);font-weight:500;font-size:clamp(28px,8.4vw,38px);line-height:1.15;letter-spacing:.005em}
+.navidad.larga .nv-frase b{font-size:clamp(24px,7.1vw,33px);line-height:1.18}
+/* La frase va en dos partes, cada una en su bloque, para que la primera quede centrada mientras espera a la otra. */
+.nv-frase i{display:block;font-style:normal;text-wrap:balance;opacity:0;animation:nv-aparece 1.7s ease var(--nv-t1) forwards}
+.nv-frase i + i{animation-delay:var(--nv-t2)}
+.nv-frase span{display:block;margin-top:16px;font-size:14px;letter-spacing:.12em;color:#cfae5e;opacity:0;animation:nv-aparece 1.5s ease var(--nv-t3) forwards}
+.nv-toca{
+  position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom,0px));margin:0;text-align:center;
+  font-size:13px;letter-spacing:.14em;color:rgba(242,232,204,.42);transition:opacity .4s ease;
+}
+.nv-toca span{opacity:0;animation:nv-aparece 1.6s ease var(--nv-th) forwards}
+/* La luz llena la pantalla en dos tiempos, primero oro y después claridad, para no pasar por un gris. */
+.nv-velo{
+  position:absolute;inset:0;opacity:0;transition:opacity 1.05s cubic-bezier(.4,0,.7,.6) .25s;
+  background:radial-gradient(circle at 50% var(--nv-y),#f8dc96 0%,#e6bb62 40%,#cb9c42 100%);
+}
+.nv-velo::after{
+  content:"";position:absolute;inset:0;opacity:0;transition:opacity .85s ease .95s;
+  background:radial-gradient(circle at 50% var(--nv-y),#fffaf0 0%,#fdf3d6 50%);
+}
+.navidad.llena .nv-foco{transform:scale(4.6)}
+.navidad.llena .nv-velo{opacity:var(--nv-oro)}
+.navidad.llena .nv-velo::after{opacity:var(--nv-claro)}
+.navidad.llena .nv-frase,.navidad.llena .nv-toca{opacity:0}
+.navidad.llena.rapido .nv-foco{transition-duration:.7s}
+.navidad.llena.rapido .nv-velo{transition:opacity .45s ease}
+.navidad.llena.rapido .nv-velo::after{transition:opacity .4s ease .25s}
+.navidad.fuera{opacity:0}
+@keyframes nv-enciende{0%{opacity:0;transform:scale(.04)}16%{opacity:1;transform:scale(.11)}100%{opacity:1;transform:scale(1)}}
+@keyframes nv-respira{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes nv-halo{to{opacity:1;transform:scale(1)}}
+@keyframes nv-halo-respira{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.8;transform:scale(1.06)}}
+@keyframes nv-aparece{to{opacity:1}}
+@media (max-height:700px){.navidad{--nv-y:32%}}
+@media (max-height:560px){
+  .navidad{--nv-y:25%}
+  .nv-frase{top:calc(var(--nv-y) + 58px)}
+  .nv-frase b,.navidad.larga .nv-frase b{font-size:21px}
+  .nv-frase span{margin-top:8px}
+  .nv-toca{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .nv-luz,.nv-halo{animation:none;opacity:1;transform:none}
+  .nv-frase i,.nv-frase span,.nv-toca span{animation:none;opacity:1}
+  .nv-foco,.nv-velo,.nv-velo::after{transition:none}
+  .navidad.llena .nv-foco{transform:none}
+  .navidad.llena .nv-velo{opacity:0}
+}
+
+
 /* Virgen de Vladimir: abre «Próximas oraciones» en Hoy. Redonda, con el aro de oro de la bienvenida,
    que aquí gira despacio alrededor. */
 .virgen{position:relative;width:116px;height:116px;margin:24px auto 0}
@@ -656,12 +738,71 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   <p class="bv-texto"><span>Bienvenido al camino del</span><b>Santo Nombre de Jesús</b></p>
   <p class="bv-frat">Fraternidad del Santo Nombre</p>
 </div>
+<div class="navidad" id="navidad" role="dialog" aria-label="Navidad" hidden>
+  <div class="nv-foco"><div class="nv-halo"></div><div class="nv-luz"></div></div>
+  <p class="nv-frase"><b><i id="nv-p1"></i><i id="nv-p2"></i></b><span id="nv-cita"></span></p>
+  <p class="nv-toca"><span>Toca para entrar</span></p>
+  <div class="nv-velo"></div>
+</div>
 <script>
-/* La bienvenida sale una vez cada vez que se abre la app, no al recargar ni al cambiar de pestaña. */
+/* Luz de Navidad: solo el 24 y el 25 de diciembre de 2026 (fecha del teléfono), la primera vez que se abre la app
+   cada día. Pasado el 25 no sale más. Mientras dura, la barra de arriba del teléfono va en azul noche.
+   Las frases van con lo que Hoy muestra ese día (Mario, 24 dic.): el 24, «El silencio de la Nochebuena», primero
+   el silencio y la noche y, al encenderse la luz, la Palabra que viene; el 25, «El tercer nacimiento».
+   Texto literal de la Biblia de la Conferencia Episcopal Española.
+   p1 y p2 son las dos partes de la frase; tl, t1, t2, t3 y th, los segundos en que aparecen la luz, cada parte,
+   la cita y «Toca para entrar»; fin, el milisegundo en que la luz empieza a llenar la pantalla. */
+(function(){
+  var FRASES = {
+    24: {p1:'Cuando un silencio apacible lo envolvía todo y la noche llegaba a la mitad de su carrera,',
+         p2:'tu palabra omnipotente se lanzó desde el cielo, desde el trono real',
+         cita:'Sabiduría 18, 14-15', larga:true, tl:3.6, t1:.7, t2:4.8, t3:5.9, th:7, fin:10200},
+    25: {p1:'Un niño nos ha nacido,', p2:'un hijo se nos ha dado',
+         cita:'Isaías 9, 5', larga:false, tl:.8, t1:2.3, t2:3.5, t3:4.5, th:5, fin:7600}
+  };
+  var n = document.getElementById('navidad'), d = new Date();
+  var f = d.getFullYear() === 2026 && d.getMonth() === 11 ? FRASES[d.getDate()] : null;
+  var clave = '2026-12-' + d.getDate(), vista = false;
+  try{ vista = JSON.parse(localStorage.getItem('sn-navidad')) === clave; }catch(e){}
+  if(!f || vista){ n.remove(); return; }
+  try{ localStorage.setItem('sn-navidad', JSON.stringify(clave)); }catch(e){}
+  document.getElementById('nv-p1').textContent = f.p1;
+  document.getElementById('nv-p2').textContent = f.p2;
+  document.getElementById('nv-cita').textContent = f.cita;
+  ['tl','t1','t2','t3','th'].forEach(function(k){ n.style.setProperty('--nv-' + k, f[k] + 's'); });
+  if(f.larga) n.classList.add('larga');
+  n.hidden = false;
+  window.snNavidad = true;        /* la bienvenida no sale en esta apertura */
+  window.snNavidadNoche = true;   /* el color de la barra del teléfono lo lleva la luz hasta que termina */
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content', '#0e1526');
+  var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var espera = null, hecho = false;
+  function cierra(rapido){
+    if(hecho) return; hecho = true;
+    clearTimeout(espera);
+    if(rapido) n.classList.add('rapido');
+    n.classList.add('llena');
+    var dura = parseInt(getComputedStyle(n).getPropertyValue('--nv-dura'), 10) || 1850;
+    var llena = quieto ? 0 : (rapido ? 700 : dura);
+    setTimeout(function(){
+      n.classList.add('fuera');
+      window.snNavidadNoche = false;
+      try{ document.dispatchEvent(new Event('sn-navidad-fin')); }catch(e){}
+    }, llena);
+    setTimeout(function(){ n.remove(); }, llena + 950);
+  }
+  espera = setTimeout(function(){ cierra(false); }, f.fin);
+  n.addEventListener('click', function(){ cierra(true); });
+})();
+</script>
+<script>
+/* La bienvenida sale una vez cada vez que se abre la app, no al recargar ni al cambiar de pestaña.
+   El día que sale la luz de Navidad, la luz la reemplaza en esa apertura. */
 (function(){
   var b = document.getElementById('bienvenida'), vista = false;
   try{ vista = sessionStorage.getItem('bienvenida') === '1'; sessionStorage.setItem('bienvenida','1'); }catch(e){}
-  if(vista){ b.remove(); return; }
+  if(vista || window.snNavidad){ b.remove(); return; }
   b.addEventListener('animationend', function(e){ if(e.animationName === 'bv-sale') b.remove(); });
   b.addEventListener('click', function(){ b.classList.add('fuera'); });
   setTimeout(function(){ if(b.parentNode) b.remove(); }, 7000);
@@ -2104,7 +2245,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     if(t === 'oscuro' || t === 'auto') document.documentElement.setAttribute('data-tema', t);
     else document.documentElement.removeAttribute('data-tema');
     var oscuro = t === 'oscuro' || (t === 'auto' && oscuroTel && oscuroTel.matches);
-    if(temaMeta) temaMeta.setAttribute('content', oscuro ? '#1f1e1c' : '#fdf3d6');
+    if(temaMeta && !window.snNavidadNoche) temaMeta.setAttribute('content', oscuro ? '#1f1e1c' : '#fdf3d6');
     $$('#tema button').forEach(function(b){ b.setAttribute('aria-checked', b.getAttribute('data-tema') === t ? 'true' : 'false'); });
   }
   /* Pedido de Mario (23 dic. 2026): el bloque va al final de cada pantalla; es uno solo y se muda a la vista abierta. */
@@ -2112,6 +2253,8 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   alMostrar.push(mudaAspecto); mudaAspecto(vistaActual);
   var temaActual = store.get('sn-tema', 'auto');
   aplicaTema(temaActual);
+  /* Al terminar la luz de Navidad, la barra del teléfono vuelve al color del tema. */
+  document.addEventListener('sn-navidad-fin', function(){ aplicaTema(temaActual); });
   $$('#tema button').forEach(function(b){
     b.addEventListener('click', function(){ temaActual = b.getAttribute('data-tema'); store.set('sn-tema', temaActual); aplicaTema(temaActual); });
   });

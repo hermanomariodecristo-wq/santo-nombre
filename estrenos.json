@@ -1,13 +1,13 @@
 {
  "canal": "UCVW3TaEupCwXr8oJOepbQ5A",
- "actualizado": "2026-12-23T21:16:01Z",
+ "actualizado": "2026-12-25T16:28:53Z",
  "fuente": "api",
  "videos": [
   {
    "id": "ZBZIluVGMc8",
    "t": "Judas, Matías y el Espíritu Santo (Enseñanza del corazón)",
-   "f": "2026-12-25T09:00:00Z",
-   "prox": true
+   "f": "2026-12-25T09:00:11Z",
+   "prox": false
   },
   {
    "id": "L8qcEjtsGu0",
@@ -61,12 +61,6 @@
    "id": "qrleGloYGv4",
    "t": "Aceptarse es silenciarse · Juan María de la Torre (fragmento de una clase)",
    "f": "2026-12-10T09:00:22Z",
-   "prox": false
-  },
-  {
-   "id": "PQjjDpfzHLg",
-   "t": "Estar y caminar en la presencia del Señor. Lecturas para encender el corazón.",
-   "f": "2026-12-09T08:30:09Z",
    "prox": false
   }
  ],

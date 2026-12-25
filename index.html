@@ -885,7 +885,9 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 </div>
 <script>
 /* Luz de Navidad: solo el 24 y el 25 de diciembre de 2026 (fecha del teléfono), la primera vez que se abre la app
-   cada día. Pasado el 25 no sale más. Mientras dura, la barra de arriba del teléfono va del color de la noche.
+   cada día, también si la app había quedado abierta desde el día anterior. El 25 sale cada vez que se entra
+   (pedido de Mario, 25 dic.: «me parece lindo que aparezca hoy cada vez que entras»); es lo que marca «siempre».
+   Pasado el 25 no sale más. Mientras dura, la barra de arriba del teléfono va del color de la noche.
    Las frases van con lo que Hoy muestra ese día (Mario, 24 dic.): el 24, «El silencio de la Nochebuena», primero
    el silencio y la noche y después la Palabra que viene; el 25, «Caminar hacia la luz» (Isaías 9, 1).
    Texto literal de El Libro del Pueblo de Dios, la Biblia que usa la Fraternidad (regla de Mario).
@@ -902,47 +904,73 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
          luz:{tl:3.9, t1:.7, t2:5.1, t3:6.2, th:7.4, fin:10800},
          esc:{te:3.6, tc:5.3, t1:.9, t2:5.1, t3:6.5, th:8, fin:11800}},
     25: {p1:'Un niño nos ha nacido,', p2:'un hijo nos ha sido dado',
-         cita:'Isaías 9, 5', larga:false,
+         cita:'Isaías 9, 5', larga:false, siempre:true,
          luz:{tl:.8, t1:2.3, t2:3.5, t3:4.5, th:5, fin:7600},
          esc:{te:.6, tc:2, t1:3.1, t2:4.3, t3:5.3, th:6.2, fin:9000}}
   };
-  var n = document.getElementById('navidad'), d = new Date();
-  var f = d.getFullYear() === 2026 && d.getMonth() === 11 ? FRASES[d.getDate()] : null;
-  /* La «e» hace que quien ya vio la luz sola vea una vez la escena nueva. */
-  var clave = '2026-12-' + d.getDate() + (ESCENA ? '-e' : ''), vista = false;
-  try{ vista = JSON.parse(localStorage.getItem('sn-navidad')) === clave; }catch(e){}
-  if(!f || vista){ n.remove(); return; }
-  try{ localStorage.setItem('sn-navidad', JSON.stringify(clave)); }catch(e){}
-  var t = ESCENA ? f.esc : f.luz, k;
-  document.getElementById('nv-p1').textContent = f.p1;
-  document.getElementById('nv-p2').textContent = f.p2;
-  document.getElementById('nv-cita').textContent = f.cita;
-  for(k in t) if(k !== 'fin') n.style.setProperty('--nv-' + k, t[k] + 's');
-  if(f.larga) n.classList.add('larga');
-  if(ESCENA) n.classList.add('escena');
-  n.hidden = false;
-  window.snNavidad = true;        /* la bienvenida no sale en esta apertura */
-  window.snNavidadNoche = true;   /* el color de la barra del teléfono lo lleva la luz hasta que termina */
-  var meta = document.querySelector('meta[name="theme-color"]');
-  if(meta) meta.setAttribute('content', ESCENA ? '#050912' : '#0e1526');
-  var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var espera = null, hecho = false;
-  function cierra(rapido){
-    if(hecho) return; hecho = true;
-    clearTimeout(espera);
-    if(rapido) n.classList.add('rapido');
-    n.classList.add('llena');
-    var dura = parseInt(getComputedStyle(n).getPropertyValue('--nv-dura'), 10) || 1850;
-    var llena = quieto ? 0 : (rapido ? 700 : dura);
-    setTimeout(function(){
-      n.classList.add('fuera');
-      window.snNavidadNoche = false;
-      try{ document.dispatchEvent(new Event('sn-navidad-fin')); }catch(e){}
-    }, llena);
-    setTimeout(function(){ n.remove(); }, llena + 950);
+  var primera = document.getElementById('navidad');
+  var molde = primera.cloneNode(true);   /* copia limpia, para mostrarla sin recargar la página */
+  var activa = false, vistas = {};
+  function deHoy(){
+    var d = new Date();
+    var f = d.getFullYear() === 2026 && d.getMonth() === 11 ? FRASES[d.getDate()] : null;
+    /* La «e» hace que quien ya vio la luz sola vea una vez la escena nueva. */
+    return f ? {f:f, clave:'2026-12-' + d.getDate() + (ESCENA ? '-e' : '')} : null;
   }
-  espera = setTimeout(function(){ cierra(false); }, t.fin);
-  n.addEventListener('click', function(){ cierra(true); });
+  function vista(clave){
+    if(vistas[clave]) return true;
+    try{ return JSON.parse(localStorage.getItem('sn-navidad')) === clave; }catch(e){ return false; }
+  }
+  function muestra(n, h){
+    var f = h.f, t = ESCENA ? f.esc : f.luz, k;
+    activa = true; vistas[h.clave] = true;
+    try{ localStorage.setItem('sn-navidad', JSON.stringify(h.clave)); }catch(e){}
+    n.querySelector('#nv-p1').textContent = f.p1;
+    n.querySelector('#nv-p2').textContent = f.p2;
+    n.querySelector('#nv-cita').textContent = f.cita;
+    for(k in t) if(k !== 'fin') n.style.setProperty('--nv-' + k, t[k] + 's');
+    if(f.larga) n.classList.add('larga');
+    if(ESCENA) n.classList.add('escena');
+    n.hidden = false;
+    window.snNavidadNoche = true;   /* el color de la barra del teléfono lo lleva la luz hasta que termina */
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute('content', ESCENA ? '#050912' : '#0e1526');
+    var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var espera = null, hecho = false;
+    function cierra(rapido){
+      if(hecho) return; hecho = true;
+      clearTimeout(espera);
+      if(rapido) n.classList.add('rapido');
+      n.classList.add('llena');
+      var dura = parseInt(getComputedStyle(n).getPropertyValue('--nv-dura'), 10) || 1850;
+      var llena = quieto ? 0 : (rapido ? 700 : dura);
+      setTimeout(function(){
+        n.classList.add('fuera');
+        window.snNavidadNoche = false;
+        try{ document.dispatchEvent(new Event('sn-navidad-fin')); }catch(e){}
+      }, llena);
+      setTimeout(function(){ n.remove(); activa = false; }, llena + 950);
+    }
+    espera = setTimeout(function(){ cierra(false); }, t.fin);
+    n.addEventListener('click', function(){ cierra(true); });
+  }
+  var h = deHoy();
+  if(h && (h.f.siempre || !vista(h.clave))){
+    window.snNavidad = true;        /* la bienvenida no sale en esta apertura */
+    muestra(primera, h);
+  } else primera.remove();
+  /* La app instalada suele quedar abierta de un día para otro: al volver a ella no se recarga la página,
+     solo se repinta Hoy. Por eso la luz se mira también aquí, cada vez que la app vuelve a estar a la vista.
+     Si se está rezando o hay un silencio en marcha, espera a la vez siguiente. */
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden || activa) return;
+    var h = deHoy();
+    if(!h || (!h.f.siempre && vista(h.clave))) return;
+    if(window.snOcupado && window.snOcupado()) return;
+    var n = molde.cloneNode(true);
+    document.body.appendChild(n);
+    muestra(n, h);
+  });
 })();
 </script>
 <script>
@@ -2431,6 +2459,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     var o = $('#v-oracion');
     return !!(o && !o.hidden);
   }
+  window.snOcupado = ocupado;   /* la luz de Navidad lo consulta antes de salir sobre la app ya abierta */
   function miraVersion(){
     if(!window.fetch || document.hidden || Date.now() - verVisto < 5 * 60000) return;
     verVisto = Date.now();

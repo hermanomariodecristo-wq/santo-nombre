@@ -996,19 +996,6 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       </section>
 
       <div class="virgen"><img src="icons/virgen.jpg" width="116" height="116" alt="Virgen de Vladimir"></div>
-      <script>
-      /* Natividad: el 24 y el 25 de diciembre de 2026 (fecha del teléfono) el medallón muestra
-         el icono del nacimiento en lugar de la Virgen de Vladimir. Si la imagen no carga, vuelve la Virgen. */
-      (function(){
-        var d = new Date();
-        if(d.getFullYear() !== 2026 || d.getMonth() !== 11 || (d.getDate() !== 24 && d.getDate() !== 25)) return;
-        var i = document.querySelector('.virgen img');
-        if(!i) return;
-        i.onerror = function(){ i.onerror = null; i.alt = 'Virgen de Vladimir'; i.src = 'icons/virgen.jpg'; };
-        i.alt = 'Natividad del Señor';
-        i.src = 'icons/natividad.jpg';
-      })();
-      </script>
       <h2>Próximas oraciones</h2>
       <p class="nota" id="zona">En tu hora local</p>
       <a class="nav-ir" id="nav-ir" href="#tablon" data-ir="tablon" hidden>

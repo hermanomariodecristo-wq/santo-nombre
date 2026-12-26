@@ -1,8 +1,20 @@
 {
  "canal": "UCVW3TaEupCwXr8oJOepbQ5A",
- "actualizado": "2026-12-25T16:28:53Z",
+ "actualizado": "2026-12-26T15:14:36Z",
  "fuente": "api",
  "videos": [
+  {
+   "id": "8lap1Rb2AsU",
+   "t": "La misteriosa mano de la providencia · Juan María de la Torre (fragmento de una entrevista)",
+   "f": "2026-12-26T16:00:00Z",
+   "prox": true
+  },
+  {
+   "id": "G0DVGbi9U-Y",
+   "t": "Ir a lo real a través de lo irreal · Juan María de la Torre (fragmento de una entrevista)",
+   "f": "2026-12-26T16:20:00Z",
+   "prox": true
+  },
   {
    "id": "ZBZIluVGMc8",
    "t": "Judas, Matías y el Espíritu Santo (Enseñanza del corazón)",

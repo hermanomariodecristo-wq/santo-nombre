@@ -1976,8 +1976,6 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
      práctica del día, y a los dos días baja solo debajo de ellas. Entre el video y el post, el más reciente arriba.
      Al final, «La práctica cotidiana». La meditación no se mueve nunca: se acomodan el post y el video. */
   var DOS_DIAS = 2 * 24 * 3600000;
-  /* Lo que ya estaba publicado cuando Mario pidió bajarlo queda abajo, aunque no hubiera cumplido los dos días. */
-  var VIGENCIA_DESDE = Date.parse('2026-12-26T00:46:00Z');
   var tVideoHoy = NaN;
   function tPostHoy(){
     var p = POSTS[0] || {}, t = Date.parse(p.f || '');
@@ -1986,7 +1984,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   }
   function vigente(t){
     var ah = Date.now();
-    return !isNaN(t) && t >= VIGENCIA_DESDE && t <= ah && ah - t < DOS_DIAS;
+    return !isNaN(t) && t <= ah && ah - t < DOS_DIAS;
   }
   function ordenaHoy(){
     var v = $('#estreno-hoy'), p = $('#ultimo-post'), iti = $('#hoy-iti'), co = $('#cotidiana'), tp = tPostHoy();

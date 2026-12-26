@@ -1,19 +1,19 @@
 {
  "canal": "UCVW3TaEupCwXr8oJOepbQ5A",
- "actualizado": "2026-12-26T15:14:36Z",
+ "actualizado": "2026-12-26T16:55:12Z",
  "fuente": "api",
  "videos": [
   {
-   "id": "8lap1Rb2AsU",
-   "t": "La misteriosa mano de la providencia · Juan María de la Torre (fragmento de una entrevista)",
-   "f": "2026-12-26T16:00:00Z",
-   "prox": true
-  },
-  {
    "id": "G0DVGbi9U-Y",
    "t": "Ir a lo real a través de lo irreal · Juan María de la Torre (fragmento de una entrevista)",
-   "f": "2026-12-26T16:20:00Z",
-   "prox": true
+   "f": "2026-12-26T16:20:10Z",
+   "prox": false
+  },
+  {
+   "id": "8lap1Rb2AsU",
+   "t": "La misteriosa mano de la providencia · Juan María de la Torre (fragmento de una entrevista)",
+   "f": "2026-12-26T16:00:08Z",
+   "prox": false
   },
   {
    "id": "ZBZIluVGMc8",
@@ -61,18 +61,6 @@
    "id": "ardr5SIUPQo",
    "t": "Dios se manifiesta en lo cotidiano · Pincelada contemplativa con María Robledo",
    "f": "2026-12-11T20:15:20Z",
-   "prox": false
-  },
-  {
-   "id": "j02zvHET0o8",
-   "t": "Aceptar sin condiciones · Juan María de la Torre (fragmento de una clase)",
-   "f": "2026-12-10T09:15:10Z",
-   "prox": false
-  },
-  {
-   "id": "qrleGloYGv4",
-   "t": "Aceptarse es silenciarse · Juan María de la Torre (fragmento de una clase)",
-   "f": "2026-12-10T09:00:22Z",
    "prox": false
   }
  ],

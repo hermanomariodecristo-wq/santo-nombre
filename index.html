@@ -999,14 +999,6 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     <section class="view" id="v-hoy">
       <p class="fecha" id="fecha"></p>
       <div class="filas arriba" id="hoy-arriba" hidden></div>
-      <a class="post-hoy" id="ultimo-post" href="https://elsantonombre.org/" target="_blank" rel="noopener">
-        <span class="img" aria-hidden="true"><img id="ultimo-img" alt="" width="96" height="96" hidden></span>
-        <span class="t"><small></small><b></b></span><span class="go" aria-hidden="true">›</span>
-      </a>
-      <a class="post-hoy video" id="estreno-hoy" href="https://www.youtube.com/@elsantonombre" target="_blank" rel="noopener" hidden>
-        <span class="img" aria-hidden="true"><img id="estreno-img" alt="" width="120" height="68"><span class="pl"><svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z"/></svg></span></span>
-        <span class="t"><small></small><b></b></span><span class="go" aria-hidden="true">›</span>
-      </a>
       <a class="hoy-iti" id="hoy-iti" href="#itinerario" data-ir="itinerario">
         <span class="eti" id="hoy-iti-eti">Hoy meditamos</span>
         <span class="frase" id="hoy-iti-frase"></span>
@@ -1016,6 +1008,14 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
           <span class="atento larga" id="hoy-iti-atento"></span>
         </span>
         <span class="abrir" id="hoy-iti-abrir">Abrir el itinerario</span>
+      </a>
+      <a class="post-hoy" id="ultimo-post" href="https://elsantonombre.org/" target="_blank" rel="noopener">
+        <span class="img" aria-hidden="true"><img id="ultimo-img" alt="" width="96" height="96" hidden></span>
+        <span class="t"><small></small><b></b></span><span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="post-hoy video" id="estreno-hoy" href="https://www.youtube.com/@elsantonombre" target="_blank" rel="noopener" hidden>
+        <span class="img" aria-hidden="true"><img id="estreno-img" alt="" width="120" height="68"><span class="pl"><svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z"/></svg></span></span>
+        <span class="t"><small></small><b></b></span><span class="go" aria-hidden="true">›</span>
       </a>
       <section class="cotidiana" id="cotidiana" aria-label="La práctica cotidiana" hidden>
         <p class="sello">La práctica cotidiana</p>
@@ -1970,20 +1970,34 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     var m = /^https:\/\/(?:i[0-3]\.wp\.com\/)?(elsantonombre\.org\/wp-content\/uploads\/[^?#]+\.(?:jpe?g|png|webp))/i.exec(src || '');
     return m ? 'https://i0.wp.com/' + m[1] + '?resize=240%2C240&ssl=1' : '';
   }
-  /* Orden de Hoy (regla de Mario, 21 dic. 2026): arriba de todo, el evento próximo; después, lo último publicado
-     (el video destacado del canal y el último post del blog: el más reciente de los dos arriba y el otro debajo);
-     y recién después la meditación del día. El post no se mueve: el video se pone justo antes o justo después. */
+  /* Orden de Hoy. Arriba de todo, el evento de hoy o de mañana. Después manda lo más nuevo (Mario, 26 dic. 2026:
+     el post y el video «ya hace 2 días o más que salieron, entonces perdieron vigencia, pero la meditación y la
+     práctica son nuevas, entonces suben»): un post o un video recién salido va por encima de la meditación y la
+     práctica del día, y a los dos días baja solo debajo de ellas. Entre el video y el post, el más reciente arriba.
+     Al final, «La práctica cotidiana». La meditación no se mueve nunca: se acomodan el post y el video. */
+  var DOS_DIAS = 2 * 24 * 3600000;
+  /* Lo que ya estaba publicado cuando Mario pidió bajarlo queda abajo, aunque no hubiera cumplido los dos días. */
+  var VIGENCIA_DESDE = Date.parse('2026-12-26T00:46:00Z');
   var tVideoHoy = NaN;
   function tPostHoy(){
     var p = POSTS[0] || {}, t = Date.parse(p.f || '');
     if(isNaN(t)){ var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(p.d || ''); if(m) t = new Date(+m[1], +m[2] - 1, +m[3]).getTime(); }
     return t;
   }
+  function vigente(t){
+    var ah = Date.now();
+    return !isNaN(t) && t >= VIGENCIA_DESDE && t <= ah && ah - t < DOS_DIAS;
+  }
   function ordenaHoy(){
-    var v = $('#estreno-hoy'), p = $('#ultimo-post'), tp = tPostHoy();
-    var arriba = !v.hidden && !isNaN(tVideoHoy) && (isNaN(tp) || tVideoHoy > tp);
-    if(arriba){ if(p.previousElementSibling !== v) p.parentNode.insertBefore(v, p); }
-    else if(p.nextElementSibling !== v) p.parentNode.insertBefore(v, p.nextSibling);
+    var v = $('#estreno-hoy'), p = $('#ultimo-post'), iti = $('#hoy-iti'), co = $('#cotidiana'), tp = tPostHoy();
+    var tv = v.hidden ? NaN : tVideoHoy;
+    var dos = !isNaN(tv) && (isNaN(tp) || tv > tp) ? [{e:v, t:tv}, {e:p, t:tp}] : [{e:p, t:tp}, {e:v, t:tv}];
+    var arriba = dos.filter(function(x){ return vigente(x.t); }), abajo = dos.filter(function(x){ return !vigente(x.t); });
+    var quiero = arriba.map(function(x){ return x.e; }).concat([iti], abajo.map(function(x){ return x.e; }));
+    var hay = [].filter.call(iti.parentNode.children, function(e){ return e === v || e === p || e === iti; });
+    if(hay.every(function(e, k){ return e === quiero[k]; })) return;
+    arriba.forEach(function(x){ iti.parentNode.insertBefore(x.e, iti); });
+    abajo.forEach(function(x){ co.parentNode.insertBefore(x.e, co); });
   }
   function pintaUltimo(){
     var p = POSTS[0], u = $('#ultimo-post'), s = $('small', u), img = $('#ultimo-img'), src = miniatura(p.i);

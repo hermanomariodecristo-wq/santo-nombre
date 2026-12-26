@@ -1028,7 +1028,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       <p class="nota" id="zona">En tu hora local</p>
       <a class="nav-ir" id="nav-ir" href="#tablon" data-ir="tablon" hidden>
         <svg class="estrella" viewBox="0 0 48 64" aria-hidden="true"><circle class="luz" cx="24" cy="22" r="9"/><path d="M24 2l2.6 16.6L44 22l-17.4 3.4L24 62l-2.6-36.6L4 22l17.4-3.4z"/><path d="M13.5 11.5l5.2 5.2M34.5 11.5l-5.2 5.2M13.5 32.5l5.2-5.2M34.5 32.5l-5.2-5.2"/></svg>
-        <span class="t"><small>Navidad y Año Nuevo</small><b>Cambian los horarios de oración</b></span><span class="go" aria-hidden="true">›</span>
+        <span class="t"><small>Año Nuevo</small><b>Cambian los horarios de oración</b></span><span class="go" aria-hidden="true">›</span>
       </a>
       <div class="proxima" id="proxima"></div>
       <ul class="lista" id="siguientes"></ul>
@@ -1083,14 +1083,14 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       <article class="cartel" id="cartel" aria-labelledby="cartel-t" hidden>
         <svg class="estrella" viewBox="0 0 48 64" aria-hidden="true"><circle class="luz" cx="24" cy="22" r="9"/><path d="M24 2l2.6 16.6L44 22l-17.4 3.4L24 62l-2.6-36.6L4 22l17.4-3.4z"/><path d="M13.5 11.5l5.2 5.2M34.5 11.5l-5.2 5.2M13.5 32.5l5.2-5.2M34.5 32.5l-5.2-5.2"/></svg>
         <p class="c-eti">Horarios de oración</p>
-        <h3 class="c-tit" id="cartel-t">Navidad y Año Nuevo</h3>
+        <h3 class="c-tit" id="cartel-t">Año Nuevo</h3>
         <div class="c-bloque">
-          <div class="c-dias"><span class="c-dia"><b>24</b><small>dic</small></span><span class="c-dia"><b>31</b><small>dic</small></span></div>
+          <div class="c-dias"><span class="c-dia"><b>31</b><small>dic</small></span></div>
           <p class="c-lema">Solo el oficio matutino</p>
           <p class="c-x">Se suspenden el oficio vespertino y el nocturno de esa noche. Las oraciones de silencio y la contemplativa, como siempre.</p>
         </div>
         <div class="c-bloque">
-          <div class="c-dias"><span class="c-dia"><b>25</b><small>dic</small></span><span class="c-dia"><b>1</b><small>ene</small></span></div>
+          <div class="c-dias"><span class="c-dia"><b>1</b><small>ene</small></span></div>
           <p class="c-lema">Oficios en su horario de siempre</p>
           <p class="c-x">Matutino, vespertino y nocturno.</p>
           <p class="c-x"><b>La oración de silencio de la mañana</b> empieza una hora más tarde, a las <span id="cartel-silencio">7:55 de España</span>.</p>
@@ -1453,7 +1453,8 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     return '';
   }
   /* Cartel de Navidad y Año Nuevo: la franja de Hoy y el cartel del Tablón se muestran hasta que termina
-     el 1 de enero de 2027 en España y después se retiran solos. Para otro aviso así, cambiar «id» y «hasta». */
+     el 1 de enero de 2027 en España y después se retiran solos. Para otro aviso así, cambiar «id» y «hasta».
+     Pasada la Navidad (Mario, 26 dic.), el texto habla solo de Año Nuevo: 31 de diciembre y 1 de enero. */
   var CARTEL = {id:'navidad-2026', hasta:Date.UTC(2027, 0, 1, 23, 0)};
   function cartelVigente(ahora){ return (ahora || new Date()).getTime() < CARTEL.hasta; }
   function pintaCartel(ahora){
@@ -1461,7 +1462,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     $('#nav-ir').hidden = !v; $('#cartel').hidden = !v;
     if(!v) return;
     /* La hora nueva del silencio, en la hora del teléfono y, si no es la de España, también en la de España */
-    var guess = Date.UTC(2026, 11, 25, 7, 55), t = guess - desfase(new Date(guess)) * 60000;
+    var guess = Date.UTC(2027, 0, 1, 7, 55), t = guess - desfase(new Date(guess)) * 60000;
     var s = $('#cartel-silencio'), e = enEspana(t);
     s.textContent = fmtHora(t) + (e ? ' (' + e + ')' : '');
   }

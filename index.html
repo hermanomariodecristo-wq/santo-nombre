@@ -455,6 +455,16 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .post-hoy.video .pl svg{width:12px;height:12px;fill:currentColor;margin-left:2px}
 .post-hoy.video b{font-size:20px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .post-hoy.surge{animation:surge .7s cubic-bezier(.2,.9,.25,1) .05s backwards}
+/* Dos estrenos juntos (Mario, 26 dic. 2026): uno va en grande, en la tarjeta de arriba, y el otro debajo,
+   chico y solo texto, pegado a ella. */
+.estreno-otro{
+  display:flex;align-items:center;gap:10px;margin-top:-8px;padding:9px 12px 10px 16px;border-radius:14px;
+  background:var(--card);color:var(--ink);text-decoration:none;box-shadow:0 0 0 1px var(--line)
+}
+.estreno-otro .t{flex:1;min-width:0}
+.estreno-otro small{display:block;color:var(--oro-hondo);font-size:11px;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.estreno-otro b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font-weight:500;font-size:15.5px;line-height:1.3}
+.estreno-otro .go{flex:none;color:var(--oro);font-size:20px;line-height:1}
 /* La práctica cotidiana: la que propone el post de la semana. Abre Hoy, debajo de la fecha.
    Tarjeta blanca con borde de oro; el oro lleno queda para la práctica del día del itinerario.
    Al aparecer surge, la cruza un destello dorado y la rodea un halo; después queda quieta. */
@@ -1016,6 +1026,9 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       <a class="post-hoy video" id="estreno-hoy" href="https://www.youtube.com/@elsantonombre" target="_blank" rel="noopener" hidden>
         <span class="img" aria-hidden="true"><img id="estreno-img" alt="" width="120" height="68"><span class="pl"><svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z"/></svg></span></span>
         <span class="t"><small></small><b></b></span><span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="estreno-otro" id="estreno-otro" href="https://www.youtube.com/@elsantonombre" target="_blank" rel="noopener" hidden>
+        <span class="t"><small>También nuevo en el canal</small><b></b></span><span class="go" aria-hidden="true">›</span>
       </a>
       <section class="cotidiana" id="cotidiana" aria-label="La práctica cotidiana" hidden>
         <p class="sello">La práctica cotidiana</p>
@@ -1994,9 +2007,13 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     var arriba = dos.filter(function(x){ return vigente(x.t); }), abajo = dos.filter(function(x){ return !vigente(x.t); });
     var quiero = arriba.map(function(x){ return x.e; }).concat([iti], abajo.map(function(x){ return x.e; }));
     var hay = [].filter.call(iti.parentNode.children, function(e){ return e === v || e === p || e === iti; });
-    if(hay.every(function(e, k){ return e === quiero[k]; })) return;
-    arriba.forEach(function(x){ iti.parentNode.insertBefore(x.e, iti); });
-    abajo.forEach(function(x){ co.parentNode.insertBefore(x.e, co); });
+    if(!hay.every(function(e, k){ return e === quiero[k]; })){
+      arriba.forEach(function(x){ iti.parentNode.insertBefore(x.e, iti); });
+      abajo.forEach(function(x){ co.parentNode.insertBefore(x.e, co); });
+    }
+    /* El segundo estreno, si lo hay, va siempre pegado debajo de la tarjeta del video. */
+    var o = $('#estreno-otro');
+    if(v.nextElementSibling !== o) v.parentNode.insertBefore(o, v.nextSibling);
   }
   function pintaUltimo(){
     var p = POSTS[0], u = $('#ultimo-post'), s = $('small', u), img = $('#ultimo-img'), src = miniatura(p.i);
@@ -2258,11 +2275,24 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   }
   /* En Hoy, junto al último post (encima si el video es más nuevo que el post, debajo si no; ver ordenaHoy):
      el último estreno del canal principal, solo (pedido de Mario, 23 dic. 2026: «que ese lugar tome solo
-     el último estreno del canal»). Sale de los datos de estrenos; no se carga a mano. */
+     el último estreno del canal»). Sale de los datos de estrenos; no se carga a mano, salvo el par de abajo. */
+  /* Dos estrenos juntos (Mario, 26 dic. 2026: «uno más grande y otro chiquitito, debajo solo texto»). Cuál va
+     en grande lo dice él y se carga aquí el par. Rige mientras uno de los dos sea el último estreno del canal;
+     cuando sale otro video, ese toma el lugar y el chico se retira solo. */
+  var ESTRENOS_JUNTOS = [{grande:'8lap1Rb2AsU', chico:'G0DVGbi9U-Y'}];
   function pintaEstrenoHoy(prox, ult, ahora){
-    var a = $('#estreno-hoy'), D = ult.length ? {id:ult[0].v.id, t:ult[0].v.t} : null;
+    var a = $('#estreno-hoy'), o = $('#estreno-otro'), G = ult[0] || null, C = null;
+    if(G){
+      var par = ESTRENOS_JUNTOS.filter(function(p){ return p.grande === G.v.id || p.chico === G.v.id; })[0];
+      var g = par && ult.filter(function(x){ return x.v.id === par.grande; })[0];
+      var c = par && ult.filter(function(x){ return x.v.id === par.chico; })[0];
+      if(g && c){ G = g; C = c; }
+    }
+    var D = G ? {id:G.v.id, t:G.v.t} : null;
     var va = !!(D && D.id);
     a.hidden = !va;
+    o.hidden = !(va && C);
+    if(va && C){ o.href = 'https://www.youtube.com/watch?v=' + C.v.id; $('b', o).textContent = C.v.t; }
     if(!va){ tVideoHoy = NaN; ordenaHoy(); return; }
     var x = prox.concat(ult).filter(function(p){ return p.v.id === D.id; })[0];
     var t = x && !isNaN(x.t) ? x.t : NaN, eti = 'Nuevo en el canal', cuando = '';

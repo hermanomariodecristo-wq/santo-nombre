@@ -1111,12 +1111,12 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
         </div>
       </article>
       <div class="tablon" id="tablon"></div>
-      <h2>Próximos eventos</h2>
+      <h2>Eventos de enero</h2>
       <div class="proxima" id="evento-1"></div>
       <ul class="lista" id="eventos"></ul>
       <p class="nota chica" id="eventos-nota">Si es la primera vez que participas, entra unos 15 minutos antes. Al comenzar, la sala se cierra a nuevos ingresos.</p>
       <div class="acciones">
-        <a class="btn sec" href="https://elsantonombre.org/wp-content/uploads/2026/12/eventos-fraternidad-diciembre-2026-corregido.png" target="_blank" rel="noopener">Ver el cartel del mes</a>
+        <a class="btn sec" href="https://elsantonombre.org/wp-content/uploads/2026/12/eventos-fraternidad-enero-2027.png" target="_blank" rel="noopener">Ver el cartel del mes</a>
         <a class="btn sec" href="https://elsantonombre.org/eventos-2/" target="_blank" rel="noopener">Eventos en el blog</a>
       </div>
 
@@ -1783,15 +1783,20 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   }
   alMostrar.push(marcaTablon); marcaTablon(vistaActual);
 
-  /* ---------- Eventos: los del cartel de diciembre de 2026 (página «Eventos» del blog) ---------- */
+  /* ---------- Eventos: los del cartel de enero de 2027 (página «Eventos» del blog) ---------- */
   /* Fecha y hora de España. «zoom» es el enlace para entrar; «u», la página del evento que abre la tarjeta de Hoy; «info» e «infoT», un enlace en el Tablón y su texto; «correo», a quién pedirlo cuando el evento tiene enlace propio.
      «yt» es el directo de YouTube, solo en los eventos que se transmiten: todo lo que va en vivo sale por
      «La oración incesante», salvo las clases de mística, que salen por el canal principal. */
   var EVENTOS = [
-    {a:2026, me:12, d:13, h:19, m:0, t:'Eucaristía del Santo Nombre', zoom:ZOOM_SALA, icono:'caliz'},
-    {a:2026, me:12, d:16, h:19, m:0, t:'Curso de mística', x:'Antonio Blay: desarrollo personal y despertar espiritual, con Javi Martínez', zoom:ZOOM_SALA, yt:YT_CANAL + '/live'},
-    {a:2026, me:12, d:20, h:20, m:0, t:'Lectio Fraternus', x:'Lectio divina en grupo: Palabra, silencio y fraternidad.', info:BLOG + 'lectio-fraternus/', zoom:ZOOM_SALA},
-    {a:2026, me:12, d:21, h:18, m:0, t:'Enseñanza del corazón', x:'Una escuela de aproximación a los Evangelios.', info:BLOG + 'ensenanza-del-corazon/', correo:'elsantonombre.edcorazon@gmail.com'}
+    {a:2027, me:1, d:3, h:20, m:0, t:'Lectio Fraternus', x:'Lectio divina en grupo. Palabra, silencio y fraternidad.', info:BLOG + 'lectio-fraternus/', zoom:ZOOM_SALA},
+    {a:2027, me:1, d:4, h:18, m:0, t:'Enseñanza del corazón', x:'Una escuela de aproximación a los Evangelios.', info:BLOG + 'ensenanza-del-corazon/', correo:'elsantonombre.edcorazon@gmail.com'},
+    {a:2027, me:1, d:10, h:19, m:0, t:'Eucaristía del Santo Nombre', zoom:ZOOM_SALA, icono:'caliz'},
+    {a:2027, me:1, d:13, h:19, m:0, t:'Curso de mística', x:'El sufrimiento en el budismo, con Elías Capriles', zoom:ZOOM_SALA, yt:YT_CANAL + '/live'},
+    {a:2027, me:1, d:16, h:17, m:0, t:'Encuentro de la Fraternidad', zoom:ZOOM_SALA},
+    {a:2027, me:1, d:17, h:20, m:0, t:'Lectio Fraternus', x:'Lectio divina en grupo. Palabra, silencio y fraternidad.', info:BLOG + 'lectio-fraternus/', zoom:ZOOM_SALA},
+    {a:2027, me:1, d:18, h:18, m:0, t:'Enseñanza del corazón', x:'Una escuela de aproximación a los Evangelios.', info:BLOG + 'ensenanza-del-corazon/', correo:'elsantonombre.edcorazon@gmail.com'},
+    {a:2027, me:1, d:24, h:17, m:0, t:'La biografía espiritual', x:'7º encuentro', correo:'fenomenologiacurso@gmail.com'},
+    {a:2027, me:1, d:30, h:17, m:0, t:'Encuentro con el Evangelio', info:BLOG + 'encuentro-con-el-evangelio-2/', zoom:ZOOM_SALA}
   ];
   var DUR_EVENTO = 90 * 60000;
   /* La tarjeta del evento en Hoy: si no tiene página propia, va al Tablón y baja hasta el evento. */
@@ -1813,7 +1818,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       .sort(function(a, b){ return a.t - b.t; });
     $('#eventos-nota').hidden = !quedan.length;
     if(!quedan.length){
-      box.appendChild(el('p', 'nombre', 'Cartel de diciembre'));
+      box.appendChild(el('p', 'nombre', 'Cartel de enero'));
       box.appendChild(el('p', 'evento-x', 'Ya pasaron los eventos de este mes. Los del mes próximo aparecerán aquí cuando se publique el cartel.'));
       fila.hidden = true; $('#hoy-arriba').hidden = true;
       return;

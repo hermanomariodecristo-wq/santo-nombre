@@ -1596,17 +1596,16 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
        cita:'¡Que no nos asuste el dolor que sobrevenga! Solo que estamos naciendo.',
        ref:'elsantonombre.org, «La luz te parte»', u:BLOG + '2025/12/25/la-luz-te-parte/',
        practica:'Cuando aparezca una pérdida o un malestar, no lo rechaces de entrada. Pregúntate qué está naciendo y ofrécelo con el Nombre.'},
-      /* Mario, 29 dic. 2026: se quitó la del 29 («Cuidar la chispa», Taulero, Sermón 55) y las dos siguientes
-         se adelantaron un día. «El último día del año lo dejamos en silencio. Ya te diré qué poner». */
+      /* Mario, 29 dic. 2026: se quitó la del 29 («Cuidar la chispa», Taulero, Sermón 55) y en su lugar va la que
+         era del 30. Después quitó también la que había pasado al 30 («La práctica hace el arte», Taulero,
+         Sermón 1, § 8): «dejamos en silencio 30 y 31», «que en el itinerario no aparezca el 30 y el 31». */
       {f:'2026-12-29', tema:'Orar sin imágenes',
        cita:'Cuanto más libre de imágenes estés, más preparado estarás para recibir su acción y cuanto más vuelto hacia tu interior y más olvidadizo, más cerca estarás de él.',
        ref:ECKHART + '§ 6',
        practica:'En la oración de hoy, el Nombre solo, sin formar imágenes ni discursos. Cuando aparezca un pensamiento, vuelve con suavidad.'},
-      {f:'2026-12-30', tema:'La práctica hace el arte',
-       cita:'La madre espiritual de este nacimiento deberá convertir este apacible silencio en costumbre, para que por la costumbre nazca finalmente el hábito. […] Pues la práctica hace el arte.',
-       ref:TAULERO_1 + '§ 8',
-       practica:'No hagas grandes propósitos para el año nuevo. Elige un momento fijo de oración diaria y comprométete solo a eso.'},
-      /* Día en silencio: sin «cita», no muestra meditación ni práctica, y ese día la tarjeta de Hoy no sale. */
+      /* Días en silencio: sin «cita», el día no aparece en la tira del itinerario y la tarjeta de Hoy no sale.
+         Al cargarles «tema», «cita», «ref» y «practica» vuelven a aparecer solos. */
+      {f:'2026-12-30'},
       {f:'2026-12-31', fiesta:'Último día del año'}
     ]
   };
@@ -1621,9 +1620,11 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     for(var i = 0; i < ITI.dias.length; i++) if(ITI.dias[i].f === k) return i;
     return -1;
   }
+  /* Un día en silencio no se muestra: en su lugar, el último día anterior que tiene texto. */
+  function conTexto(i){ while(i > 0 && !ITI.dias[i].cita) i--; return i; }
   function porDefecto(){
-    var h = indiceHoy(); if(h >= 0) return h;
-    return claveLocal(new Date()) < PRIMERO ? 0 : ITI.dias.length - 1;
+    var h = indiceHoy(); if(h >= 0) return conTexto(h);
+    return claveLocal(new Date()) < PRIMERO ? 0 : conTexto(ITI.dias.length - 1);
   }
   var diaVisto = porDefecto(), eligio = false;
   var sem = $('#semana');
@@ -1632,6 +1633,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     var b = el('button'); b.type = 'button';
     b.appendChild(el('small', '', LETRAS[fd.getDay()])); b.appendChild(el('b', '', fd.getDate()));
     b.setAttribute('aria-label', mayus(largaDe(d.f)));
+    b.hidden = !d.cita;   /* día en silencio */
     b.addEventListener('click', function(){ diaVisto = i; eligio = true; pintaItinerario(); surgePractica('itinerario'); });
     sem.appendChild(b);
   });
@@ -1648,7 +1650,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       b.setAttribute('aria-pressed', i === diaVisto ? 'true' : 'false');
     });
     $('#iti-semana').textContent = ITI.titulo + ' · ' +
-      (k < PRIMERO ? 'Comienza el ' + largaDe(PRIMERO) : (k > ULTIMO ? 'Terminó el ' + largaDe(ULTIMO).replace(/^\S+\s/, '') : 'Del 17 al 31 de diciembre'));
+      (k < PRIMERO ? 'Comienza el ' + largaDe(PRIMERO) : (k > ULTIMO ? 'Terminó el ' + largaDe(ULTIMO).replace(/^\S+\s/, '') : 'Del 17 al ' + fechaDe(ITI.dias[conTexto(ITI.dias.length - 1)].f).getDate() + ' de diciembre'));
     var mudo = !d.cita;   /* día en silencio */
     $('#iti-l1').textContent = esHoy && !mudo ? 'Hoy meditamos' : mayus(largaDe(d.f));
     $('#iti-l2').textContent = esHoy ? 'Práctica del día' : 'Práctica del ' + fd.toLocaleDateString('es-ES', {weekday:'long'}) + ' ' + fd.getDate();

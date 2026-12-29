@@ -406,6 +406,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .hoy-iti .ref{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .hoy-iti .practica{margin-top:10px}
 .hoy-iti .abrir{margin-top:8px;font-weight:700;font-size:16px;color:var(--oro-hondo)}
+.hoy-iti.mudo{display:none}
 .hoy-iti.fuera .frase{font-style:normal;font-size:25px}
 .hoy-iti.fuera .ref{letter-spacing:0;text-transform:none;font-size:16.5px}
 
@@ -1595,18 +1596,18 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
        cita:'¡Que no nos asuste el dolor que sobrevenga! Solo que estamos naciendo.',
        ref:'elsantonombre.org, «La luz te parte»', u:BLOG + '2025/12/25/la-luz-te-parte/',
        practica:'Cuando aparezca una pérdida o un malestar, no lo rechaces de entrada. Pregúntate qué está naciendo y ofrécelo con el Nombre.'},
-      {f:'2026-12-29', tema:'Cuidar la chispa',
-       cita:'A todos los que desean este nacimiento se les da una centellita de él, que estimula y alimenta su anhelo, y lo enciende en deseos de [recibir] más.',
-       ref:'Juan Taulero, Sermón 55, para la fiesta de la Natividad de la Virgen María, § 1',
-       practica:'Elige una renuncia pequeña (un gusto innecesario, un rato de distracción) y ofrécela para mantener vivo el deseo.'},
-      {f:'2026-12-30', tema:'Orar sin imágenes',
+      /* Mario, 29 dic. 2026: se quitó la del 29 («Cuidar la chispa», Taulero, Sermón 55) y las dos siguientes
+         se adelantaron un día. «El último día del año lo dejamos en silencio. Ya te diré qué poner». */
+      {f:'2026-12-29', tema:'Orar sin imágenes',
        cita:'Cuanto más libre de imágenes estés, más preparado estarás para recibir su acción y cuanto más vuelto hacia tu interior y más olvidadizo, más cerca estarás de él.',
        ref:ECKHART + '§ 6',
        practica:'En la oración de hoy, el Nombre solo, sin formar imágenes ni discursos. Cuando aparezca un pensamiento, vuelve con suavidad.'},
-      {f:'2026-12-31', fiesta:'Último día del año', tema:'La práctica hace el arte',
+      {f:'2026-12-30', tema:'La práctica hace el arte',
        cita:'La madre espiritual de este nacimiento deberá convertir este apacible silencio en costumbre, para que por la costumbre nazca finalmente el hábito. […] Pues la práctica hace el arte.',
        ref:TAULERO_1 + '§ 8',
-       practica:'No hagas grandes propósitos para el año nuevo. Elige un momento fijo de oración diaria y comprométete solo a eso.'}
+       practica:'No hagas grandes propósitos para el año nuevo. Elige un momento fijo de oración diaria y comprométete solo a eso.'},
+      /* Día en silencio: sin «cita», no muestra meditación ni práctica, y ese día la tarjeta de Hoy no sale. */
+      {f:'2026-12-31', fiesta:'Último día del año'}
     ]
   };
   var LETRAS = ['D','L','M','X','J','V','S'];
@@ -1648,19 +1649,22 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     });
     $('#iti-semana').textContent = ITI.titulo + ' · ' +
       (k < PRIMERO ? 'Comienza el ' + largaDe(PRIMERO) : (k > ULTIMO ? 'Terminó el ' + largaDe(ULTIMO).replace(/^\S+\s/, '') : 'Del 17 al 31 de diciembre'));
-    $('#iti-l1').textContent = esHoy ? 'Hoy meditamos' : mayus(largaDe(d.f));
+    var mudo = !d.cita;   /* día en silencio */
+    $('#iti-l1').textContent = esHoy && !mudo ? 'Hoy meditamos' : mayus(largaDe(d.f));
     $('#iti-l2').textContent = esHoy ? 'Práctica del día' : 'Práctica del ' + fd.toLocaleDateString('es-ES', {weekday:'long'}) + ' ' + fd.getDate();
     var fi = $('#iti-fiesta'); fi.textContent = d.fiesta || ''; fi.hidden = !d.fiesta;
-    $('#iti-tema').textContent = d.tema;
-    $('#iti-cita').textContent = d.cita;
-    $('#iti-ref').textContent = d.ref;
+    $('#iti-tema').textContent = d.tema || ''; $('#iti-tema').hidden = mudo;
+    $('#v-itinerario .cita').hidden = mudo; $('#v-itinerario .practica').hidden = mudo;
+    $('#iti-cita').textContent = d.cita || '';
+    $('#iti-ref').textContent = d.ref || '';
     var leer = $('#iti-leer'); leer.hidden = !d.u; if(d.u) leer.href = d.u; else leer.removeAttribute('href');
-    $('#iti-atento').textContent = d.practica;
+    $('#iti-atento').textContent = d.practica || '';
 
     /* Tarjeta de Hoy: la meditación y la práctica del día. Antes del comienzo ya muestra el primer día;
        después del final, solo el aviso. */
     var antes = k < PRIMERO;
     var card = $('#hoy-iti'), h = hoy >= 0 ? ITI.dias[hoy] : (antes ? ITI.dias[0] : null);
+    card.classList.toggle('mudo', !!h && !h.cita);   /* en un día en silencio la tarjeta no sale */
     card.classList.toggle('fuera', !h);
     $('#hoy-iti-practica').hidden = !h;
     if(h){

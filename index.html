@@ -1603,10 +1603,12 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
        cita:'Cuanto más libre de imágenes estés, más preparado estarás para recibir su acción y cuanto más vuelto hacia tu interior y más olvidadizo, más cerca estarás de él.',
        ref:ECKHART + '§ 6',
        practica:'En la oración de hoy, el Nombre solo, sin formar imágenes ni discursos. Cuando aparezca un pensamiento, vuelve con suavidad.'},
-      /* Días en silencio: sin «cita», el día no aparece en la tira del itinerario y la tarjeta de Hoy no sale.
-         Al cargarles «tema», «cita», «ref» y «practica» vuelven a aparecer solos. */
-      {f:'2026-12-30'},
-      {f:'2026-12-31', fiesta:'Último día del año'}
+      /* Un día sin «cita» ni «practica» queda en silencio: no aparece en la tira del itinerario y la tarjeta de
+         Hoy no sale. Con «practica» sola, se muestra solo la práctica.
+         Mario, 30 dic. 2026, dictado por voz: la práctica es suya. Al dictar dijo «hoy, y mañana»: va igual el 30
+         y el 31. La meditación la está eligiendo; el párrafo de «El silencio está vivo» no lo conformó. */
+      {f:'2026-12-30', practica:'Tómate un momento, descansa, evoca el año vivido y da gracias por todo.'},
+      {f:'2026-12-31', fiesta:'Último día del año', practica:'Tómate un momento, descansa, evoca el año vivido y da gracias por todo.'}
     ]
   };
   var LETRAS = ['D','L','M','X','J','V','S'];
@@ -1621,7 +1623,8 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     return -1;
   }
   /* Un día en silencio no se muestra: en su lugar, el último día anterior que tiene texto. */
-  function conTexto(i){ while(i > 0 && !ITI.dias[i].cita) i--; return i; }
+  function conAlgo(d){ return !!(d.cita || d.practica); }
+  function conTexto(i){ while(i > 0 && !conAlgo(ITI.dias[i])) i--; return i; }
   function porDefecto(){
     var h = indiceHoy(); if(h >= 0) return conTexto(h);
     return claveLocal(new Date()) < PRIMERO ? 0 : conTexto(ITI.dias.length - 1);
@@ -1633,7 +1636,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     var b = el('button'); b.type = 'button';
     b.appendChild(el('small', '', LETRAS[fd.getDay()])); b.appendChild(el('b', '', fd.getDate()));
     b.setAttribute('aria-label', mayus(largaDe(d.f)));
-    b.hidden = !d.cita;   /* día en silencio */
+    b.hidden = !conAlgo(d);   /* día en silencio */
     b.addEventListener('click', function(){ diaVisto = i; eligio = true; pintaItinerario(); surgePractica('itinerario'); });
     sem.appendChild(b);
   });
@@ -1651,12 +1654,13 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     });
     $('#iti-semana').textContent = ITI.titulo + ' · ' +
       (k < PRIMERO ? 'Comienza el ' + largaDe(PRIMERO) : (k > ULTIMO ? 'Terminó el ' + largaDe(ULTIMO).replace(/^\S+\s/, '') : 'Del 17 al ' + fechaDe(ITI.dias[conTexto(ITI.dias.length - 1)].f).getDate() + ' de diciembre'));
-    var mudo = !d.cita;   /* día en silencio */
-    $('#iti-l1').textContent = esHoy && !mudo ? 'Hoy meditamos' : mayus(largaDe(d.f));
+    var sinCita = !d.cita, mudo = !conAlgo(d);   /* sin meditación; día en silencio */
+    $('#iti-l1').textContent = esHoy && !sinCita ? 'Hoy meditamos' : mayus(largaDe(d.f));
     $('#iti-l2').textContent = esHoy ? 'Práctica del día' : 'Práctica del ' + fd.toLocaleDateString('es-ES', {weekday:'long'}) + ' ' + fd.getDate();
     var fi = $('#iti-fiesta'); fi.textContent = d.fiesta || ''; fi.hidden = !d.fiesta;
-    $('#iti-tema').textContent = d.tema || ''; $('#iti-tema').hidden = mudo;
-    $('#v-itinerario .cita').hidden = mudo; $('#v-itinerario .practica').hidden = mudo;
+    $('#iti-tema').textContent = d.tema || ''; $('#iti-tema').hidden = sinCita;
+    $('#v-itinerario .cita').hidden = sinCita; $('#v-itinerario .practica').hidden = !d.practica;
+    $('#v-itinerario .paso').hidden = sinCita && !mudo;   /* día con la práctica sola */
     $('#iti-cita').textContent = d.cita || '';
     $('#iti-ref').textContent = d.ref || '';
     var leer = $('#iti-leer'); leer.hidden = !d.u; if(d.u) leer.href = d.u; else leer.removeAttribute('href');
@@ -1666,9 +1670,10 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
        después del final, solo el aviso. */
     var antes = k < PRIMERO;
     var card = $('#hoy-iti'), h = hoy >= 0 ? ITI.dias[hoy] : (antes ? ITI.dias[0] : null);
-    card.classList.toggle('mudo', !!h && !h.cita);   /* en un día en silencio la tarjeta no sale */
+    card.classList.toggle('mudo', !!h && !conAlgo(h));   /* en un día en silencio la tarjeta no sale */
     card.classList.toggle('fuera', !h);
-    $('#hoy-iti-practica').hidden = !h;
+    $('#hoy-iti-practica').hidden = !h || !h.practica;
+    $('#hoy-iti-eti').hidden = $('#hoy-iti-frase').hidden = $('#hoy-iti-ref').hidden = !!h && !h.cita;
     if(h){
       $('#hoy-iti-eti').textContent = hoy >= 0 ? 'Hoy meditamos' : 'Primer día · ' + largaDe(PRIMERO);
       $('#hoy-iti-frase').textContent = h.cita;

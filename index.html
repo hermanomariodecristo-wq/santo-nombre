@@ -2301,6 +2301,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   /* Dos estrenos juntos (Mario, 26 dic. 2026: «uno más grande y otro chiquitito, debajo solo texto»). Cuál va
      en grande lo dice él y se carga aquí el par. Rige mientras uno de los dos sea el último estreno del canal;
      cuando sale otro video, ese toma el lugar y el chico se retira solo. */
+  var UN_DIA = 24 * 3600000;
   var ESTRENOS_JUNTOS = [{grande:'8lap1Rb2AsU', chico:'G0DVGbi9U-Y'}];
   function pintaEstrenoHoy(prox, ult, ahora){
     var a = $('#estreno-hoy'), o = $('#estreno-otro'), G = ult[0] || null, C = null;
@@ -2324,7 +2325,12 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       var dl = diaLocal(t, ahora);
       eti = (dl === 'hoy' || dl === 'mañana' ? 'Estreno ' + dl : 'Próximo estreno') + ' · ' + fmtHora(t);
       if(dl !== 'hoy' && dl !== 'mañana') cuando = new Date(t).toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'});
-    } else if(!isNaN(t)) cuando = new Date(t).toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'});
+    } else if(!isNaN(t)){
+      cuando = new Date(t).toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'});
+      /* Mario, 31 dic. 2026: pasado más de un día del estreno ya no es «nuevo», es «lo último». */
+      if(ahora.getTime() - t > UN_DIA) eti = 'Lo último en el canal';
+    }
+    if(C) $('small', o).textContent = eti === 'Lo último en el canal' ? 'También en el canal' : 'También nuevo en el canal';
     a.href = 'https://www.youtube.com/watch?v=' + D.id;
     $('b', a).textContent = (x && x.v.t) || D.t || '';
     var s = $('small', a); s.textContent = eti;

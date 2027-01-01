@@ -1679,7 +1679,9 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
        después del final, solo el aviso. */
     var antes = k < PRIMERO;
     var card = $('#hoy-iti'), h = hoy >= 0 ? ITI.dias[hoy] : (antes ? ITI.dias[0] : null);
-    card.classList.toggle('mudo', !!h && !conAlgo(h));   /* en un día en silencio la tarjeta no sale */
+    /* En un día en silencio la tarjeta no sale. Tampoco cuando el itinerario ya terminó: Mario, 1 ene. 2027,
+       «eso del itinerario de diciembre… eso de volver a recorrerlo, quítalo de la app». */
+    card.classList.toggle('mudo', h ? !conAlgo(h) : !antes);
     card.classList.toggle('fuera', !h);
     $('#hoy-iti-practica').hidden = !h || !h.practica;
     $('#hoy-iti-eti').hidden = $('#hoy-iti-frase').hidden = $('#hoy-iti-ref').hidden = !!h && !h.cita;

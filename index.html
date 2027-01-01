@@ -703,6 +703,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .paso .fiesta{margin:-4px 0 0;text-align:center;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .paso .tema{font-family:var(--display);font-weight:500;font-size:31px;line-height:1.08;text-align:center;margin:0;text-wrap:balance}
 .cita{margin:0;padding:14px 0 0;border-top:1px solid var(--line);text-align:center}
+.paso.abierta .cita{border-top:0;padding-top:6px}
 .cita p{font-family:var(--display);font-style:italic;font-weight:400;font-size:23px;line-height:1.28;margin:0;text-wrap:balance}
 .cita cite{display:block;margin-top:8px;font-style:normal;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .cita .leer{display:inline-block;margin-top:12px;font-weight:700;font-size:16px;color:var(--oro-hondo)}
@@ -1087,7 +1088,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
         <span class="t"><b id="seguir-t">Seguir el itinerario</b><small>Muestra la meditación y la práctica de cada día al abrir la app.</small></span>
         <button type="button" class="llave" id="seguir" role="switch" aria-checked="true" aria-labelledby="seguir-t"></button>
       </div>
-      <p class="nota chica">Las citas se transcriben tal cual de sus fuentes: Juan Taulero, Sermones (traducción de Salvador Sandoval O.P., revisada por fray Julián de Cos O.P., en dominicos.org); Maestro Eckhart, «Del nacimiento eterno» (sermón Dum medium silentium); y textos de elsantonombre.org.</p>
+      <p class="nota chica" id="iti-fuentes">Las citas se transcriben tal cual de sus fuentes: Juan Taulero, Sermones (traducción de Salvador Sandoval O.P., revisada por fray Julián de Cos O.P., en dominicos.org); Maestro Eckhart, «Del nacimiento eterno» (sermón Dum medium silentium); y textos de elsantonombre.org.</p>
     </section>
 
     <!-- TABLÓN -->
@@ -1653,7 +1654,38 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     var b = $$('#semana button')[diaVisto]; if(!b) return;
     sem.scrollLeft = b.offsetLeft - (sem.clientWidth - b.offsetWidth) / 2;
   }
+  /* Meditación y práctica abiertas, sin fecha. Mario, 1 ene. 2027, por voz: «no pongamos de hoy, sino dejémosla
+     abierta». Mientras esté cargada ocupa el lugar del itinerario por días, en Hoy y en la pestaña Itinerario;
+     los días de diciembre no se muestran (él pidió quitar «eso del itinerario de diciembre»). La frase la redactó
+     él en la llamada; no es cita de un texto, por eso va sin fuente. Para volver a un itinerario con fechas,
+     dejarla en null. */
+  var ABIERTA = {
+    cita:'Detrás de cada deseo, aun el más simple, lo que en el fondo buscamos es a Dios.',
+    practica:'Antes de hacer cualquier cosa, para un segundo e invoca el Santo Nombre. De ese modo, cualquier acción se vuelve oración.'
+  };
+  function pintaAbierta(){
+    var a = ABIERTA;
+    $('#semana').hidden = true; $('#iti-semana').hidden = true; $('#iti-fuentes').hidden = true;
+    $('#iti-l1').textContent = 'Para meditar'; $('#iti-l2').textContent = 'Práctica';
+    $('#iti-fiesta').hidden = true; $('#iti-tema').hidden = true; $('#iti-leer').hidden = true;
+    $('#iti-cita').textContent = a.cita; $('#iti-ref').textContent = ''; $('#iti-ref').hidden = true;
+    $('#iti-atento').textContent = a.practica;
+    $('#v-itinerario .paso').hidden = false; $('#v-itinerario .cita').hidden = false; $('#v-itinerario .practica').hidden = false;
+    $('#v-itinerario .paso').classList.add('abierta');
+    /* Sin fecha: fuera «por día» y «de cada día» de los textos de la pestaña. */
+    $('#v-itinerario > .nota').textContent = 'Para quien quiera';
+    $('#v-itinerario .seguir small').textContent = 'Muestra la meditación y la práctica al abrir la app.';
+    var card = $('#hoy-iti');
+    card.classList.remove('mudo'); card.classList.remove('fuera');
+    $('#hoy-iti-eti').hidden = $('#hoy-iti-frase').hidden = false; $('#hoy-iti-ref').hidden = true;
+    $('#hoy-iti-eti').textContent = 'Para meditar';
+    $('#hoy-iti-frase').textContent = a.cita; $('#hoy-iti-ref').textContent = '';
+    $('#hoy-iti-practica').hidden = false; $('#hoy-iti-practica .sello').textContent = 'Práctica';
+    $('#hoy-iti-atento').textContent = a.practica;
+    $('#hoy-iti-abrir').textContent = 'Abrir el itinerario';
+  }
   function pintaItinerario(){
+    if(ABIERTA){ pintaAbierta(); return; }
     if(!eligio) diaVisto = porDefecto();
     var hoy = indiceHoy(), k = claveLocal(new Date());
     var d = ITI.dias[diaVisto], esHoy = (diaVisto === hoy), fd = fechaDe(d.f);

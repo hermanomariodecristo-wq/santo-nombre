@@ -2077,9 +2077,8 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   function pintaUltimo(){
     var p = POSTS[0], u = $('#ultimo-post'), s = $('small', u), img = $('#ultimo-img'), src = miniatura(p.i);
     u.href = p.u; $('b', u).textContent = p.t;
-    /* «Nuevo» los tres primeros días; después, «Último post». */
-    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(p.d || ''), dias = m ? Math.round((new Date(claveLocal(new Date()) + 'T12:00') - new Date(m[0] + 'T12:00')) / 864e5) : 99;
-    s.textContent = dias >= 0 && dias <= 2 ? 'Nuevo en el blog' : 'Último post del blog';
+    /* Mario, 2 ene. 2027: «cambia lo de nuevo en el blog por lo último del blog». Dice siempre lo mismo, sin plazo. */
+    s.textContent = 'Lo último del blog';
     s.appendChild(el('span', 'esp', fechaCorta(p.d)));
     if(src){ if(img.getAttribute('src') !== src) img.src = src; img.hidden = false; }
     else { img.removeAttribute('src'); img.hidden = true; }
